@@ -1,11 +1,48 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import games from "../data/games.json";
+import { loadGame, randomPair } from "../lib/pokemon.js";
+
+export const prerender = false;
+
+const params = Astro.url.searchParams;
+const game =
+    games.find((g) => g.id === params.get("game")) ??
+    games.find((g) => g.id === "latest");
+const pokemon = await loadGame(game.id);
+
+if (Astro.url.search === "" || params.has("random")) {
+    const [randomA, randomB] = randomPair(pokemon);
+    const url = new URL("/", Astro.url);
+    if (game.id !== "latest") {
+        url.searchParams.set("game", game.id);
+    }
+    url.searchParams.set("a", randomA);
+    url.searchParams.set("b", randomB);
+    return Astro.redirect(url.pathname + url.search);
+}
+
+function find(id) {
+    return Object.hasOwn(pokemon, id) ? pokemon[id] : null;
+}
+
+const a = find(params.get("a"));
+const b = find(params.get("b"));
+
+const tagline =
+    "Select two Pokémon, compare their stats, and pick the best fit for your team.";
+const inGame = game.id === "latest" ? "" : ` in ${game.name}`;
+const title =
+    a && b ? `${a.name} vs ${b.name}${inGame} · Tallgrass` : "Tallgrass";
 ---
 
-<Layout title="Tallgrass" description="Placeholder description.">
+<Layout title={title} description={tagline}>
     <p class="mt-1 px-4 text-center font-serif text-xl text-balance italic">
-        Select two Pokémon, compare their stats, and pick the best fit for your
-        team.
+        {tagline}
     </p>
-    <p>Placeholder text.</p>
+    <section aria-label="Comparison">
+        <p>
+            {a?.name ?? "Empty"} vs {b?.name ?? "Empty"}
+        </p>
+    </section>
 </Layout>
