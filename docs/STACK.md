@@ -10,7 +10,11 @@ Most pages are built ahead of time as static files. The comparison page, which i
 
 The picker is a plain HTML form. Submitting it updates the URL, so comparisons can be shared without any client-side JavaScript.
 
-A URL with no Pokémon in it gets a random pair. The server picks two Pokémon from the game and redirects to their URL. The random button is a plain link to the current game with no Pokémon, so it needs no client-side JavaScript either.
+A comparison's URL names the game and both Pokémon, such as `/?game=firered-leafgreen&a=electrode&b=jolteon`. The game is left out for the latest data. A side with no Pokémon in the URL is empty.
+
+The search box is a plain text input. The server matches the name, and if several Pokémon match, the page lists them as links. A `<datalist>` adds suggestions in browsers that support it. Firefox for Android does not show them yet ([bug 1535985](https://bugzilla.mozilla.org/show_bug.cgi?id=1535985)), so the search must work without them.
+
+The bare home page, `/`, gets a random pair. The server picks two Pokémon and redirects to their URL. The random button is a plain link to `/?game=<game>&random`, which does the same within that game.
 
 ## Tailwind CSS
 

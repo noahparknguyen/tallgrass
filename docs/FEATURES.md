@@ -23,6 +23,7 @@ Chooses the game to compare in. The game decides which Pokémon are available an
 - DLC is always included with its base game.
 - A game shows every Pokémon usable in it, including through trades, transfers and DLC. A Pokémon never appears in a game released before it.
 - Regional forms and Mega Evolutions follow the same rule. For example, Mega Blastoise is absent from Red and Blue.
+- Switching to a game that lacks a chosen Pokémon empties that side.
 
 ### Forms
 
@@ -34,13 +35,14 @@ A form is listed only if its stats, types or abilities differ from every other l
 
 The answer, with no scrolling. Never more than two Pokémon: more adds clutter without helping the decision.
 
-1. **Pokémon.** Each side shows the Pokémon's artwork, name, Pokédex number and types, with a search box to change it.
+1. **Pokémon.** Each side shows the Pokémon's artwork, name, Pokédex number and types, with a search box to change it. An empty side shows only the search box. If several Pokémon match a search, such as Rotom's forms, they are listed to choose from.
 2. **Stat comparison.** One row per base stat: a bar for each Pokémon, with the higher value highlighted. The base stat total follows. Labels are short: HP, Atk, Def, SpA, SpD and Spe, in Fraunces italic. Numbers are in Figtree with tabular figures, since Fraunces' digits vary in width.
 
 ### Random pair
 
-- With no Pokémon chosen, the page compares two random Pokémon from the chosen game. A first visit shows a comparison, not empty boxes.
+- A first visit compares two random Pokémon, so it shows a comparison, not empty boxes.
 - A random button shows a new random pair in the same game.
+- A side is never filled at random otherwise.
 - A random pair is kept in the URL like any other comparison, so it can be shared.
 
 ### Extras
@@ -62,7 +64,20 @@ A script downloads the data and images from [PokéAPI](https://pokeapi.co/) ahea
 ## Open questions
 
 - **Type chart.** The type chart changed between generations. To be planned with the type matchup.
-- **Other tools.** A table of every Pokémon, and a page per game. Each would be its own page, linked from the header. To be decided once the compare page works.
+
+## Ideas under discussion
+
+Not decided yet. Tallgrass may grow from a compare tool into a small team-building kit. The team is the thread that connects the pages.
+
+- **Compare.** The home page. Picks between two Pokémon.
+- **Team builder.** Pick up to six Pokémon. The team shows in the header on every page until it is reset.
+- **Team coverage.** A chart below the team builder, with one row per type and one column per team member. The defensive view shows what each type does to each member. The attacking view shows what each member's types do to each type.
+- **Type chart.** Every type against every type, with weaknesses, resistances, and immunities.
+- **Pokédex.** Every Pokémon in one table, with sorting and filtering.
+- **Games.** Two quick games that test knowledge of types and stats.
+    - **Type game.** Guess how effective an attacking type is against a defender. Easy: one defending type. Medium: two defending types. Hard: a Pokémon, without its types shown.
+    - **Stat game.** Guess which Pokémon has the higher stat. Easy: two Pokémon, base stat total. Medium: two Pokémon, any stat. Hard: four Pokémon, any stat.
+- **Credits.** Already planned.
 
 ## Left out
 
