@@ -18,6 +18,7 @@ Every resource used in the development of this project.
 
 - **[Understanding Success Criterion 1.4.3: Contrast (Minimum)](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html)** from the W3C. The 4.5:1 contrast minimum that every text colour meets.
 - **[oklch()](https://developer.mozilla.org/en-US/docs/Web/CSS/color_value/oklch)** on MDN. The colour format used for the palette.
+- **[Pokémon type colours](https://gist.github.com/apaleslimghost/0d25ec801ca4fc43317bcff298af43c3)** by apaleslimghost. A common fan palette, adapted into the type badge colours.
 
 ## Images
 

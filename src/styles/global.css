@@ -12,6 +12,28 @@
 
     --color-primary: oklch(48.3% 0.1 130.7);
     --color-secondary: oklch(50.2% 0.139 40.9);
+
+    /* Adapted from a fan palette: same hues, 60% of the chroma, and two lightness tiers.
+    The five dark types take paper text and the rest take ink, all above 5.6:1 contrast.
+    A few hues are nudged so that similar types stay distinct. */
+    --color-type-normal: oklch(78.4% 0.03 108);
+    --color-type-fighting: oklch(46.6% 0.111 27.8);
+    --color-type-flying: oklch(78.2% 0.086 294.4);
+    --color-type-poison: oklch(46.8% 0.107 328.5);
+    --color-type-ground: oklch(83.3% 0.07 72);
+    --color-type-rock: oklch(74% 0.06 102);
+    --color-type-bug: oklch(79.8% 0.11 118);
+    --color-type-ghost: oklch(45.7% 0.062 303.1);
+    --color-type-steel: oklch(81.8% 0.019 285.6);
+    --color-type-fire: oklch(78.1% 0.097 52.6);
+    --color-type-water: oklch(75.8% 0.091 263.8);
+    --color-type-grass: oklch(80.2% 0.105 142);
+    --color-type-electric: oklch(85.8% 0.125 97);
+    --color-type-psychic: oklch(76.7% 0.121 5.6);
+    --color-type-ice: oklch(84.5% 0.05 200);
+    --color-type-dragon: oklch(46.7% 0.13 286.7);
+    --color-type-dark: oklch(44.3% 0.025 55.7);
+    --color-type-fairy: oklch(78.1% 0.066 345);
 }
 
 @theme inline {

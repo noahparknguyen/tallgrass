@@ -1,0 +1,37 @@
+---
+interface Props {
+    type: string;
+}
+
+const { type } = Astro.props;
+
+const colours: Record<string, string> = {
+    normal: "bg-type-normal text-ink",
+    fighting: "bg-type-fighting text-paper",
+    flying: "bg-type-flying text-ink",
+    poison: "bg-type-poison text-paper",
+    ground: "bg-type-ground text-ink",
+    rock: "bg-type-rock text-ink",
+    bug: "bg-type-bug text-ink",
+    ghost: "bg-type-ghost text-paper",
+    steel: "bg-type-steel text-ink",
+    fire: "bg-type-fire text-ink",
+    water: "bg-type-water text-ink",
+    grass: "bg-type-grass text-ink",
+    electric: "bg-type-electric text-ink",
+    psychic: "bg-type-psychic text-ink",
+    ice: "bg-type-ice text-ink",
+    dragon: "bg-type-dragon text-paper",
+    dark: "bg-type-dark text-paper",
+    fairy: "bg-type-fairy text-ink",
+};
+---
+
+<span
+    class:list={[
+        "rounded-full px-3.5 py-1 text-sm font-semibold",
+        colours[type],
+    ]}
+>
+    {type.charAt(0).toUpperCase() + type.slice(1)}
+</span>
