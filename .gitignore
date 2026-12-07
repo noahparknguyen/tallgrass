@@ -11,3 +11,6 @@ node_modules/
 # environment variables
 .env
 .dev.vars
+
+# downloaded PokéAPI responses and images
+.cache/

@@ -1,0 +1,5161 @@
+{
+    "pikachu": {
+        "name": "Pikachu",
+        "dex": 25,
+        "types": [
+            "electric"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 35,
+            "atk": 55,
+            "def": 40,
+            "spa": 50,
+            "spd": 50,
+            "spe": 90
+        },
+        "forms": [
+            "pikachu"
+        ]
+    },
+    "raichu": {
+        "name": "Raichu",
+        "dex": 26,
+        "types": [
+            "electric"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 60,
+            "atk": 90,
+            "def": 55,
+            "spa": 90,
+            "spd": 80,
+            "spe": 110
+        },
+        "forms": [
+            "raichu"
+        ]
+    },
+    "clefairy": {
+        "name": "Clefairy",
+        "dex": 35,
+        "types": [
+            "fairy"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 70,
+            "atk": 45,
+            "def": 48,
+            "spa": 60,
+            "spd": 65,
+            "spe": 35
+        },
+        "forms": [
+            "clefairy"
+        ]
+    },
+    "clefable": {
+        "name": "Clefable",
+        "dex": 36,
+        "types": [
+            "fairy"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 95,
+            "atk": 70,
+            "def": 73,
+            "spa": 95,
+            "spd": 90,
+            "spe": 60
+        },
+        "forms": [
+            "clefable"
+        ]
+    },
+    "vulpix": {
+        "name": "Vulpix",
+        "dex": 37,
+        "types": [
+            "fire"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 38,
+            "atk": 41,
+            "def": 40,
+            "spa": 50,
+            "spd": 65,
+            "spe": 65
+        },
+        "forms": [
+            "vulpix",
+            "vulpix-alola"
+        ]
+    },
+    "vulpix-alola": {
+        "name": "Alolan Vulpix",
+        "dex": 37,
+        "types": [
+            "ice"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 38,
+            "atk": 41,
+            "def": 40,
+            "spa": 50,
+            "spd": 65,
+            "spe": 65
+        },
+        "forms": [
+            "vulpix",
+            "vulpix-alola"
+        ]
+    },
+    "ninetales": {
+        "name": "Ninetales",
+        "dex": 38,
+        "types": [
+            "fire"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 73,
+            "atk": 76,
+            "def": 75,
+            "spa": 81,
+            "spd": 100,
+            "spe": 100
+        },
+        "forms": [
+            "ninetales",
+            "ninetales-alola"
+        ]
+    },
+    "ninetales-alola": {
+        "name": "Alolan Ninetales",
+        "dex": 38,
+        "types": [
+            "ice",
+            "fairy"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 73,
+            "atk": 67,
+            "def": 75,
+            "spa": 81,
+            "spd": 100,
+            "spe": 109
+        },
+        "forms": [
+            "ninetales",
+            "ninetales-alola"
+        ]
+    },
+    "zubat": {
+        "name": "Zubat",
+        "dex": 41,
+        "types": [
+            "poison",
+            "flying"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 40,
+            "atk": 45,
+            "def": 35,
+            "spa": 30,
+            "spd": 40,
+            "spe": 55
+        },
+        "forms": [
+            "zubat"
+        ]
+    },
+    "golbat": {
+        "name": "Golbat",
+        "dex": 42,
+        "types": [
+            "poison",
+            "flying"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 75,
+            "atk": 80,
+            "def": 70,
+            "spa": 65,
+            "spd": 75,
+            "spe": 90
+        },
+        "forms": [
+            "golbat"
+        ]
+    },
+    "paras": {
+        "name": "Paras",
+        "dex": 46,
+        "types": [
+            "bug",
+            "grass"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 35,
+            "atk": 70,
+            "def": 55,
+            "spa": 45,
+            "spd": 55,
+            "spe": 25
+        },
+        "forms": [
+            "paras"
+        ]
+    },
+    "parasect": {
+        "name": "Parasect",
+        "dex": 47,
+        "types": [
+            "bug",
+            "grass"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 60,
+            "atk": 95,
+            "def": 80,
+            "spa": 60,
+            "spd": 80,
+            "spe": 30
+        },
+        "forms": [
+            "parasect"
+        ]
+    },
+    "psyduck": {
+        "name": "Psyduck",
+        "dex": 54,
+        "types": [
+            "water"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 50,
+            "atk": 52,
+            "def": 48,
+            "spa": 65,
+            "spd": 50,
+            "spe": 55
+        },
+        "forms": [
+            "psyduck"
+        ]
+    },
+    "golduck": {
+        "name": "Golduck",
+        "dex": 55,
+        "types": [
+            "water"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 80,
+            "atk": 82,
+            "def": 78,
+            "spa": 95,
+            "spd": 80,
+            "spe": 85
+        },
+        "forms": [
+            "golduck"
+        ]
+    },
+    "growlithe-hisui": {
+        "name": "Hisuian Growlithe",
+        "dex": 58,
+        "types": [
+            "fire",
+            "rock"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 60,
+            "atk": 75,
+            "def": 45,
+            "spa": 65,
+            "spd": 50,
+            "spe": 55
+        },
+        "forms": [
+            "growlithe-hisui"
+        ]
+    },
+    "arcanine-hisui": {
+        "name": "Hisuian Arcanine",
+        "dex": 59,
+        "types": [
+            "fire",
+            "rock"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 95,
+            "atk": 115,
+            "def": 80,
+            "spa": 95,
+            "spd": 80,
+            "spe": 90
+        },
+        "forms": [
+            "arcanine-hisui"
+        ]
+    },
+    "abra": {
+        "name": "Abra",
+        "dex": 63,
+        "types": [
+            "psychic"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 25,
+            "atk": 20,
+            "def": 15,
+            "spa": 105,
+            "spd": 55,
+            "spe": 90
+        },
+        "forms": [
+            "abra"
+        ]
+    },
+    "kadabra": {
+        "name": "Kadabra",
+        "dex": 64,
+        "types": [
+            "psychic"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 40,
+            "atk": 35,
+            "def": 30,
+            "spa": 120,
+            "spd": 70,
+            "spe": 105
+        },
+        "forms": [
+            "kadabra"
+        ]
+    },
+    "alakazam": {
+        "name": "Alakazam",
+        "dex": 65,
+        "types": [
+            "psychic"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 55,
+            "atk": 50,
+            "def": 45,
+            "spa": 135,
+            "spd": 95,
+            "spe": 120
+        },
+        "forms": [
+            "alakazam"
+        ]
+    },
+    "machop": {
+        "name": "Machop",
+        "dex": 66,
+        "types": [
+            "fighting"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 70,
+            "atk": 80,
+            "def": 50,
+            "spa": 35,
+            "spd": 35,
+            "spe": 35
+        },
+        "forms": [
+            "machop"
+        ]
+    },
+    "machoke": {
+        "name": "Machoke",
+        "dex": 67,
+        "types": [
+            "fighting"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 80,
+            "atk": 100,
+            "def": 70,
+            "spa": 50,
+            "spd": 60,
+            "spe": 45
+        },
+        "forms": [
+            "machoke"
+        ]
+    },
+    "machamp": {
+        "name": "Machamp",
+        "dex": 68,
+        "types": [
+            "fighting"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 90,
+            "atk": 130,
+            "def": 80,
+            "spa": 65,
+            "spd": 85,
+            "spe": 55
+        },
+        "forms": [
+            "machamp"
+        ]
+    },
+    "tentacool": {
+        "name": "Tentacool",
+        "dex": 72,
+        "types": [
+            "water",
+            "poison"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 40,
+            "atk": 40,
+            "def": 35,
+            "spa": 50,
+            "spd": 100,
+            "spe": 70
+        },
+        "forms": [
+            "tentacool"
+        ]
+    },
+    "tentacruel": {
+        "name": "Tentacruel",
+        "dex": 73,
+        "types": [
+            "water",
+            "poison"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 80,
+            "atk": 70,
+            "def": 65,
+            "spa": 80,
+            "spd": 120,
+            "spe": 100
+        },
+        "forms": [
+            "tentacruel"
+        ]
+    },
+    "geodude": {
+        "name": "Geodude",
+        "dex": 74,
+        "types": [
+            "rock",
+            "ground"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 40,
+            "atk": 80,
+            "def": 100,
+            "spa": 30,
+            "spd": 30,
+            "spe": 20
+        },
+        "forms": [
+            "geodude"
+        ]
+    },
+    "graveler": {
+        "name": "Graveler",
+        "dex": 75,
+        "types": [
+            "rock",
+            "ground"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 55,
+            "atk": 95,
+            "def": 115,
+            "spa": 45,
+            "spd": 45,
+            "spe": 35
+        },
+        "forms": [
+            "graveler"
+        ]
+    },
+    "golem": {
+        "name": "Golem",
+        "dex": 76,
+        "types": [
+            "rock",
+            "ground"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 80,
+            "atk": 120,
+            "def": 130,
+            "spa": 55,
+            "spd": 65,
+            "spe": 45
+        },
+        "forms": [
+            "golem"
+        ]
+    },
+    "ponyta": {
+        "name": "Ponyta",
+        "dex": 77,
+        "types": [
+            "fire"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 50,
+            "atk": 85,
+            "def": 55,
+            "spa": 65,
+            "spd": 65,
+            "spe": 90
+        },
+        "forms": [
+            "ponyta"
+        ]
+    },
+    "rapidash": {
+        "name": "Rapidash",
+        "dex": 78,
+        "types": [
+            "fire"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 65,
+            "atk": 100,
+            "def": 70,
+            "spa": 80,
+            "spd": 80,
+            "spe": 105
+        },
+        "forms": [
+            "rapidash"
+        ]
+    },
+    "magnemite": {
+        "name": "Magnemite",
+        "dex": 81,
+        "types": [
+            "electric",
+            "steel"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 25,
+            "atk": 35,
+            "def": 70,
+            "spa": 95,
+            "spd": 55,
+            "spe": 45
+        },
+        "forms": [
+            "magnemite"
+        ]
+    },
+    "magneton": {
+        "name": "Magneton",
+        "dex": 82,
+        "types": [
+            "electric",
+            "steel"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 50,
+            "atk": 60,
+            "def": 95,
+            "spa": 120,
+            "spd": 70,
+            "spe": 70
+        },
+        "forms": [
+            "magneton"
+        ]
+    },
+    "gastly": {
+        "name": "Gastly",
+        "dex": 92,
+        "types": [
+            "ghost",
+            "poison"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 30,
+            "atk": 35,
+            "def": 30,
+            "spa": 100,
+            "spd": 35,
+            "spe": 80
+        },
+        "forms": [
+            "gastly"
+        ]
+    },
+    "haunter": {
+        "name": "Haunter",
+        "dex": 93,
+        "types": [
+            "ghost",
+            "poison"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 45,
+            "atk": 50,
+            "def": 45,
+            "spa": 115,
+            "spd": 55,
+            "spe": 95
+        },
+        "forms": [
+            "haunter"
+        ]
+    },
+    "gengar": {
+        "name": "Gengar",
+        "dex": 94,
+        "types": [
+            "ghost",
+            "poison"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 60,
+            "atk": 65,
+            "def": 60,
+            "spa": 130,
+            "spd": 75,
+            "spe": 110
+        },
+        "forms": [
+            "gengar"
+        ]
+    },
+    "onix": {
+        "name": "Onix",
+        "dex": 95,
+        "types": [
+            "rock",
+            "ground"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 35,
+            "atk": 45,
+            "def": 160,
+            "spa": 30,
+            "spd": 45,
+            "spe": 70
+        },
+        "forms": [
+            "onix"
+        ]
+    },
+    "voltorb-hisui": {
+        "name": "Hisuian Voltorb",
+        "dex": 100,
+        "types": [
+            "electric",
+            "grass"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 40,
+            "atk": 30,
+            "def": 50,
+            "spa": 55,
+            "spd": 55,
+            "spe": 100
+        },
+        "forms": [
+            "voltorb-hisui"
+        ]
+    },
+    "electrode-hisui": {
+        "name": "Hisuian Electrode",
+        "dex": 101,
+        "types": [
+            "electric",
+            "grass"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 60,
+            "atk": 50,
+            "def": 70,
+            "spa": 80,
+            "spd": 80,
+            "spe": 150
+        },
+        "forms": [
+            "electrode-hisui"
+        ]
+    },
+    "lickitung": {
+        "name": "Lickitung",
+        "dex": 108,
+        "types": [
+            "normal"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 90,
+            "atk": 55,
+            "def": 75,
+            "spa": 60,
+            "spd": 75,
+            "spe": 30
+        },
+        "forms": [
+            "lickitung"
+        ]
+    },
+    "rhyhorn": {
+        "name": "Rhyhorn",
+        "dex": 111,
+        "types": [
+            "ground",
+            "rock"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 80,
+            "atk": 85,
+            "def": 95,
+            "spa": 30,
+            "spd": 30,
+            "spe": 25
+        },
+        "forms": [
+            "rhyhorn"
+        ]
+    },
+    "rhydon": {
+        "name": "Rhydon",
+        "dex": 112,
+        "types": [
+            "ground",
+            "rock"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 105,
+            "atk": 130,
+            "def": 120,
+            "spa": 45,
+            "spd": 45,
+            "spe": 40
+        },
+        "forms": [
+            "rhydon"
+        ]
+    },
+    "chansey": {
+        "name": "Chansey",
+        "dex": 113,
+        "types": [
+            "normal"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 250,
+            "atk": 5,
+            "def": 5,
+            "spa": 35,
+            "spd": 105,
+            "spe": 50
+        },
+        "forms": [
+            "chansey"
+        ]
+    },
+    "tangela": {
+        "name": "Tangela",
+        "dex": 114,
+        "types": [
+            "grass"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 65,
+            "atk": 55,
+            "def": 115,
+            "spa": 100,
+            "spd": 40,
+            "spe": 60
+        },
+        "forms": [
+            "tangela"
+        ]
+    },
+    "mr-mime": {
+        "name": "Mr. Mime",
+        "dex": 122,
+        "types": [
+            "psychic",
+            "fairy"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 40,
+            "atk": 45,
+            "def": 65,
+            "spa": 100,
+            "spd": 120,
+            "spe": 90
+        },
+        "forms": [
+            "mr-mime"
+        ]
+    },
+    "scyther": {
+        "name": "Scyther",
+        "dex": 123,
+        "types": [
+            "bug",
+            "flying"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 70,
+            "atk": 110,
+            "def": 80,
+            "spa": 55,
+            "spd": 80,
+            "spe": 105
+        },
+        "forms": [
+            "scyther"
+        ]
+    },
+    "electabuzz": {
+        "name": "Electabuzz",
+        "dex": 125,
+        "types": [
+            "electric"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 65,
+            "atk": 83,
+            "def": 57,
+            "spa": 95,
+            "spd": 85,
+            "spe": 105
+        },
+        "forms": [
+            "electabuzz"
+        ]
+    },
+    "magmar": {
+        "name": "Magmar",
+        "dex": 126,
+        "types": [
+            "fire"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 65,
+            "atk": 95,
+            "def": 57,
+            "spa": 100,
+            "spd": 85,
+            "spe": 93
+        },
+        "forms": [
+            "magmar"
+        ]
+    },
+    "magikarp": {
+        "name": "Magikarp",
+        "dex": 129,
+        "types": [
+            "water"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 20,
+            "atk": 10,
+            "def": 55,
+            "spa": 15,
+            "spd": 20,
+            "spe": 80
+        },
+        "forms": [
+            "magikarp"
+        ]
+    },
+    "gyarados": {
+        "name": "Gyarados",
+        "dex": 130,
+        "types": [
+            "water",
+            "flying"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 95,
+            "atk": 125,
+            "def": 79,
+            "spa": 60,
+            "spd": 100,
+            "spe": 81
+        },
+        "forms": [
+            "gyarados"
+        ]
+    },
+    "eevee": {
+        "name": "Eevee",
+        "dex": 133,
+        "types": [
+            "normal"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 55,
+            "atk": 55,
+            "def": 50,
+            "spa": 45,
+            "spd": 65,
+            "spe": 55
+        },
+        "forms": [
+            "eevee"
+        ]
+    },
+    "vaporeon": {
+        "name": "Vaporeon",
+        "dex": 134,
+        "types": [
+            "water"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 130,
+            "atk": 65,
+            "def": 60,
+            "spa": 110,
+            "spd": 95,
+            "spe": 65
+        },
+        "forms": [
+            "vaporeon"
+        ]
+    },
+    "jolteon": {
+        "name": "Jolteon",
+        "dex": 135,
+        "types": [
+            "electric"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 65,
+            "atk": 65,
+            "def": 60,
+            "spa": 110,
+            "spd": 95,
+            "spe": 130
+        },
+        "forms": [
+            "jolteon"
+        ]
+    },
+    "flareon": {
+        "name": "Flareon",
+        "dex": 136,
+        "types": [
+            "fire"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 65,
+            "atk": 130,
+            "def": 60,
+            "spa": 95,
+            "spd": 110,
+            "spe": 65
+        },
+        "forms": [
+            "flareon"
+        ]
+    },
+    "porygon": {
+        "name": "Porygon",
+        "dex": 137,
+        "types": [
+            "normal"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 65,
+            "atk": 60,
+            "def": 70,
+            "spa": 85,
+            "spd": 75,
+            "spe": 40
+        },
+        "forms": [
+            "porygon"
+        ]
+    },
+    "snorlax": {
+        "name": "Snorlax",
+        "dex": 143,
+        "types": [
+            "normal"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 160,
+            "atk": 110,
+            "def": 65,
+            "spa": 65,
+            "spd": 110,
+            "spe": 30
+        },
+        "forms": [
+            "snorlax"
+        ]
+    },
+    "cyndaquil": {
+        "name": "Cyndaquil",
+        "dex": 155,
+        "types": [
+            "fire"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 39,
+            "atk": 52,
+            "def": 43,
+            "spa": 60,
+            "spd": 50,
+            "spe": 65
+        },
+        "forms": [
+            "cyndaquil"
+        ]
+    },
+    "quilava": {
+        "name": "Quilava",
+        "dex": 156,
+        "types": [
+            "fire"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 58,
+            "atk": 64,
+            "def": 58,
+            "spa": 80,
+            "spd": 65,
+            "spe": 80
+        },
+        "forms": [
+            "quilava"
+        ]
+    },
+    "typhlosion-hisui": {
+        "name": "Hisuian Typhlosion",
+        "dex": 157,
+        "types": [
+            "fire",
+            "ghost"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 73,
+            "atk": 84,
+            "def": 78,
+            "spa": 119,
+            "spd": 85,
+            "spe": 95
+        },
+        "forms": [
+            "typhlosion-hisui"
+        ]
+    },
+    "crobat": {
+        "name": "Crobat",
+        "dex": 169,
+        "types": [
+            "poison",
+            "flying"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 85,
+            "atk": 90,
+            "def": 80,
+            "spa": 70,
+            "spd": 80,
+            "spe": 130
+        },
+        "forms": [
+            "crobat"
+        ]
+    },
+    "pichu": {
+        "name": "Pichu",
+        "dex": 172,
+        "types": [
+            "electric"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 20,
+            "atk": 40,
+            "def": 15,
+            "spa": 35,
+            "spd": 35,
+            "spe": 60
+        },
+        "forms": [
+            "pichu"
+        ]
+    },
+    "cleffa": {
+        "name": "Cleffa",
+        "dex": 173,
+        "types": [
+            "fairy"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 50,
+            "atk": 25,
+            "def": 28,
+            "spa": 45,
+            "spd": 55,
+            "spe": 15
+        },
+        "forms": [
+            "cleffa"
+        ]
+    },
+    "togepi": {
+        "name": "Togepi",
+        "dex": 175,
+        "types": [
+            "fairy"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 35,
+            "atk": 20,
+            "def": 65,
+            "spa": 40,
+            "spd": 65,
+            "spe": 20
+        },
+        "forms": [
+            "togepi"
+        ]
+    },
+    "togetic": {
+        "name": "Togetic",
+        "dex": 176,
+        "types": [
+            "fairy",
+            "flying"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 55,
+            "atk": 40,
+            "def": 85,
+            "spa": 80,
+            "spd": 105,
+            "spe": 40
+        },
+        "forms": [
+            "togetic"
+        ]
+    },
+    "sudowoodo": {
+        "name": "Sudowoodo",
+        "dex": 185,
+        "types": [
+            "rock"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 70,
+            "atk": 100,
+            "def": 115,
+            "spa": 30,
+            "spd": 65,
+            "spe": 30
+        },
+        "forms": [
+            "sudowoodo"
+        ]
+    },
+    "aipom": {
+        "name": "Aipom",
+        "dex": 190,
+        "types": [
+            "normal"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 55,
+            "atk": 70,
+            "def": 55,
+            "spa": 40,
+            "spd": 55,
+            "spe": 85
+        },
+        "forms": [
+            "aipom"
+        ]
+    },
+    "yanma": {
+        "name": "Yanma",
+        "dex": 193,
+        "types": [
+            "bug",
+            "flying"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 65,
+            "atk": 65,
+            "def": 45,
+            "spa": 75,
+            "spd": 45,
+            "spe": 95
+        },
+        "forms": [
+            "yanma"
+        ]
+    },
+    "espeon": {
+        "name": "Espeon",
+        "dex": 196,
+        "types": [
+            "psychic"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 65,
+            "atk": 65,
+            "def": 60,
+            "spa": 130,
+            "spd": 95,
+            "spe": 110
+        },
+        "forms": [
+            "espeon"
+        ]
+    },
+    "umbreon": {
+        "name": "Umbreon",
+        "dex": 197,
+        "types": [
+            "dark"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 95,
+            "atk": 65,
+            "def": 110,
+            "spa": 60,
+            "spd": 130,
+            "spe": 65
+        },
+        "forms": [
+            "umbreon"
+        ]
+    },
+    "murkrow": {
+        "name": "Murkrow",
+        "dex": 198,
+        "types": [
+            "dark",
+            "flying"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 60,
+            "atk": 85,
+            "def": 42,
+            "spa": 85,
+            "spd": 42,
+            "spe": 91
+        },
+        "forms": [
+            "murkrow"
+        ]
+    },
+    "misdreavus": {
+        "name": "Misdreavus",
+        "dex": 200,
+        "types": [
+            "ghost"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 60,
+            "atk": 60,
+            "def": 60,
+            "spa": 85,
+            "spd": 85,
+            "spe": 85
+        },
+        "forms": [
+            "misdreavus"
+        ]
+    },
+    "unown": {
+        "name": "Unown",
+        "dex": 201,
+        "types": [
+            "psychic"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 48,
+            "atk": 72,
+            "def": 48,
+            "spa": 72,
+            "spd": 48,
+            "spe": 48
+        },
+        "forms": [
+            "unown"
+        ]
+    },
+    "gligar": {
+        "name": "Gligar",
+        "dex": 207,
+        "types": [
+            "ground",
+            "flying"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 65,
+            "atk": 75,
+            "def": 105,
+            "spa": 35,
+            "spd": 65,
+            "spe": 85
+        },
+        "forms": [
+            "gligar"
+        ]
+    },
+    "steelix": {
+        "name": "Steelix",
+        "dex": 208,
+        "types": [
+            "steel",
+            "ground"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 75,
+            "atk": 85,
+            "def": 200,
+            "spa": 55,
+            "spd": 65,
+            "spe": 30
+        },
+        "forms": [
+            "steelix"
+        ]
+    },
+    "qwilfish-hisui": {
+        "name": "Hisuian Qwilfish",
+        "dex": 211,
+        "types": [
+            "dark",
+            "poison"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 65,
+            "atk": 95,
+            "def": 85,
+            "spa": 55,
+            "spd": 55,
+            "spe": 85
+        },
+        "forms": [
+            "qwilfish-hisui"
+        ]
+    },
+    "scizor": {
+        "name": "Scizor",
+        "dex": 212,
+        "types": [
+            "bug",
+            "steel"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 70,
+            "atk": 130,
+            "def": 100,
+            "spa": 55,
+            "spd": 80,
+            "spe": 65
+        },
+        "forms": [
+            "scizor"
+        ]
+    },
+    "heracross": {
+        "name": "Heracross",
+        "dex": 214,
+        "types": [
+            "bug",
+            "fighting"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 80,
+            "atk": 125,
+            "def": 75,
+            "spa": 40,
+            "spd": 95,
+            "spe": 85
+        },
+        "forms": [
+            "heracross"
+        ]
+    },
+    "sneasel": {
+        "name": "Sneasel",
+        "dex": 215,
+        "types": [
+            "dark",
+            "ice"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 55,
+            "atk": 95,
+            "def": 55,
+            "spa": 35,
+            "spd": 75,
+            "spe": 115
+        },
+        "forms": [
+            "sneasel",
+            "sneasel-hisui"
+        ]
+    },
+    "sneasel-hisui": {
+        "name": "Hisuian Sneasel",
+        "dex": 215,
+        "types": [
+            "fighting",
+            "poison"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 55,
+            "atk": 95,
+            "def": 55,
+            "spa": 35,
+            "spd": 75,
+            "spe": 115
+        },
+        "forms": [
+            "sneasel",
+            "sneasel-hisui"
+        ]
+    },
+    "teddiursa": {
+        "name": "Teddiursa",
+        "dex": 216,
+        "types": [
+            "normal"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 60,
+            "atk": 80,
+            "def": 50,
+            "spa": 50,
+            "spd": 50,
+            "spe": 40
+        },
+        "forms": [
+            "teddiursa"
+        ]
+    },
+    "ursaring": {
+        "name": "Ursaring",
+        "dex": 217,
+        "types": [
+            "normal"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 90,
+            "atk": 130,
+            "def": 75,
+            "spa": 75,
+            "spd": 75,
+            "spe": 55
+        },
+        "forms": [
+            "ursaring"
+        ]
+    },
+    "swinub": {
+        "name": "Swinub",
+        "dex": 220,
+        "types": [
+            "ice",
+            "ground"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 50,
+            "atk": 50,
+            "def": 40,
+            "spa": 30,
+            "spd": 30,
+            "spe": 50
+        },
+        "forms": [
+            "swinub"
+        ]
+    },
+    "piloswine": {
+        "name": "Piloswine",
+        "dex": 221,
+        "types": [
+            "ice",
+            "ground"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 100,
+            "atk": 100,
+            "def": 80,
+            "spa": 60,
+            "spd": 60,
+            "spe": 50
+        },
+        "forms": [
+            "piloswine"
+        ]
+    },
+    "remoraid": {
+        "name": "Remoraid",
+        "dex": 223,
+        "types": [
+            "water"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 35,
+            "atk": 65,
+            "def": 35,
+            "spa": 65,
+            "spd": 35,
+            "spe": 65
+        },
+        "forms": [
+            "remoraid"
+        ]
+    },
+    "octillery": {
+        "name": "Octillery",
+        "dex": 224,
+        "types": [
+            "water"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 75,
+            "atk": 105,
+            "def": 75,
+            "spa": 105,
+            "spd": 75,
+            "spe": 45
+        },
+        "forms": [
+            "octillery"
+        ]
+    },
+    "mantine": {
+        "name": "Mantine",
+        "dex": 226,
+        "types": [
+            "water",
+            "flying"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 85,
+            "atk": 40,
+            "def": 70,
+            "spa": 80,
+            "spd": 140,
+            "spe": 70
+        },
+        "forms": [
+            "mantine"
+        ]
+    },
+    "porygon2": {
+        "name": "Porygon2",
+        "dex": 233,
+        "types": [
+            "normal"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 85,
+            "atk": 80,
+            "def": 90,
+            "spa": 105,
+            "spd": 95,
+            "spe": 60
+        },
+        "forms": [
+            "porygon2"
+        ]
+    },
+    "stantler": {
+        "name": "Stantler",
+        "dex": 234,
+        "types": [
+            "normal"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 73,
+            "atk": 95,
+            "def": 62,
+            "spa": 85,
+            "spd": 65,
+            "spe": 85
+        },
+        "forms": [
+            "stantler"
+        ]
+    },
+    "elekid": {
+        "name": "Elekid",
+        "dex": 239,
+        "types": [
+            "electric"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 45,
+            "atk": 63,
+            "def": 37,
+            "spa": 65,
+            "spd": 55,
+            "spe": 95
+        },
+        "forms": [
+            "elekid"
+        ]
+    },
+    "magby": {
+        "name": "Magby",
+        "dex": 240,
+        "types": [
+            "fire"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 45,
+            "atk": 75,
+            "def": 37,
+            "spa": 70,
+            "spd": 55,
+            "spe": 83
+        },
+        "forms": [
+            "magby"
+        ]
+    },
+    "blissey": {
+        "name": "Blissey",
+        "dex": 242,
+        "types": [
+            "normal"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 255,
+            "atk": 10,
+            "def": 10,
+            "spa": 75,
+            "spd": 135,
+            "spe": 55
+        },
+        "forms": [
+            "blissey"
+        ]
+    },
+    "wurmple": {
+        "name": "Wurmple",
+        "dex": 265,
+        "types": [
+            "bug"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 45,
+            "atk": 45,
+            "def": 35,
+            "spa": 20,
+            "spd": 30,
+            "spe": 20
+        },
+        "forms": [
+            "wurmple"
+        ]
+    },
+    "silcoon": {
+        "name": "Silcoon",
+        "dex": 266,
+        "types": [
+            "bug"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 50,
+            "atk": 35,
+            "def": 55,
+            "spa": 25,
+            "spd": 25,
+            "spe": 15
+        },
+        "forms": [
+            "silcoon"
+        ]
+    },
+    "beautifly": {
+        "name": "Beautifly",
+        "dex": 267,
+        "types": [
+            "bug",
+            "flying"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 60,
+            "atk": 70,
+            "def": 50,
+            "spa": 100,
+            "spd": 50,
+            "spe": 65
+        },
+        "forms": [
+            "beautifly"
+        ]
+    },
+    "cascoon": {
+        "name": "Cascoon",
+        "dex": 268,
+        "types": [
+            "bug"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 50,
+            "atk": 35,
+            "def": 55,
+            "spa": 25,
+            "spd": 25,
+            "spe": 15
+        },
+        "forms": [
+            "cascoon"
+        ]
+    },
+    "dustox": {
+        "name": "Dustox",
+        "dex": 269,
+        "types": [
+            "bug",
+            "poison"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 60,
+            "atk": 50,
+            "def": 70,
+            "spa": 50,
+            "spd": 90,
+            "spe": 65
+        },
+        "forms": [
+            "dustox"
+        ]
+    },
+    "ralts": {
+        "name": "Ralts",
+        "dex": 280,
+        "types": [
+            "psychic",
+            "fairy"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 28,
+            "atk": 25,
+            "def": 25,
+            "spa": 45,
+            "spd": 35,
+            "spe": 40
+        },
+        "forms": [
+            "ralts"
+        ]
+    },
+    "kirlia": {
+        "name": "Kirlia",
+        "dex": 281,
+        "types": [
+            "psychic",
+            "fairy"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 38,
+            "atk": 35,
+            "def": 35,
+            "spa": 65,
+            "spd": 55,
+            "spe": 50
+        },
+        "forms": [
+            "kirlia"
+        ]
+    },
+    "gardevoir": {
+        "name": "Gardevoir",
+        "dex": 282,
+        "types": [
+            "psychic",
+            "fairy"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 68,
+            "atk": 65,
+            "def": 65,
+            "spa": 125,
+            "spd": 115,
+            "spe": 80
+        },
+        "forms": [
+            "gardevoir"
+        ]
+    },
+    "nosepass": {
+        "name": "Nosepass",
+        "dex": 299,
+        "types": [
+            "rock"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 30,
+            "atk": 45,
+            "def": 135,
+            "spa": 45,
+            "spd": 90,
+            "spe": 30
+        },
+        "forms": [
+            "nosepass"
+        ]
+    },
+    "roselia": {
+        "name": "Roselia",
+        "dex": 315,
+        "types": [
+            "grass",
+            "poison"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 50,
+            "atk": 60,
+            "def": 45,
+            "spa": 100,
+            "spd": 80,
+            "spe": 65
+        },
+        "forms": [
+            "roselia"
+        ]
+    },
+    "barboach": {
+        "name": "Barboach",
+        "dex": 339,
+        "types": [
+            "water",
+            "ground"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 50,
+            "atk": 48,
+            "def": 43,
+            "spa": 46,
+            "spd": 41,
+            "spe": 60
+        },
+        "forms": [
+            "barboach"
+        ]
+    },
+    "whiscash": {
+        "name": "Whiscash",
+        "dex": 340,
+        "types": [
+            "water",
+            "ground"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 110,
+            "atk": 78,
+            "def": 73,
+            "spa": 76,
+            "spd": 71,
+            "spe": 60
+        },
+        "forms": [
+            "whiscash"
+        ]
+    },
+    "duskull": {
+        "name": "Duskull",
+        "dex": 355,
+        "types": [
+            "ghost"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 20,
+            "atk": 40,
+            "def": 90,
+            "spa": 30,
+            "spd": 90,
+            "spe": 25
+        },
+        "forms": [
+            "duskull"
+        ]
+    },
+    "dusclops": {
+        "name": "Dusclops",
+        "dex": 356,
+        "types": [
+            "ghost"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 40,
+            "atk": 70,
+            "def": 130,
+            "spa": 60,
+            "spd": 130,
+            "spe": 25
+        },
+        "forms": [
+            "dusclops"
+        ]
+    },
+    "chimecho": {
+        "name": "Chimecho",
+        "dex": 358,
+        "types": [
+            "psychic"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 75,
+            "atk": 50,
+            "def": 80,
+            "spa": 95,
+            "spd": 90,
+            "spe": 65
+        },
+        "forms": [
+            "chimecho"
+        ]
+    },
+    "snorunt": {
+        "name": "Snorunt",
+        "dex": 361,
+        "types": [
+            "ice"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 50,
+            "atk": 50,
+            "def": 50,
+            "spa": 50,
+            "spd": 50,
+            "spe": 50
+        },
+        "forms": [
+            "snorunt"
+        ]
+    },
+    "glalie": {
+        "name": "Glalie",
+        "dex": 362,
+        "types": [
+            "ice"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 80,
+            "atk": 80,
+            "def": 80,
+            "spa": 80,
+            "spd": 80,
+            "spe": 80
+        },
+        "forms": [
+            "glalie"
+        ]
+    },
+    "spheal": {
+        "name": "Spheal",
+        "dex": 363,
+        "types": [
+            "ice",
+            "water"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 70,
+            "atk": 40,
+            "def": 50,
+            "spa": 55,
+            "spd": 50,
+            "spe": 25
+        },
+        "forms": [
+            "spheal"
+        ]
+    },
+    "sealeo": {
+        "name": "Sealeo",
+        "dex": 364,
+        "types": [
+            "ice",
+            "water"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 90,
+            "atk": 60,
+            "def": 70,
+            "spa": 75,
+            "spd": 70,
+            "spe": 45
+        },
+        "forms": [
+            "sealeo"
+        ]
+    },
+    "walrein": {
+        "name": "Walrein",
+        "dex": 365,
+        "types": [
+            "ice",
+            "water"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 110,
+            "atk": 80,
+            "def": 90,
+            "spa": 95,
+            "spd": 90,
+            "spe": 65
+        },
+        "forms": [
+            "walrein"
+        ]
+    },
+    "turtwig": {
+        "name": "Turtwig",
+        "dex": 387,
+        "types": [
+            "grass"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 55,
+            "atk": 68,
+            "def": 64,
+            "spa": 45,
+            "spd": 55,
+            "spe": 31
+        },
+        "forms": [
+            "turtwig"
+        ]
+    },
+    "grotle": {
+        "name": "Grotle",
+        "dex": 388,
+        "types": [
+            "grass"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 75,
+            "atk": 89,
+            "def": 85,
+            "spa": 55,
+            "spd": 65,
+            "spe": 36
+        },
+        "forms": [
+            "grotle"
+        ]
+    },
+    "torterra": {
+        "name": "Torterra",
+        "dex": 389,
+        "types": [
+            "grass",
+            "ground"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 95,
+            "atk": 109,
+            "def": 105,
+            "spa": 75,
+            "spd": 85,
+            "spe": 56
+        },
+        "forms": [
+            "torterra"
+        ]
+    },
+    "chimchar": {
+        "name": "Chimchar",
+        "dex": 390,
+        "types": [
+            "fire"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 44,
+            "atk": 58,
+            "def": 44,
+            "spa": 58,
+            "spd": 44,
+            "spe": 61
+        },
+        "forms": [
+            "chimchar"
+        ]
+    },
+    "monferno": {
+        "name": "Monferno",
+        "dex": 391,
+        "types": [
+            "fire",
+            "fighting"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 64,
+            "atk": 78,
+            "def": 52,
+            "spa": 78,
+            "spd": 52,
+            "spe": 81
+        },
+        "forms": [
+            "monferno"
+        ]
+    },
+    "infernape": {
+        "name": "Infernape",
+        "dex": 392,
+        "types": [
+            "fire",
+            "fighting"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 76,
+            "atk": 104,
+            "def": 71,
+            "spa": 104,
+            "spd": 71,
+            "spe": 108
+        },
+        "forms": [
+            "infernape"
+        ]
+    },
+    "piplup": {
+        "name": "Piplup",
+        "dex": 393,
+        "types": [
+            "water"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 53,
+            "atk": 51,
+            "def": 53,
+            "spa": 61,
+            "spd": 56,
+            "spe": 40
+        },
+        "forms": [
+            "piplup"
+        ]
+    },
+    "prinplup": {
+        "name": "Prinplup",
+        "dex": 394,
+        "types": [
+            "water"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 64,
+            "atk": 66,
+            "def": 68,
+            "spa": 81,
+            "spd": 76,
+            "spe": 50
+        },
+        "forms": [
+            "prinplup"
+        ]
+    },
+    "empoleon": {
+        "name": "Empoleon",
+        "dex": 395,
+        "types": [
+            "water",
+            "steel"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 84,
+            "atk": 86,
+            "def": 88,
+            "spa": 111,
+            "spd": 101,
+            "spe": 60
+        },
+        "forms": [
+            "empoleon"
+        ]
+    },
+    "starly": {
+        "name": "Starly",
+        "dex": 396,
+        "types": [
+            "normal",
+            "flying"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 40,
+            "atk": 55,
+            "def": 30,
+            "spa": 30,
+            "spd": 30,
+            "spe": 60
+        },
+        "forms": [
+            "starly"
+        ]
+    },
+    "staravia": {
+        "name": "Staravia",
+        "dex": 397,
+        "types": [
+            "normal",
+            "flying"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 55,
+            "atk": 75,
+            "def": 50,
+            "spa": 40,
+            "spd": 40,
+            "spe": 80
+        },
+        "forms": [
+            "staravia"
+        ]
+    },
+    "staraptor": {
+        "name": "Staraptor",
+        "dex": 398,
+        "types": [
+            "normal",
+            "flying"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 85,
+            "atk": 120,
+            "def": 70,
+            "spa": 50,
+            "spd": 60,
+            "spe": 100
+        },
+        "forms": [
+            "staraptor"
+        ]
+    },
+    "bidoof": {
+        "name": "Bidoof",
+        "dex": 399,
+        "types": [
+            "normal"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 59,
+            "atk": 45,
+            "def": 40,
+            "spa": 35,
+            "spd": 40,
+            "spe": 31
+        },
+        "forms": [
+            "bidoof"
+        ]
+    },
+    "bibarel": {
+        "name": "Bibarel",
+        "dex": 400,
+        "types": [
+            "normal",
+            "water"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 79,
+            "atk": 85,
+            "def": 60,
+            "spa": 55,
+            "spd": 60,
+            "spe": 71
+        },
+        "forms": [
+            "bibarel"
+        ]
+    },
+    "kricketot": {
+        "name": "Kricketot",
+        "dex": 401,
+        "types": [
+            "bug"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 37,
+            "atk": 25,
+            "def": 41,
+            "spa": 25,
+            "spd": 41,
+            "spe": 25
+        },
+        "forms": [
+            "kricketot"
+        ]
+    },
+    "kricketune": {
+        "name": "Kricketune",
+        "dex": 402,
+        "types": [
+            "bug"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 77,
+            "atk": 85,
+            "def": 51,
+            "spa": 55,
+            "spd": 51,
+            "spe": 65
+        },
+        "forms": [
+            "kricketune"
+        ]
+    },
+    "shinx": {
+        "name": "Shinx",
+        "dex": 403,
+        "types": [
+            "electric"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 45,
+            "atk": 65,
+            "def": 34,
+            "spa": 40,
+            "spd": 34,
+            "spe": 45
+        },
+        "forms": [
+            "shinx"
+        ]
+    },
+    "luxio": {
+        "name": "Luxio",
+        "dex": 404,
+        "types": [
+            "electric"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 60,
+            "atk": 85,
+            "def": 49,
+            "spa": 60,
+            "spd": 49,
+            "spe": 60
+        },
+        "forms": [
+            "luxio"
+        ]
+    },
+    "luxray": {
+        "name": "Luxray",
+        "dex": 405,
+        "types": [
+            "electric"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 80,
+            "atk": 120,
+            "def": 79,
+            "spa": 95,
+            "spd": 79,
+            "spe": 70
+        },
+        "forms": [
+            "luxray"
+        ]
+    },
+    "budew": {
+        "name": "Budew",
+        "dex": 406,
+        "types": [
+            "grass",
+            "poison"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 40,
+            "atk": 30,
+            "def": 35,
+            "spa": 50,
+            "spd": 70,
+            "spe": 55
+        },
+        "forms": [
+            "budew"
+        ]
+    },
+    "roserade": {
+        "name": "Roserade",
+        "dex": 407,
+        "types": [
+            "grass",
+            "poison"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 60,
+            "atk": 70,
+            "def": 65,
+            "spa": 125,
+            "spd": 105,
+            "spe": 90
+        },
+        "forms": [
+            "roserade"
+        ]
+    },
+    "cranidos": {
+        "name": "Cranidos",
+        "dex": 408,
+        "types": [
+            "rock"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 67,
+            "atk": 125,
+            "def": 40,
+            "spa": 30,
+            "spd": 30,
+            "spe": 58
+        },
+        "forms": [
+            "cranidos"
+        ]
+    },
+    "rampardos": {
+        "name": "Rampardos",
+        "dex": 409,
+        "types": [
+            "rock"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 97,
+            "atk": 165,
+            "def": 60,
+            "spa": 65,
+            "spd": 50,
+            "spe": 58
+        },
+        "forms": [
+            "rampardos"
+        ]
+    },
+    "shieldon": {
+        "name": "Shieldon",
+        "dex": 410,
+        "types": [
+            "rock",
+            "steel"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 30,
+            "atk": 42,
+            "def": 118,
+            "spa": 42,
+            "spd": 88,
+            "spe": 30
+        },
+        "forms": [
+            "shieldon"
+        ]
+    },
+    "bastiodon": {
+        "name": "Bastiodon",
+        "dex": 411,
+        "types": [
+            "rock",
+            "steel"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 60,
+            "atk": 52,
+            "def": 168,
+            "spa": 47,
+            "spd": 138,
+            "spe": 30
+        },
+        "forms": [
+            "bastiodon"
+        ]
+    },
+    "burmy": {
+        "name": "Burmy",
+        "dex": 412,
+        "types": [
+            "bug"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 40,
+            "atk": 29,
+            "def": 45,
+            "spa": 29,
+            "spd": 45,
+            "spe": 36
+        },
+        "forms": [
+            "burmy"
+        ]
+    },
+    "wormadam-plant": {
+        "name": "Wormadam",
+        "dex": 413,
+        "types": [
+            "bug",
+            "grass"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 60,
+            "atk": 59,
+            "def": 85,
+            "spa": 79,
+            "spd": 105,
+            "spe": 36
+        },
+        "forms": [
+            "wormadam-plant",
+            "wormadam-sandy",
+            "wormadam-trash"
+        ]
+    },
+    "wormadam-sandy": {
+        "name": "Sandy Wormadam",
+        "dex": 413,
+        "types": [
+            "bug",
+            "ground"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 60,
+            "atk": 79,
+            "def": 105,
+            "spa": 59,
+            "spd": 85,
+            "spe": 36
+        },
+        "forms": [
+            "wormadam-plant",
+            "wormadam-sandy",
+            "wormadam-trash"
+        ]
+    },
+    "wormadam-trash": {
+        "name": "Trash Wormadam",
+        "dex": 413,
+        "types": [
+            "bug",
+            "steel"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 60,
+            "atk": 69,
+            "def": 95,
+            "spa": 69,
+            "spd": 95,
+            "spe": 36
+        },
+        "forms": [
+            "wormadam-plant",
+            "wormadam-sandy",
+            "wormadam-trash"
+        ]
+    },
+    "mothim": {
+        "name": "Mothim",
+        "dex": 414,
+        "types": [
+            "bug",
+            "flying"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 70,
+            "atk": 94,
+            "def": 50,
+            "spa": 94,
+            "spd": 50,
+            "spe": 66
+        },
+        "forms": [
+            "mothim"
+        ]
+    },
+    "combee": {
+        "name": "Combee",
+        "dex": 415,
+        "types": [
+            "bug",
+            "flying"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 30,
+            "atk": 30,
+            "def": 42,
+            "spa": 30,
+            "spd": 42,
+            "spe": 70
+        },
+        "forms": [
+            "combee"
+        ]
+    },
+    "vespiquen": {
+        "name": "Vespiquen",
+        "dex": 416,
+        "types": [
+            "bug",
+            "flying"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 70,
+            "atk": 80,
+            "def": 102,
+            "spa": 80,
+            "spd": 102,
+            "spe": 40
+        },
+        "forms": [
+            "vespiquen"
+        ]
+    },
+    "pachirisu": {
+        "name": "Pachirisu",
+        "dex": 417,
+        "types": [
+            "electric"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 60,
+            "atk": 45,
+            "def": 70,
+            "spa": 45,
+            "spd": 90,
+            "spe": 95
+        },
+        "forms": [
+            "pachirisu"
+        ]
+    },
+    "buizel": {
+        "name": "Buizel",
+        "dex": 418,
+        "types": [
+            "water"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 55,
+            "atk": 65,
+            "def": 35,
+            "spa": 60,
+            "spd": 30,
+            "spe": 85
+        },
+        "forms": [
+            "buizel"
+        ]
+    },
+    "floatzel": {
+        "name": "Floatzel",
+        "dex": 419,
+        "types": [
+            "water"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 85,
+            "atk": 105,
+            "def": 55,
+            "spa": 85,
+            "spd": 50,
+            "spe": 115
+        },
+        "forms": [
+            "floatzel"
+        ]
+    },
+    "cherubi": {
+        "name": "Cherubi",
+        "dex": 420,
+        "types": [
+            "grass"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 45,
+            "atk": 35,
+            "def": 45,
+            "spa": 62,
+            "spd": 53,
+            "spe": 35
+        },
+        "forms": [
+            "cherubi"
+        ]
+    },
+    "cherrim": {
+        "name": "Cherrim",
+        "dex": 421,
+        "types": [
+            "grass"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 70,
+            "atk": 60,
+            "def": 70,
+            "spa": 87,
+            "spd": 78,
+            "spe": 85
+        },
+        "forms": [
+            "cherrim"
+        ]
+    },
+    "shellos": {
+        "name": "Shellos",
+        "dex": 422,
+        "types": [
+            "water"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 76,
+            "atk": 48,
+            "def": 48,
+            "spa": 57,
+            "spd": 62,
+            "spe": 34
+        },
+        "forms": [
+            "shellos"
+        ]
+    },
+    "gastrodon": {
+        "name": "Gastrodon",
+        "dex": 423,
+        "types": [
+            "water",
+            "ground"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 111,
+            "atk": 83,
+            "def": 68,
+            "spa": 92,
+            "spd": 82,
+            "spe": 39
+        },
+        "forms": [
+            "gastrodon"
+        ]
+    },
+    "ambipom": {
+        "name": "Ambipom",
+        "dex": 424,
+        "types": [
+            "normal"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 75,
+            "atk": 100,
+            "def": 66,
+            "spa": 60,
+            "spd": 66,
+            "spe": 115
+        },
+        "forms": [
+            "ambipom"
+        ]
+    },
+    "drifloon": {
+        "name": "Drifloon",
+        "dex": 425,
+        "types": [
+            "ghost",
+            "flying"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 90,
+            "atk": 50,
+            "def": 34,
+            "spa": 60,
+            "spd": 44,
+            "spe": 70
+        },
+        "forms": [
+            "drifloon"
+        ]
+    },
+    "drifblim": {
+        "name": "Drifblim",
+        "dex": 426,
+        "types": [
+            "ghost",
+            "flying"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 150,
+            "atk": 80,
+            "def": 44,
+            "spa": 90,
+            "spd": 54,
+            "spe": 80
+        },
+        "forms": [
+            "drifblim"
+        ]
+    },
+    "buneary": {
+        "name": "Buneary",
+        "dex": 427,
+        "types": [
+            "normal"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 55,
+            "atk": 66,
+            "def": 44,
+            "spa": 44,
+            "spd": 56,
+            "spe": 85
+        },
+        "forms": [
+            "buneary"
+        ]
+    },
+    "lopunny": {
+        "name": "Lopunny",
+        "dex": 428,
+        "types": [
+            "normal"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 65,
+            "atk": 76,
+            "def": 84,
+            "spa": 54,
+            "spd": 96,
+            "spe": 105
+        },
+        "forms": [
+            "lopunny"
+        ]
+    },
+    "mismagius": {
+        "name": "Mismagius",
+        "dex": 429,
+        "types": [
+            "ghost"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 60,
+            "atk": 60,
+            "def": 60,
+            "spa": 105,
+            "spd": 105,
+            "spe": 105
+        },
+        "forms": [
+            "mismagius"
+        ]
+    },
+    "honchkrow": {
+        "name": "Honchkrow",
+        "dex": 430,
+        "types": [
+            "dark",
+            "flying"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 100,
+            "atk": 125,
+            "def": 52,
+            "spa": 105,
+            "spd": 52,
+            "spe": 71
+        },
+        "forms": [
+            "honchkrow"
+        ]
+    },
+    "glameow": {
+        "name": "Glameow",
+        "dex": 431,
+        "types": [
+            "normal"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 49,
+            "atk": 55,
+            "def": 42,
+            "spa": 42,
+            "spd": 37,
+            "spe": 85
+        },
+        "forms": [
+            "glameow"
+        ]
+    },
+    "purugly": {
+        "name": "Purugly",
+        "dex": 432,
+        "types": [
+            "normal"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 71,
+            "atk": 82,
+            "def": 64,
+            "spa": 64,
+            "spd": 59,
+            "spe": 112
+        },
+        "forms": [
+            "purugly"
+        ]
+    },
+    "chingling": {
+        "name": "Chingling",
+        "dex": 433,
+        "types": [
+            "psychic"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 45,
+            "atk": 30,
+            "def": 50,
+            "spa": 65,
+            "spd": 50,
+            "spe": 45
+        },
+        "forms": [
+            "chingling"
+        ]
+    },
+    "stunky": {
+        "name": "Stunky",
+        "dex": 434,
+        "types": [
+            "poison",
+            "dark"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 63,
+            "atk": 63,
+            "def": 47,
+            "spa": 41,
+            "spd": 41,
+            "spe": 74
+        },
+        "forms": [
+            "stunky"
+        ]
+    },
+    "skuntank": {
+        "name": "Skuntank",
+        "dex": 435,
+        "types": [
+            "poison",
+            "dark"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 103,
+            "atk": 93,
+            "def": 67,
+            "spa": 71,
+            "spd": 61,
+            "spe": 84
+        },
+        "forms": [
+            "skuntank"
+        ]
+    },
+    "bronzor": {
+        "name": "Bronzor",
+        "dex": 436,
+        "types": [
+            "steel",
+            "psychic"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 57,
+            "atk": 24,
+            "def": 86,
+            "spa": 24,
+            "spd": 86,
+            "spe": 23
+        },
+        "forms": [
+            "bronzor"
+        ]
+    },
+    "bronzong": {
+        "name": "Bronzong",
+        "dex": 437,
+        "types": [
+            "steel",
+            "psychic"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 67,
+            "atk": 89,
+            "def": 116,
+            "spa": 79,
+            "spd": 116,
+            "spe": 33
+        },
+        "forms": [
+            "bronzong"
+        ]
+    },
+    "bonsly": {
+        "name": "Bonsly",
+        "dex": 438,
+        "types": [
+            "rock"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 50,
+            "atk": 80,
+            "def": 95,
+            "spa": 10,
+            "spd": 45,
+            "spe": 10
+        },
+        "forms": [
+            "bonsly"
+        ]
+    },
+    "mime-jr": {
+        "name": "Mime Jr.",
+        "dex": 439,
+        "types": [
+            "psychic",
+            "fairy"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 20,
+            "atk": 25,
+            "def": 45,
+            "spa": 70,
+            "spd": 90,
+            "spe": 60
+        },
+        "forms": [
+            "mime-jr"
+        ]
+    },
+    "happiny": {
+        "name": "Happiny",
+        "dex": 440,
+        "types": [
+            "normal"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 100,
+            "atk": 5,
+            "def": 5,
+            "spa": 15,
+            "spd": 65,
+            "spe": 30
+        },
+        "forms": [
+            "happiny"
+        ]
+    },
+    "chatot": {
+        "name": "Chatot",
+        "dex": 441,
+        "types": [
+            "normal",
+            "flying"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 76,
+            "atk": 65,
+            "def": 45,
+            "spa": 92,
+            "spd": 42,
+            "spe": 91
+        },
+        "forms": [
+            "chatot"
+        ]
+    },
+    "spiritomb": {
+        "name": "Spiritomb",
+        "dex": 442,
+        "types": [
+            "ghost",
+            "dark"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 50,
+            "atk": 92,
+            "def": 108,
+            "spa": 92,
+            "spd": 108,
+            "spe": 35
+        },
+        "forms": [
+            "spiritomb"
+        ]
+    },
+    "gible": {
+        "name": "Gible",
+        "dex": 443,
+        "types": [
+            "dragon",
+            "ground"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 58,
+            "atk": 70,
+            "def": 45,
+            "spa": 40,
+            "spd": 45,
+            "spe": 42
+        },
+        "forms": [
+            "gible"
+        ]
+    },
+    "gabite": {
+        "name": "Gabite",
+        "dex": 444,
+        "types": [
+            "dragon",
+            "ground"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 68,
+            "atk": 90,
+            "def": 65,
+            "spa": 50,
+            "spd": 55,
+            "spe": 82
+        },
+        "forms": [
+            "gabite"
+        ]
+    },
+    "garchomp": {
+        "name": "Garchomp",
+        "dex": 445,
+        "types": [
+            "dragon",
+            "ground"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 108,
+            "atk": 130,
+            "def": 95,
+            "spa": 80,
+            "spd": 85,
+            "spe": 102
+        },
+        "forms": [
+            "garchomp"
+        ]
+    },
+    "munchlax": {
+        "name": "Munchlax",
+        "dex": 446,
+        "types": [
+            "normal"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 135,
+            "atk": 85,
+            "def": 40,
+            "spa": 40,
+            "spd": 85,
+            "spe": 5
+        },
+        "forms": [
+            "munchlax"
+        ]
+    },
+    "riolu": {
+        "name": "Riolu",
+        "dex": 447,
+        "types": [
+            "fighting"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 40,
+            "atk": 70,
+            "def": 40,
+            "spa": 35,
+            "spd": 40,
+            "spe": 60
+        },
+        "forms": [
+            "riolu"
+        ]
+    },
+    "lucario": {
+        "name": "Lucario",
+        "dex": 448,
+        "types": [
+            "fighting",
+            "steel"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 70,
+            "atk": 110,
+            "def": 70,
+            "spa": 115,
+            "spd": 70,
+            "spe": 90
+        },
+        "forms": [
+            "lucario"
+        ]
+    },
+    "hippopotas": {
+        "name": "Hippopotas",
+        "dex": 449,
+        "types": [
+            "ground"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 68,
+            "atk": 72,
+            "def": 78,
+            "spa": 38,
+            "spd": 42,
+            "spe": 32
+        },
+        "forms": [
+            "hippopotas"
+        ]
+    },
+    "hippowdon": {
+        "name": "Hippowdon",
+        "dex": 450,
+        "types": [
+            "ground"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 108,
+            "atk": 112,
+            "def": 118,
+            "spa": 68,
+            "spd": 72,
+            "spe": 47
+        },
+        "forms": [
+            "hippowdon"
+        ]
+    },
+    "skorupi": {
+        "name": "Skorupi",
+        "dex": 451,
+        "types": [
+            "poison",
+            "bug"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 40,
+            "atk": 50,
+            "def": 90,
+            "spa": 30,
+            "spd": 55,
+            "spe": 65
+        },
+        "forms": [
+            "skorupi"
+        ]
+    },
+    "drapion": {
+        "name": "Drapion",
+        "dex": 452,
+        "types": [
+            "poison",
+            "dark"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 70,
+            "atk": 90,
+            "def": 110,
+            "spa": 60,
+            "spd": 75,
+            "spe": 95
+        },
+        "forms": [
+            "drapion"
+        ]
+    },
+    "croagunk": {
+        "name": "Croagunk",
+        "dex": 453,
+        "types": [
+            "poison",
+            "fighting"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 48,
+            "atk": 61,
+            "def": 40,
+            "spa": 61,
+            "spd": 40,
+            "spe": 50
+        },
+        "forms": [
+            "croagunk"
+        ]
+    },
+    "toxicroak": {
+        "name": "Toxicroak",
+        "dex": 454,
+        "types": [
+            "poison",
+            "fighting"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 83,
+            "atk": 106,
+            "def": 65,
+            "spa": 86,
+            "spd": 65,
+            "spe": 85
+        },
+        "forms": [
+            "toxicroak"
+        ]
+    },
+    "carnivine": {
+        "name": "Carnivine",
+        "dex": 455,
+        "types": [
+            "grass"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 74,
+            "atk": 100,
+            "def": 72,
+            "spa": 90,
+            "spd": 72,
+            "spe": 46
+        },
+        "forms": [
+            "carnivine"
+        ]
+    },
+    "finneon": {
+        "name": "Finneon",
+        "dex": 456,
+        "types": [
+            "water"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 49,
+            "atk": 49,
+            "def": 56,
+            "spa": 49,
+            "spd": 61,
+            "spe": 66
+        },
+        "forms": [
+            "finneon"
+        ]
+    },
+    "lumineon": {
+        "name": "Lumineon",
+        "dex": 457,
+        "types": [
+            "water"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 69,
+            "atk": 69,
+            "def": 76,
+            "spa": 69,
+            "spd": 86,
+            "spe": 91
+        },
+        "forms": [
+            "lumineon"
+        ]
+    },
+    "mantyke": {
+        "name": "Mantyke",
+        "dex": 458,
+        "types": [
+            "water",
+            "flying"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 45,
+            "atk": 20,
+            "def": 50,
+            "spa": 60,
+            "spd": 120,
+            "spe": 50
+        },
+        "forms": [
+            "mantyke"
+        ]
+    },
+    "snover": {
+        "name": "Snover",
+        "dex": 459,
+        "types": [
+            "grass",
+            "ice"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 60,
+            "atk": 62,
+            "def": 50,
+            "spa": 62,
+            "spd": 60,
+            "spe": 40
+        },
+        "forms": [
+            "snover"
+        ]
+    },
+    "abomasnow": {
+        "name": "Abomasnow",
+        "dex": 460,
+        "types": [
+            "grass",
+            "ice"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 90,
+            "atk": 92,
+            "def": 75,
+            "spa": 92,
+            "spd": 85,
+            "spe": 60
+        },
+        "forms": [
+            "abomasnow"
+        ]
+    },
+    "weavile": {
+        "name": "Weavile",
+        "dex": 461,
+        "types": [
+            "dark",
+            "ice"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 70,
+            "atk": 120,
+            "def": 65,
+            "spa": 45,
+            "spd": 85,
+            "spe": 125
+        },
+        "forms": [
+            "weavile"
+        ]
+    },
+    "magnezone": {
+        "name": "Magnezone",
+        "dex": 462,
+        "types": [
+            "electric",
+            "steel"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 70,
+            "atk": 70,
+            "def": 115,
+            "spa": 130,
+            "spd": 90,
+            "spe": 60
+        },
+        "forms": [
+            "magnezone"
+        ]
+    },
+    "lickilicky": {
+        "name": "Lickilicky",
+        "dex": 463,
+        "types": [
+            "normal"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 110,
+            "atk": 85,
+            "def": 95,
+            "spa": 80,
+            "spd": 95,
+            "spe": 50
+        },
+        "forms": [
+            "lickilicky"
+        ]
+    },
+    "rhyperior": {
+        "name": "Rhyperior",
+        "dex": 464,
+        "types": [
+            "ground",
+            "rock"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 115,
+            "atk": 140,
+            "def": 130,
+            "spa": 55,
+            "spd": 55,
+            "spe": 40
+        },
+        "forms": [
+            "rhyperior"
+        ]
+    },
+    "tangrowth": {
+        "name": "Tangrowth",
+        "dex": 465,
+        "types": [
+            "grass"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 100,
+            "atk": 100,
+            "def": 125,
+            "spa": 110,
+            "spd": 50,
+            "spe": 50
+        },
+        "forms": [
+            "tangrowth"
+        ]
+    },
+    "electivire": {
+        "name": "Electivire",
+        "dex": 466,
+        "types": [
+            "electric"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 75,
+            "atk": 123,
+            "def": 67,
+            "spa": 95,
+            "spd": 85,
+            "spe": 95
+        },
+        "forms": [
+            "electivire"
+        ]
+    },
+    "magmortar": {
+        "name": "Magmortar",
+        "dex": 467,
+        "types": [
+            "fire"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 75,
+            "atk": 95,
+            "def": 67,
+            "spa": 125,
+            "spd": 95,
+            "spe": 83
+        },
+        "forms": [
+            "magmortar"
+        ]
+    },
+    "togekiss": {
+        "name": "Togekiss",
+        "dex": 468,
+        "types": [
+            "fairy",
+            "flying"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 85,
+            "atk": 50,
+            "def": 95,
+            "spa": 120,
+            "spd": 115,
+            "spe": 80
+        },
+        "forms": [
+            "togekiss"
+        ]
+    },
+    "yanmega": {
+        "name": "Yanmega",
+        "dex": 469,
+        "types": [
+            "bug",
+            "flying"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 86,
+            "atk": 76,
+            "def": 86,
+            "spa": 116,
+            "spd": 56,
+            "spe": 95
+        },
+        "forms": [
+            "yanmega"
+        ]
+    },
+    "leafeon": {
+        "name": "Leafeon",
+        "dex": 470,
+        "types": [
+            "grass"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 65,
+            "atk": 110,
+            "def": 130,
+            "spa": 60,
+            "spd": 65,
+            "spe": 95
+        },
+        "forms": [
+            "leafeon"
+        ]
+    },
+    "glaceon": {
+        "name": "Glaceon",
+        "dex": 471,
+        "types": [
+            "ice"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 65,
+            "atk": 60,
+            "def": 110,
+            "spa": 130,
+            "spd": 95,
+            "spe": 65
+        },
+        "forms": [
+            "glaceon"
+        ]
+    },
+    "gliscor": {
+        "name": "Gliscor",
+        "dex": 472,
+        "types": [
+            "ground",
+            "flying"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 75,
+            "atk": 95,
+            "def": 125,
+            "spa": 45,
+            "spd": 75,
+            "spe": 95
+        },
+        "forms": [
+            "gliscor"
+        ]
+    },
+    "mamoswine": {
+        "name": "Mamoswine",
+        "dex": 473,
+        "types": [
+            "ice",
+            "ground"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 110,
+            "atk": 130,
+            "def": 80,
+            "spa": 70,
+            "spd": 60,
+            "spe": 80
+        },
+        "forms": [
+            "mamoswine"
+        ]
+    },
+    "porygon-z": {
+        "name": "Porygon-Z",
+        "dex": 474,
+        "types": [
+            "normal"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 85,
+            "atk": 80,
+            "def": 70,
+            "spa": 135,
+            "spd": 75,
+            "spe": 90
+        },
+        "forms": [
+            "porygon-z"
+        ]
+    },
+    "gallade": {
+        "name": "Gallade",
+        "dex": 475,
+        "types": [
+            "psychic",
+            "fighting"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 68,
+            "atk": 125,
+            "def": 65,
+            "spa": 65,
+            "spd": 115,
+            "spe": 80
+        },
+        "forms": [
+            "gallade"
+        ]
+    },
+    "probopass": {
+        "name": "Probopass",
+        "dex": 476,
+        "types": [
+            "rock",
+            "steel"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 60,
+            "atk": 55,
+            "def": 145,
+            "spa": 75,
+            "spd": 150,
+            "spe": 40
+        },
+        "forms": [
+            "probopass"
+        ]
+    },
+    "dusknoir": {
+        "name": "Dusknoir",
+        "dex": 477,
+        "types": [
+            "ghost"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 45,
+            "atk": 100,
+            "def": 135,
+            "spa": 65,
+            "spd": 135,
+            "spe": 45
+        },
+        "forms": [
+            "dusknoir"
+        ]
+    },
+    "froslass": {
+        "name": "Froslass",
+        "dex": 478,
+        "types": [
+            "ice",
+            "ghost"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 70,
+            "atk": 80,
+            "def": 70,
+            "spa": 80,
+            "spd": 70,
+            "spe": 110
+        },
+        "forms": [
+            "froslass"
+        ]
+    },
+    "rotom": {
+        "name": "Rotom",
+        "dex": 479,
+        "types": [
+            "electric",
+            "ghost"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 50,
+            "atk": 50,
+            "def": 77,
+            "spa": 95,
+            "spd": 77,
+            "spe": 91
+        },
+        "forms": [
+            "rotom",
+            "rotom-heat",
+            "rotom-wash",
+            "rotom-frost",
+            "rotom-fan",
+            "rotom-mow"
+        ]
+    },
+    "rotom-heat": {
+        "name": "Heat Rotom",
+        "dex": 479,
+        "types": [
+            "electric",
+            "fire"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 50,
+            "atk": 65,
+            "def": 107,
+            "spa": 105,
+            "spd": 107,
+            "spe": 86
+        },
+        "forms": [
+            "rotom",
+            "rotom-heat",
+            "rotom-wash",
+            "rotom-frost",
+            "rotom-fan",
+            "rotom-mow"
+        ]
+    },
+    "rotom-wash": {
+        "name": "Wash Rotom",
+        "dex": 479,
+        "types": [
+            "electric",
+            "water"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 50,
+            "atk": 65,
+            "def": 107,
+            "spa": 105,
+            "spd": 107,
+            "spe": 86
+        },
+        "forms": [
+            "rotom",
+            "rotom-heat",
+            "rotom-wash",
+            "rotom-frost",
+            "rotom-fan",
+            "rotom-mow"
+        ]
+    },
+    "rotom-frost": {
+        "name": "Frost Rotom",
+        "dex": 479,
+        "types": [
+            "electric",
+            "ice"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 50,
+            "atk": 65,
+            "def": 107,
+            "spa": 105,
+            "spd": 107,
+            "spe": 86
+        },
+        "forms": [
+            "rotom",
+            "rotom-heat",
+            "rotom-wash",
+            "rotom-frost",
+            "rotom-fan",
+            "rotom-mow"
+        ]
+    },
+    "rotom-fan": {
+        "name": "Fan Rotom",
+        "dex": 479,
+        "types": [
+            "electric",
+            "flying"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 50,
+            "atk": 65,
+            "def": 107,
+            "spa": 105,
+            "spd": 107,
+            "spe": 86
+        },
+        "forms": [
+            "rotom",
+            "rotom-heat",
+            "rotom-wash",
+            "rotom-frost",
+            "rotom-fan",
+            "rotom-mow"
+        ]
+    },
+    "rotom-mow": {
+        "name": "Mow Rotom",
+        "dex": 479,
+        "types": [
+            "electric",
+            "grass"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 50,
+            "atk": 65,
+            "def": 107,
+            "spa": 105,
+            "spd": 107,
+            "spe": 86
+        },
+        "forms": [
+            "rotom",
+            "rotom-heat",
+            "rotom-wash",
+            "rotom-frost",
+            "rotom-fan",
+            "rotom-mow"
+        ]
+    },
+    "uxie": {
+        "name": "Uxie",
+        "dex": 480,
+        "types": [
+            "psychic"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 75,
+            "atk": 75,
+            "def": 130,
+            "spa": 75,
+            "spd": 130,
+            "spe": 95
+        },
+        "forms": [
+            "uxie"
+        ]
+    },
+    "mesprit": {
+        "name": "Mesprit",
+        "dex": 481,
+        "types": [
+            "psychic"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 80,
+            "atk": 105,
+            "def": 105,
+            "spa": 105,
+            "spd": 105,
+            "spe": 80
+        },
+        "forms": [
+            "mesprit"
+        ]
+    },
+    "azelf": {
+        "name": "Azelf",
+        "dex": 482,
+        "types": [
+            "psychic"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 75,
+            "atk": 125,
+            "def": 70,
+            "spa": 125,
+            "spd": 70,
+            "spe": 115
+        },
+        "forms": [
+            "azelf"
+        ]
+    },
+    "dialga": {
+        "name": "Dialga",
+        "dex": 483,
+        "types": [
+            "steel",
+            "dragon"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 100,
+            "atk": 120,
+            "def": 120,
+            "spa": 150,
+            "spd": 100,
+            "spe": 90
+        },
+        "forms": [
+            "dialga",
+            "dialga-origin"
+        ]
+    },
+    "dialga-origin": {
+        "name": "Origin Dialga",
+        "dex": 483,
+        "types": [
+            "steel",
+            "dragon"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 100,
+            "atk": 100,
+            "def": 120,
+            "spa": 150,
+            "spd": 120,
+            "spe": 90
+        },
+        "forms": [
+            "dialga",
+            "dialga-origin"
+        ]
+    },
+    "palkia": {
+        "name": "Palkia",
+        "dex": 484,
+        "types": [
+            "water",
+            "dragon"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 90,
+            "atk": 120,
+            "def": 100,
+            "spa": 150,
+            "spd": 120,
+            "spe": 100
+        },
+        "forms": [
+            "palkia",
+            "palkia-origin"
+        ]
+    },
+    "palkia-origin": {
+        "name": "Origin Palkia",
+        "dex": 484,
+        "types": [
+            "water",
+            "dragon"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 90,
+            "atk": 100,
+            "def": 100,
+            "spa": 150,
+            "spd": 120,
+            "spe": 120
+        },
+        "forms": [
+            "palkia",
+            "palkia-origin"
+        ]
+    },
+    "heatran": {
+        "name": "Heatran",
+        "dex": 485,
+        "types": [
+            "fire",
+            "steel"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 91,
+            "atk": 90,
+            "def": 106,
+            "spa": 130,
+            "spd": 106,
+            "spe": 77
+        },
+        "forms": [
+            "heatran"
+        ]
+    },
+    "regigigas": {
+        "name": "Regigigas",
+        "dex": 486,
+        "types": [
+            "normal"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 110,
+            "atk": 160,
+            "def": 110,
+            "spa": 80,
+            "spd": 110,
+            "spe": 100
+        },
+        "forms": [
+            "regigigas"
+        ]
+    },
+    "giratina-altered": {
+        "name": "Giratina",
+        "dex": 487,
+        "types": [
+            "ghost",
+            "dragon"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 150,
+            "atk": 100,
+            "def": 120,
+            "spa": 100,
+            "spd": 120,
+            "spe": 90
+        },
+        "forms": [
+            "giratina-altered",
+            "giratina-origin"
+        ]
+    },
+    "giratina-origin": {
+        "name": "Origin Giratina",
+        "dex": 487,
+        "types": [
+            "ghost",
+            "dragon"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 150,
+            "atk": 120,
+            "def": 100,
+            "spa": 120,
+            "spd": 100,
+            "spe": 90
+        },
+        "forms": [
+            "giratina-altered",
+            "giratina-origin"
+        ]
+    },
+    "cresselia": {
+        "name": "Cresselia",
+        "dex": 488,
+        "types": [
+            "psychic"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 120,
+            "atk": 70,
+            "def": 120,
+            "spa": 75,
+            "spd": 130,
+            "spe": 85
+        },
+        "forms": [
+            "cresselia"
+        ]
+    },
+    "phione": {
+        "name": "Phione",
+        "dex": 489,
+        "types": [
+            "water"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 80,
+            "atk": 80,
+            "def": 80,
+            "spa": 80,
+            "spd": 80,
+            "spe": 80
+        },
+        "forms": [
+            "phione"
+        ]
+    },
+    "manaphy": {
+        "name": "Manaphy",
+        "dex": 490,
+        "types": [
+            "water"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 100,
+            "atk": 100,
+            "def": 100,
+            "spa": 100,
+            "spd": 100,
+            "spe": 100
+        },
+        "forms": [
+            "manaphy"
+        ]
+    },
+    "darkrai": {
+        "name": "Darkrai",
+        "dex": 491,
+        "types": [
+            "dark"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 70,
+            "atk": 90,
+            "def": 90,
+            "spa": 135,
+            "spd": 90,
+            "spe": 125
+        },
+        "forms": [
+            "darkrai"
+        ]
+    },
+    "shaymin-land": {
+        "name": "Shaymin",
+        "dex": 492,
+        "types": [
+            "grass"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 100,
+            "atk": 100,
+            "def": 100,
+            "spa": 100,
+            "spd": 100,
+            "spe": 100
+        },
+        "forms": [
+            "shaymin-land",
+            "shaymin-sky"
+        ]
+    },
+    "shaymin-sky": {
+        "name": "Sky Shaymin",
+        "dex": 492,
+        "types": [
+            "grass",
+            "flying"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 100,
+            "atk": 103,
+            "def": 75,
+            "spa": 120,
+            "spd": 75,
+            "spe": 127
+        },
+        "forms": [
+            "shaymin-land",
+            "shaymin-sky"
+        ]
+    },
+    "arceus": {
+        "name": "Arceus",
+        "dex": 493,
+        "types": [
+            "normal"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 120,
+            "atk": 120,
+            "def": 120,
+            "spa": 120,
+            "spd": 120,
+            "spe": 120
+        },
+        "forms": [
+            "arceus"
+        ]
+    },
+    "oshawott": {
+        "name": "Oshawott",
+        "dex": 501,
+        "types": [
+            "water"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 55,
+            "atk": 55,
+            "def": 45,
+            "spa": 63,
+            "spd": 45,
+            "spe": 45
+        },
+        "forms": [
+            "oshawott"
+        ]
+    },
+    "dewott": {
+        "name": "Dewott",
+        "dex": 502,
+        "types": [
+            "water"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 75,
+            "atk": 75,
+            "def": 60,
+            "spa": 83,
+            "spd": 60,
+            "spe": 60
+        },
+        "forms": [
+            "dewott"
+        ]
+    },
+    "samurott-hisui": {
+        "name": "Hisuian Samurott",
+        "dex": 503,
+        "types": [
+            "water",
+            "dark"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 90,
+            "atk": 108,
+            "def": 80,
+            "spa": 100,
+            "spd": 65,
+            "spe": 85
+        },
+        "forms": [
+            "samurott-hisui"
+        ]
+    },
+    "petilil": {
+        "name": "Petilil",
+        "dex": 548,
+        "types": [
+            "grass"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 45,
+            "atk": 35,
+            "def": 50,
+            "spa": 70,
+            "spd": 50,
+            "spe": 30
+        },
+        "forms": [
+            "petilil"
+        ]
+    },
+    "lilligant-hisui": {
+        "name": "Hisuian Lilligant",
+        "dex": 549,
+        "types": [
+            "grass",
+            "fighting"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 70,
+            "atk": 105,
+            "def": 75,
+            "spa": 50,
+            "spd": 75,
+            "spe": 105
+        },
+        "forms": [
+            "lilligant-hisui"
+        ]
+    },
+    "basculin-white-striped": {
+        "name": "White-Striped Basculin",
+        "dex": 550,
+        "types": [
+            "water"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 70,
+            "atk": 92,
+            "def": 65,
+            "spa": 80,
+            "spd": 55,
+            "spe": 98
+        },
+        "forms": [
+            "basculin-white-striped"
+        ]
+    },
+    "zorua-hisui": {
+        "name": "Hisuian Zorua",
+        "dex": 570,
+        "types": [
+            "normal",
+            "ghost"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 35,
+            "atk": 60,
+            "def": 40,
+            "spa": 85,
+            "spd": 40,
+            "spe": 70
+        },
+        "forms": [
+            "zorua-hisui"
+        ]
+    },
+    "zoroark-hisui": {
+        "name": "Hisuian Zoroark",
+        "dex": 571,
+        "types": [
+            "normal",
+            "ghost"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 55,
+            "atk": 100,
+            "def": 60,
+            "spa": 125,
+            "spd": 60,
+            "spe": 110
+        },
+        "forms": [
+            "zoroark-hisui"
+        ]
+    },
+    "rufflet": {
+        "name": "Rufflet",
+        "dex": 627,
+        "types": [
+            "normal",
+            "flying"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 70,
+            "atk": 83,
+            "def": 50,
+            "spa": 37,
+            "spd": 50,
+            "spe": 60
+        },
+        "forms": [
+            "rufflet"
+        ]
+    },
+    "braviary-hisui": {
+        "name": "Hisuian Braviary",
+        "dex": 628,
+        "types": [
+            "psychic",
+            "flying"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 110,
+            "atk": 83,
+            "def": 70,
+            "spa": 112,
+            "spd": 70,
+            "spe": 65
+        },
+        "forms": [
+            "braviary-hisui"
+        ]
+    },
+    "tornadus-incarnate": {
+        "name": "Tornadus",
+        "dex": 641,
+        "types": [
+            "flying"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 79,
+            "atk": 115,
+            "def": 70,
+            "spa": 125,
+            "spd": 80,
+            "spe": 111
+        },
+        "forms": [
+            "tornadus-incarnate",
+            "tornadus-therian"
+        ]
+    },
+    "tornadus-therian": {
+        "name": "Therian Tornadus",
+        "dex": 641,
+        "types": [
+            "flying"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 79,
+            "atk": 100,
+            "def": 80,
+            "spa": 110,
+            "spd": 90,
+            "spe": 121
+        },
+        "forms": [
+            "tornadus-incarnate",
+            "tornadus-therian"
+        ]
+    },
+    "thundurus-incarnate": {
+        "name": "Thundurus",
+        "dex": 642,
+        "types": [
+            "electric",
+            "flying"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 79,
+            "atk": 115,
+            "def": 70,
+            "spa": 125,
+            "spd": 80,
+            "spe": 111
+        },
+        "forms": [
+            "thundurus-incarnate",
+            "thundurus-therian"
+        ]
+    },
+    "thundurus-therian": {
+        "name": "Therian Thundurus",
+        "dex": 642,
+        "types": [
+            "electric",
+            "flying"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 79,
+            "atk": 105,
+            "def": 70,
+            "spa": 145,
+            "spd": 80,
+            "spe": 101
+        },
+        "forms": [
+            "thundurus-incarnate",
+            "thundurus-therian"
+        ]
+    },
+    "landorus-incarnate": {
+        "name": "Landorus",
+        "dex": 645,
+        "types": [
+            "ground",
+            "flying"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 89,
+            "atk": 125,
+            "def": 90,
+            "spa": 115,
+            "spd": 80,
+            "spe": 101
+        },
+        "forms": [
+            "landorus-incarnate",
+            "landorus-therian"
+        ]
+    },
+    "landorus-therian": {
+        "name": "Therian Landorus",
+        "dex": 645,
+        "types": [
+            "ground",
+            "flying"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 89,
+            "atk": 145,
+            "def": 90,
+            "spa": 105,
+            "spd": 80,
+            "spe": 91
+        },
+        "forms": [
+            "landorus-incarnate",
+            "landorus-therian"
+        ]
+    },
+    "sylveon": {
+        "name": "Sylveon",
+        "dex": 700,
+        "types": [
+            "fairy"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 95,
+            "atk": 65,
+            "def": 65,
+            "spa": 110,
+            "spd": 130,
+            "spe": 60
+        },
+        "forms": [
+            "sylveon"
+        ]
+    },
+    "goomy": {
+        "name": "Goomy",
+        "dex": 704,
+        "types": [
+            "dragon"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 45,
+            "atk": 50,
+            "def": 35,
+            "spa": 55,
+            "spd": 75,
+            "spe": 40
+        },
+        "forms": [
+            "goomy"
+        ]
+    },
+    "sliggoo-hisui": {
+        "name": "Hisuian Sliggoo",
+        "dex": 705,
+        "types": [
+            "steel",
+            "dragon"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 58,
+            "atk": 75,
+            "def": 83,
+            "spa": 83,
+            "spd": 113,
+            "spe": 40
+        },
+        "forms": [
+            "sliggoo-hisui"
+        ]
+    },
+    "goodra-hisui": {
+        "name": "Hisuian Goodra",
+        "dex": 706,
+        "types": [
+            "steel",
+            "dragon"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 80,
+            "atk": 100,
+            "def": 100,
+            "spa": 110,
+            "spd": 150,
+            "spe": 60
+        },
+        "forms": [
+            "goodra-hisui"
+        ]
+    },
+    "bergmite": {
+        "name": "Bergmite",
+        "dex": 712,
+        "types": [
+            "ice"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 55,
+            "atk": 69,
+            "def": 85,
+            "spa": 32,
+            "spd": 35,
+            "spe": 28
+        },
+        "forms": [
+            "bergmite"
+        ]
+    },
+    "avalugg-hisui": {
+        "name": "Hisuian Avalugg",
+        "dex": 713,
+        "types": [
+            "ice",
+            "rock"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 95,
+            "atk": 127,
+            "def": 184,
+            "spa": 34,
+            "spd": 36,
+            "spe": 38
+        },
+        "forms": [
+            "avalugg-hisui"
+        ]
+    },
+    "rowlet": {
+        "name": "Rowlet",
+        "dex": 722,
+        "types": [
+            "grass",
+            "flying"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 68,
+            "atk": 55,
+            "def": 55,
+            "spa": 50,
+            "spd": 50,
+            "spe": 42
+        },
+        "forms": [
+            "rowlet"
+        ]
+    },
+    "dartrix": {
+        "name": "Dartrix",
+        "dex": 723,
+        "types": [
+            "grass",
+            "flying"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 78,
+            "atk": 75,
+            "def": 75,
+            "spa": 70,
+            "spd": 70,
+            "spe": 52
+        },
+        "forms": [
+            "dartrix"
+        ]
+    },
+    "decidueye-hisui": {
+        "name": "Hisuian Decidueye",
+        "dex": 724,
+        "types": [
+            "grass",
+            "fighting"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 88,
+            "atk": 112,
+            "def": 80,
+            "spa": 95,
+            "spd": 95,
+            "spe": 60
+        },
+        "forms": [
+            "decidueye-hisui"
+        ]
+    },
+    "wyrdeer": {
+        "name": "Wyrdeer",
+        "dex": 899,
+        "types": [
+            "normal",
+            "psychic"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 103,
+            "atk": 105,
+            "def": 72,
+            "spa": 105,
+            "spd": 75,
+            "spe": 65
+        },
+        "forms": [
+            "wyrdeer"
+        ]
+    },
+    "kleavor": {
+        "name": "Kleavor",
+        "dex": 900,
+        "types": [
+            "bug",
+            "rock"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 70,
+            "atk": 135,
+            "def": 95,
+            "spa": 45,
+            "spd": 70,
+            "spe": 85
+        },
+        "forms": [
+            "kleavor"
+        ]
+    },
+    "ursaluna": {
+        "name": "Ursaluna",
+        "dex": 901,
+        "types": [
+            "ground",
+            "normal"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 130,
+            "atk": 140,
+            "def": 105,
+            "spa": 45,
+            "spd": 80,
+            "spe": 50
+        },
+        "forms": [
+            "ursaluna"
+        ]
+    },
+    "basculegion-male": {
+        "name": "Basculegion",
+        "dex": 902,
+        "types": [
+            "water",
+            "ghost"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 120,
+            "atk": 112,
+            "def": 65,
+            "spa": 80,
+            "spd": 75,
+            "spe": 78
+        },
+        "forms": [
+            "basculegion-male",
+            "basculegion-female"
+        ]
+    },
+    "basculegion-female": {
+        "name": "Female Basculegion",
+        "dex": 902,
+        "types": [
+            "water",
+            "ghost"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 120,
+            "atk": 92,
+            "def": 65,
+            "spa": 100,
+            "spd": 75,
+            "spe": 78
+        },
+        "forms": [
+            "basculegion-male",
+            "basculegion-female"
+        ]
+    },
+    "sneasler": {
+        "name": "Sneasler",
+        "dex": 903,
+        "types": [
+            "fighting",
+            "poison"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 80,
+            "atk": 130,
+            "def": 60,
+            "spa": 40,
+            "spd": 80,
+            "spe": 120
+        },
+        "forms": [
+            "sneasler"
+        ]
+    },
+    "overqwil": {
+        "name": "Overqwil",
+        "dex": 904,
+        "types": [
+            "dark",
+            "poison"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 85,
+            "atk": 115,
+            "def": 95,
+            "spa": 65,
+            "spd": 65,
+            "spe": 85
+        },
+        "forms": [
+            "overqwil"
+        ]
+    },
+    "enamorus-incarnate": {
+        "name": "Enamorus",
+        "dex": 905,
+        "types": [
+            "fairy",
+            "flying"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 74,
+            "atk": 115,
+            "def": 70,
+            "spa": 135,
+            "spd": 80,
+            "spe": 106
+        },
+        "forms": [
+            "enamorus-incarnate",
+            "enamorus-therian"
+        ]
+    },
+    "enamorus-therian": {
+        "name": "Therian Enamorus",
+        "dex": 905,
+        "types": [
+            "fairy",
+            "flying"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 74,
+            "atk": 115,
+            "def": 110,
+            "spa": 135,
+            "spd": 100,
+            "spe": 46
+        },
+        "forms": [
+            "enamorus-incarnate",
+            "enamorus-therian"
+        ]
+    }
+}

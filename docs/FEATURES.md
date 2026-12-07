@@ -26,7 +26,7 @@ Chooses the game to compare in. The game decides which Pokémon are available an
 
 When a chosen Pokémon has other forms, buttons below it switch between them. For example, choosing Blastoise shows a button for Mega Blastoise. Every form is also listed in the search box on its own.
 
-Only forms whose stats, types or abilities differ from the default form are listed. Forms that differ only in looks, such as Pikachu's caps, are left out.
+A form is listed only if its stats, types or abilities differ from every other listed form. Forms that differ only in looks, such as Pikachu's caps, are left out.
 
 ### Main view
 
@@ -49,23 +49,7 @@ Optional detail below the main view. Each extra is its own component, added one 
 
 ## Data
 
-A script downloads everything the site needs from [PokéAPI](https://pokeapi.co/): stats, images, types, abilities and other fields. The site serves its own copy, so pages never call PokéAPI. This follows PokéAPI's fair use policy, which asks users to cache resources locally.
-
-Each Pokémon has two images:
-
-- **Artwork:** a high-quality image, used for most of the site.
-- **Sprite:** a small pixel sprite, used where space is tight, such as search results and icons.
-
-The script is run by hand when the data needs updating. It is not part of each build.
-
-### Games
-
-PokéAPI groups games into version groups, such as `red-blue` and `firered-leafgreen`. The script keeps a hand-written list of the mainline version groups and their display names. Everything else comes from PokéAPI.
-
-- **Which Pokémon are in a game.** A Pokémon or form is usable in a game if it has moves for that version group. PokéAPI's Pokédexes are not used, since they only list regional Pokédexes. For example, Mega Blastoise has moves only in the games with Mega Evolution.
-- **Which values it has.** Each version group names its generation. Older values are kept per generation in each Pokémon's `past_stats`, `past_types` and `past_abilities` fields.
-- **Games without abilities.** Generations I and II, Let's Go, Legends: Arceus and Legends: Z-A have no abilities. The hand-written list marks these games, and abilities are hidden for them.
-- **Requests.** PokéAPI rejects Python's default user agent. The script sends its own `User-Agent` header.
+A script downloads the data and images from [PokéAPI](https://pokeapi.co/) ahead of time, so pages never call PokéAPI. The format and the script's rules are in [DATA.md](DATA.md).
 
 ## Open questions
 

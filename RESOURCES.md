@@ -22,6 +22,8 @@ Every resource used in the development of this project.
 - **[PokéAPI](https://github.com/PokeAPI/pokeapi)** by Paul Hallett and the PokéAPI contributors ([BSD-3-Clause](https://github.com/PokeAPI/pokeapi/blob/master/LICENSE.md)). The source of every Pokémon's stats, types and abilities.
 - **[PokéAPI sprites](https://github.com/PokeAPI/sprites)** by the PokéAPI contributors ([CC0](https://github.com/PokeAPI/sprites/blob/master/LICENCE.txt)). The source of the artwork and sprites. The images themselves are copyright The Pokémon Company.
 
+- **[PokéAPI documentation](https://github.com/PokeAPI/pokeapi.co/blob/master/src/content/docs/v2/index.mdx)** by the PokéAPI contributors. The fair use policy and request rules the data script follows.
+
 Pokémon and Pokémon character names are trademarks of Nintendo. This is a non-commercial fan project.
 
 ## Tools
@@ -29,3 +31,4 @@ Pokémon and Pokémon character names are trademarks of Nintendo. This is a non-
 - **[Astro](https://docs.astro.build/)**, in particular **[manual setup](https://docs.astro.build/en/install-and-setup/)**, **[on-demand rendering](https://docs.astro.build/en/guides/on-demand-rendering/)** and **[fonts](https://docs.astro.build/en/guides/fonts/)**. The site framework.
 - **[Tailwind CSS with Astro](https://tailwindcss.com/docs/installation/framework-guides/astro)** and **[theme variables](https://tailwindcss.com/docs/theme)**. The styling setup and the colour palette.
 - **[Astro Cloudflare adapter](https://docs.astro.build/en/guides/integrations-guide/cloudflare/)** and **[Cloudflare Workers limits](https://developers.cloudflare.com/workers/platform/limits/)**. The deployment setup.
+- **[sharp](https://github.com/lovell/sharp)** by Lovell Fuller ([Apache-2.0](https://github.com/lovell/sharp/blob/main/LICENSE)). Converts the images to WebP.

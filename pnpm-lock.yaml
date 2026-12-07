@@ -245,6 +245,9 @@ importers:
                 specifier: ^4.3.5
                 version: 4.3.5
         devDependencies:
+            sharp:
+                specifier: ^0.35.6
+                version: 0.35.6
             wrangler:
                 specifier: ^4.171.0
                 version: 4.171.0
@@ -5095,7 +5098,6 @@ snapshots:
             "@img/sharp-win32-arm64": 0.35.6
             "@img/sharp-win32-ia32": 0.35.6
             "@img/sharp-win32-x64": 0.35.6
-        optional: true
 
     shiki@4.6.0:
         dependencies:

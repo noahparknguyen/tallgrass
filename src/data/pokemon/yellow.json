@@ -1,0 +1,2782 @@
+{
+    "bulbasaur": {
+        "name": "Bulbasaur",
+        "dex": 1,
+        "types": [
+            "grass",
+            "poison"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 45,
+            "atk": 49,
+            "def": 49,
+            "spc": 65,
+            "spe": 45
+        },
+        "forms": [
+            "bulbasaur"
+        ]
+    },
+    "ivysaur": {
+        "name": "Ivysaur",
+        "dex": 2,
+        "types": [
+            "grass",
+            "poison"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 60,
+            "atk": 62,
+            "def": 63,
+            "spc": 80,
+            "spe": 60
+        },
+        "forms": [
+            "ivysaur"
+        ]
+    },
+    "venusaur": {
+        "name": "Venusaur",
+        "dex": 3,
+        "types": [
+            "grass",
+            "poison"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 80,
+            "atk": 82,
+            "def": 83,
+            "spc": 100,
+            "spe": 80
+        },
+        "forms": [
+            "venusaur"
+        ]
+    },
+    "charmander": {
+        "name": "Charmander",
+        "dex": 4,
+        "types": [
+            "fire"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 39,
+            "atk": 52,
+            "def": 43,
+            "spc": 50,
+            "spe": 65
+        },
+        "forms": [
+            "charmander"
+        ]
+    },
+    "charmeleon": {
+        "name": "Charmeleon",
+        "dex": 5,
+        "types": [
+            "fire"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 58,
+            "atk": 64,
+            "def": 58,
+            "spc": 65,
+            "spe": 80
+        },
+        "forms": [
+            "charmeleon"
+        ]
+    },
+    "charizard": {
+        "name": "Charizard",
+        "dex": 6,
+        "types": [
+            "fire",
+            "flying"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 78,
+            "atk": 84,
+            "def": 78,
+            "spc": 85,
+            "spe": 100
+        },
+        "forms": [
+            "charizard"
+        ]
+    },
+    "squirtle": {
+        "name": "Squirtle",
+        "dex": 7,
+        "types": [
+            "water"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 44,
+            "atk": 48,
+            "def": 65,
+            "spc": 50,
+            "spe": 43
+        },
+        "forms": [
+            "squirtle"
+        ]
+    },
+    "wartortle": {
+        "name": "Wartortle",
+        "dex": 8,
+        "types": [
+            "water"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 59,
+            "atk": 63,
+            "def": 80,
+            "spc": 65,
+            "spe": 58
+        },
+        "forms": [
+            "wartortle"
+        ]
+    },
+    "blastoise": {
+        "name": "Blastoise",
+        "dex": 9,
+        "types": [
+            "water"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 79,
+            "atk": 83,
+            "def": 100,
+            "spc": 85,
+            "spe": 78
+        },
+        "forms": [
+            "blastoise"
+        ]
+    },
+    "caterpie": {
+        "name": "Caterpie",
+        "dex": 10,
+        "types": [
+            "bug"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 45,
+            "atk": 30,
+            "def": 35,
+            "spc": 20,
+            "spe": 45
+        },
+        "forms": [
+            "caterpie"
+        ]
+    },
+    "metapod": {
+        "name": "Metapod",
+        "dex": 11,
+        "types": [
+            "bug"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 50,
+            "atk": 20,
+            "def": 55,
+            "spc": 25,
+            "spe": 30
+        },
+        "forms": [
+            "metapod"
+        ]
+    },
+    "butterfree": {
+        "name": "Butterfree",
+        "dex": 12,
+        "types": [
+            "bug",
+            "flying"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 60,
+            "atk": 45,
+            "def": 50,
+            "spc": 80,
+            "spe": 70
+        },
+        "forms": [
+            "butterfree"
+        ]
+    },
+    "weedle": {
+        "name": "Weedle",
+        "dex": 13,
+        "types": [
+            "bug",
+            "poison"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 40,
+            "atk": 35,
+            "def": 30,
+            "spc": 20,
+            "spe": 50
+        },
+        "forms": [
+            "weedle"
+        ]
+    },
+    "kakuna": {
+        "name": "Kakuna",
+        "dex": 14,
+        "types": [
+            "bug",
+            "poison"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 45,
+            "atk": 25,
+            "def": 50,
+            "spc": 25,
+            "spe": 35
+        },
+        "forms": [
+            "kakuna"
+        ]
+    },
+    "beedrill": {
+        "name": "Beedrill",
+        "dex": 15,
+        "types": [
+            "bug",
+            "poison"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 65,
+            "atk": 80,
+            "def": 40,
+            "spc": 45,
+            "spe": 75
+        },
+        "forms": [
+            "beedrill"
+        ]
+    },
+    "pidgey": {
+        "name": "Pidgey",
+        "dex": 16,
+        "types": [
+            "normal",
+            "flying"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 40,
+            "atk": 45,
+            "def": 40,
+            "spc": 35,
+            "spe": 56
+        },
+        "forms": [
+            "pidgey"
+        ]
+    },
+    "pidgeotto": {
+        "name": "Pidgeotto",
+        "dex": 17,
+        "types": [
+            "normal",
+            "flying"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 63,
+            "atk": 60,
+            "def": 55,
+            "spc": 50,
+            "spe": 71
+        },
+        "forms": [
+            "pidgeotto"
+        ]
+    },
+    "pidgeot": {
+        "name": "Pidgeot",
+        "dex": 18,
+        "types": [
+            "normal",
+            "flying"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 83,
+            "atk": 80,
+            "def": 75,
+            "spc": 70,
+            "spe": 91
+        },
+        "forms": [
+            "pidgeot"
+        ]
+    },
+    "rattata": {
+        "name": "Rattata",
+        "dex": 19,
+        "types": [
+            "normal"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 30,
+            "atk": 56,
+            "def": 35,
+            "spc": 25,
+            "spe": 72
+        },
+        "forms": [
+            "rattata"
+        ]
+    },
+    "raticate": {
+        "name": "Raticate",
+        "dex": 20,
+        "types": [
+            "normal"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 55,
+            "atk": 81,
+            "def": 60,
+            "spc": 50,
+            "spe": 97
+        },
+        "forms": [
+            "raticate"
+        ]
+    },
+    "spearow": {
+        "name": "Spearow",
+        "dex": 21,
+        "types": [
+            "normal",
+            "flying"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 40,
+            "atk": 60,
+            "def": 30,
+            "spc": 31,
+            "spe": 70
+        },
+        "forms": [
+            "spearow"
+        ]
+    },
+    "fearow": {
+        "name": "Fearow",
+        "dex": 22,
+        "types": [
+            "normal",
+            "flying"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 65,
+            "atk": 90,
+            "def": 65,
+            "spc": 61,
+            "spe": 100
+        },
+        "forms": [
+            "fearow"
+        ]
+    },
+    "ekans": {
+        "name": "Ekans",
+        "dex": 23,
+        "types": [
+            "poison"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 35,
+            "atk": 60,
+            "def": 44,
+            "spc": 40,
+            "spe": 55
+        },
+        "forms": [
+            "ekans"
+        ]
+    },
+    "arbok": {
+        "name": "Arbok",
+        "dex": 24,
+        "types": [
+            "poison"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 60,
+            "atk": 85,
+            "def": 69,
+            "spc": 65,
+            "spe": 80
+        },
+        "forms": [
+            "arbok"
+        ]
+    },
+    "pikachu": {
+        "name": "Pikachu",
+        "dex": 25,
+        "types": [
+            "electric"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 35,
+            "atk": 55,
+            "def": 30,
+            "spc": 50,
+            "spe": 90
+        },
+        "forms": [
+            "pikachu"
+        ]
+    },
+    "raichu": {
+        "name": "Raichu",
+        "dex": 26,
+        "types": [
+            "electric"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 60,
+            "atk": 90,
+            "def": 55,
+            "spc": 90,
+            "spe": 100
+        },
+        "forms": [
+            "raichu"
+        ]
+    },
+    "sandshrew": {
+        "name": "Sandshrew",
+        "dex": 27,
+        "types": [
+            "ground"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 50,
+            "atk": 75,
+            "def": 85,
+            "spc": 30,
+            "spe": 40
+        },
+        "forms": [
+            "sandshrew"
+        ]
+    },
+    "sandslash": {
+        "name": "Sandslash",
+        "dex": 28,
+        "types": [
+            "ground"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 75,
+            "atk": 100,
+            "def": 110,
+            "spc": 55,
+            "spe": 65
+        },
+        "forms": [
+            "sandslash"
+        ]
+    },
+    "nidoran-f": {
+        "name": "Nidoran♀",
+        "dex": 29,
+        "types": [
+            "poison"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 55,
+            "atk": 47,
+            "def": 52,
+            "spc": 40,
+            "spe": 41
+        },
+        "forms": [
+            "nidoran-f"
+        ]
+    },
+    "nidorina": {
+        "name": "Nidorina",
+        "dex": 30,
+        "types": [
+            "poison"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 70,
+            "atk": 62,
+            "def": 67,
+            "spc": 55,
+            "spe": 56
+        },
+        "forms": [
+            "nidorina"
+        ]
+    },
+    "nidoqueen": {
+        "name": "Nidoqueen",
+        "dex": 31,
+        "types": [
+            "poison",
+            "ground"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 90,
+            "atk": 82,
+            "def": 87,
+            "spc": 75,
+            "spe": 76
+        },
+        "forms": [
+            "nidoqueen"
+        ]
+    },
+    "nidoran-m": {
+        "name": "Nidoran♂",
+        "dex": 32,
+        "types": [
+            "poison"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 46,
+            "atk": 57,
+            "def": 40,
+            "spc": 40,
+            "spe": 50
+        },
+        "forms": [
+            "nidoran-m"
+        ]
+    },
+    "nidorino": {
+        "name": "Nidorino",
+        "dex": 33,
+        "types": [
+            "poison"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 61,
+            "atk": 72,
+            "def": 57,
+            "spc": 55,
+            "spe": 65
+        },
+        "forms": [
+            "nidorino"
+        ]
+    },
+    "nidoking": {
+        "name": "Nidoking",
+        "dex": 34,
+        "types": [
+            "poison",
+            "ground"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 81,
+            "atk": 92,
+            "def": 77,
+            "spc": 75,
+            "spe": 85
+        },
+        "forms": [
+            "nidoking"
+        ]
+    },
+    "clefairy": {
+        "name": "Clefairy",
+        "dex": 35,
+        "types": [
+            "normal"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 70,
+            "atk": 45,
+            "def": 48,
+            "spc": 60,
+            "spe": 35
+        },
+        "forms": [
+            "clefairy"
+        ]
+    },
+    "clefable": {
+        "name": "Clefable",
+        "dex": 36,
+        "types": [
+            "normal"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 95,
+            "atk": 70,
+            "def": 73,
+            "spc": 85,
+            "spe": 60
+        },
+        "forms": [
+            "clefable"
+        ]
+    },
+    "vulpix": {
+        "name": "Vulpix",
+        "dex": 37,
+        "types": [
+            "fire"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 38,
+            "atk": 41,
+            "def": 40,
+            "spc": 65,
+            "spe": 65
+        },
+        "forms": [
+            "vulpix"
+        ]
+    },
+    "ninetales": {
+        "name": "Ninetales",
+        "dex": 38,
+        "types": [
+            "fire"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 73,
+            "atk": 76,
+            "def": 75,
+            "spc": 100,
+            "spe": 100
+        },
+        "forms": [
+            "ninetales"
+        ]
+    },
+    "jigglypuff": {
+        "name": "Jigglypuff",
+        "dex": 39,
+        "types": [
+            "normal"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 115,
+            "atk": 45,
+            "def": 20,
+            "spc": 25,
+            "spe": 20
+        },
+        "forms": [
+            "jigglypuff"
+        ]
+    },
+    "wigglytuff": {
+        "name": "Wigglytuff",
+        "dex": 40,
+        "types": [
+            "normal"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 140,
+            "atk": 70,
+            "def": 45,
+            "spc": 50,
+            "spe": 45
+        },
+        "forms": [
+            "wigglytuff"
+        ]
+    },
+    "zubat": {
+        "name": "Zubat",
+        "dex": 41,
+        "types": [
+            "poison",
+            "flying"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 40,
+            "atk": 45,
+            "def": 35,
+            "spc": 40,
+            "spe": 55
+        },
+        "forms": [
+            "zubat"
+        ]
+    },
+    "golbat": {
+        "name": "Golbat",
+        "dex": 42,
+        "types": [
+            "poison",
+            "flying"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 75,
+            "atk": 80,
+            "def": 70,
+            "spc": 75,
+            "spe": 90
+        },
+        "forms": [
+            "golbat"
+        ]
+    },
+    "oddish": {
+        "name": "Oddish",
+        "dex": 43,
+        "types": [
+            "grass",
+            "poison"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 45,
+            "atk": 50,
+            "def": 55,
+            "spc": 75,
+            "spe": 30
+        },
+        "forms": [
+            "oddish"
+        ]
+    },
+    "gloom": {
+        "name": "Gloom",
+        "dex": 44,
+        "types": [
+            "grass",
+            "poison"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 60,
+            "atk": 65,
+            "def": 70,
+            "spc": 85,
+            "spe": 40
+        },
+        "forms": [
+            "gloom"
+        ]
+    },
+    "vileplume": {
+        "name": "Vileplume",
+        "dex": 45,
+        "types": [
+            "grass",
+            "poison"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 75,
+            "atk": 80,
+            "def": 85,
+            "spc": 100,
+            "spe": 50
+        },
+        "forms": [
+            "vileplume"
+        ]
+    },
+    "paras": {
+        "name": "Paras",
+        "dex": 46,
+        "types": [
+            "bug",
+            "grass"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 35,
+            "atk": 70,
+            "def": 55,
+            "spc": 55,
+            "spe": 25
+        },
+        "forms": [
+            "paras"
+        ]
+    },
+    "parasect": {
+        "name": "Parasect",
+        "dex": 47,
+        "types": [
+            "bug",
+            "grass"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 60,
+            "atk": 95,
+            "def": 80,
+            "spc": 80,
+            "spe": 30
+        },
+        "forms": [
+            "parasect"
+        ]
+    },
+    "venonat": {
+        "name": "Venonat",
+        "dex": 48,
+        "types": [
+            "bug",
+            "poison"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 60,
+            "atk": 55,
+            "def": 50,
+            "spc": 40,
+            "spe": 45
+        },
+        "forms": [
+            "venonat"
+        ]
+    },
+    "venomoth": {
+        "name": "Venomoth",
+        "dex": 49,
+        "types": [
+            "bug",
+            "poison"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 70,
+            "atk": 65,
+            "def": 60,
+            "spc": 90,
+            "spe": 90
+        },
+        "forms": [
+            "venomoth"
+        ]
+    },
+    "diglett": {
+        "name": "Diglett",
+        "dex": 50,
+        "types": [
+            "ground"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 10,
+            "atk": 55,
+            "def": 25,
+            "spc": 45,
+            "spe": 95
+        },
+        "forms": [
+            "diglett"
+        ]
+    },
+    "dugtrio": {
+        "name": "Dugtrio",
+        "dex": 51,
+        "types": [
+            "ground"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 35,
+            "atk": 80,
+            "def": 50,
+            "spc": 70,
+            "spe": 120
+        },
+        "forms": [
+            "dugtrio"
+        ]
+    },
+    "meowth": {
+        "name": "Meowth",
+        "dex": 52,
+        "types": [
+            "normal"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 40,
+            "atk": 45,
+            "def": 35,
+            "spc": 40,
+            "spe": 90
+        },
+        "forms": [
+            "meowth"
+        ]
+    },
+    "persian": {
+        "name": "Persian",
+        "dex": 53,
+        "types": [
+            "normal"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 65,
+            "atk": 70,
+            "def": 60,
+            "spc": 65,
+            "spe": 115
+        },
+        "forms": [
+            "persian"
+        ]
+    },
+    "psyduck": {
+        "name": "Psyduck",
+        "dex": 54,
+        "types": [
+            "water"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 50,
+            "atk": 52,
+            "def": 48,
+            "spc": 50,
+            "spe": 55
+        },
+        "forms": [
+            "psyduck"
+        ]
+    },
+    "golduck": {
+        "name": "Golduck",
+        "dex": 55,
+        "types": [
+            "water"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 80,
+            "atk": 82,
+            "def": 78,
+            "spc": 80,
+            "spe": 85
+        },
+        "forms": [
+            "golduck"
+        ]
+    },
+    "mankey": {
+        "name": "Mankey",
+        "dex": 56,
+        "types": [
+            "fighting"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 40,
+            "atk": 80,
+            "def": 35,
+            "spc": 35,
+            "spe": 70
+        },
+        "forms": [
+            "mankey"
+        ]
+    },
+    "primeape": {
+        "name": "Primeape",
+        "dex": 57,
+        "types": [
+            "fighting"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 65,
+            "atk": 105,
+            "def": 60,
+            "spc": 60,
+            "spe": 95
+        },
+        "forms": [
+            "primeape"
+        ]
+    },
+    "growlithe": {
+        "name": "Growlithe",
+        "dex": 58,
+        "types": [
+            "fire"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 55,
+            "atk": 70,
+            "def": 45,
+            "spc": 50,
+            "spe": 60
+        },
+        "forms": [
+            "growlithe"
+        ]
+    },
+    "arcanine": {
+        "name": "Arcanine",
+        "dex": 59,
+        "types": [
+            "fire"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 90,
+            "atk": 110,
+            "def": 80,
+            "spc": 80,
+            "spe": 95
+        },
+        "forms": [
+            "arcanine"
+        ]
+    },
+    "poliwag": {
+        "name": "Poliwag",
+        "dex": 60,
+        "types": [
+            "water"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 40,
+            "atk": 50,
+            "def": 40,
+            "spc": 40,
+            "spe": 90
+        },
+        "forms": [
+            "poliwag"
+        ]
+    },
+    "poliwhirl": {
+        "name": "Poliwhirl",
+        "dex": 61,
+        "types": [
+            "water"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 65,
+            "atk": 65,
+            "def": 65,
+            "spc": 50,
+            "spe": 90
+        },
+        "forms": [
+            "poliwhirl"
+        ]
+    },
+    "poliwrath": {
+        "name": "Poliwrath",
+        "dex": 62,
+        "types": [
+            "water",
+            "fighting"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 90,
+            "atk": 85,
+            "def": 95,
+            "spc": 70,
+            "spe": 70
+        },
+        "forms": [
+            "poliwrath"
+        ]
+    },
+    "abra": {
+        "name": "Abra",
+        "dex": 63,
+        "types": [
+            "psychic"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 25,
+            "atk": 20,
+            "def": 15,
+            "spc": 105,
+            "spe": 90
+        },
+        "forms": [
+            "abra"
+        ]
+    },
+    "kadabra": {
+        "name": "Kadabra",
+        "dex": 64,
+        "types": [
+            "psychic"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 40,
+            "atk": 35,
+            "def": 30,
+            "spc": 120,
+            "spe": 105
+        },
+        "forms": [
+            "kadabra"
+        ]
+    },
+    "alakazam": {
+        "name": "Alakazam",
+        "dex": 65,
+        "types": [
+            "psychic"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 55,
+            "atk": 50,
+            "def": 45,
+            "spc": 135,
+            "spe": 120
+        },
+        "forms": [
+            "alakazam"
+        ]
+    },
+    "machop": {
+        "name": "Machop",
+        "dex": 66,
+        "types": [
+            "fighting"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 70,
+            "atk": 80,
+            "def": 50,
+            "spc": 35,
+            "spe": 35
+        },
+        "forms": [
+            "machop"
+        ]
+    },
+    "machoke": {
+        "name": "Machoke",
+        "dex": 67,
+        "types": [
+            "fighting"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 80,
+            "atk": 100,
+            "def": 70,
+            "spc": 50,
+            "spe": 45
+        },
+        "forms": [
+            "machoke"
+        ]
+    },
+    "machamp": {
+        "name": "Machamp",
+        "dex": 68,
+        "types": [
+            "fighting"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 90,
+            "atk": 130,
+            "def": 80,
+            "spc": 65,
+            "spe": 55
+        },
+        "forms": [
+            "machamp"
+        ]
+    },
+    "bellsprout": {
+        "name": "Bellsprout",
+        "dex": 69,
+        "types": [
+            "grass",
+            "poison"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 50,
+            "atk": 75,
+            "def": 35,
+            "spc": 70,
+            "spe": 40
+        },
+        "forms": [
+            "bellsprout"
+        ]
+    },
+    "weepinbell": {
+        "name": "Weepinbell",
+        "dex": 70,
+        "types": [
+            "grass",
+            "poison"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 65,
+            "atk": 90,
+            "def": 50,
+            "spc": 85,
+            "spe": 55
+        },
+        "forms": [
+            "weepinbell"
+        ]
+    },
+    "victreebel": {
+        "name": "Victreebel",
+        "dex": 71,
+        "types": [
+            "grass",
+            "poison"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 80,
+            "atk": 105,
+            "def": 65,
+            "spc": 100,
+            "spe": 70
+        },
+        "forms": [
+            "victreebel"
+        ]
+    },
+    "tentacool": {
+        "name": "Tentacool",
+        "dex": 72,
+        "types": [
+            "water",
+            "poison"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 40,
+            "atk": 40,
+            "def": 35,
+            "spc": 100,
+            "spe": 70
+        },
+        "forms": [
+            "tentacool"
+        ]
+    },
+    "tentacruel": {
+        "name": "Tentacruel",
+        "dex": 73,
+        "types": [
+            "water",
+            "poison"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 80,
+            "atk": 70,
+            "def": 65,
+            "spc": 120,
+            "spe": 100
+        },
+        "forms": [
+            "tentacruel"
+        ]
+    },
+    "geodude": {
+        "name": "Geodude",
+        "dex": 74,
+        "types": [
+            "rock",
+            "ground"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 40,
+            "atk": 80,
+            "def": 100,
+            "spc": 30,
+            "spe": 20
+        },
+        "forms": [
+            "geodude"
+        ]
+    },
+    "graveler": {
+        "name": "Graveler",
+        "dex": 75,
+        "types": [
+            "rock",
+            "ground"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 55,
+            "atk": 95,
+            "def": 115,
+            "spc": 45,
+            "spe": 35
+        },
+        "forms": [
+            "graveler"
+        ]
+    },
+    "golem": {
+        "name": "Golem",
+        "dex": 76,
+        "types": [
+            "rock",
+            "ground"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 80,
+            "atk": 110,
+            "def": 130,
+            "spc": 55,
+            "spe": 45
+        },
+        "forms": [
+            "golem"
+        ]
+    },
+    "ponyta": {
+        "name": "Ponyta",
+        "dex": 77,
+        "types": [
+            "fire"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 50,
+            "atk": 85,
+            "def": 55,
+            "spc": 65,
+            "spe": 90
+        },
+        "forms": [
+            "ponyta"
+        ]
+    },
+    "rapidash": {
+        "name": "Rapidash",
+        "dex": 78,
+        "types": [
+            "fire"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 65,
+            "atk": 100,
+            "def": 70,
+            "spc": 80,
+            "spe": 105
+        },
+        "forms": [
+            "rapidash"
+        ]
+    },
+    "slowpoke": {
+        "name": "Slowpoke",
+        "dex": 79,
+        "types": [
+            "water",
+            "psychic"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 90,
+            "atk": 65,
+            "def": 65,
+            "spc": 40,
+            "spe": 15
+        },
+        "forms": [
+            "slowpoke"
+        ]
+    },
+    "slowbro": {
+        "name": "Slowbro",
+        "dex": 80,
+        "types": [
+            "water",
+            "psychic"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 95,
+            "atk": 75,
+            "def": 110,
+            "spc": 80,
+            "spe": 30
+        },
+        "forms": [
+            "slowbro"
+        ]
+    },
+    "magnemite": {
+        "name": "Magnemite",
+        "dex": 81,
+        "types": [
+            "electric"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 25,
+            "atk": 35,
+            "def": 70,
+            "spc": 95,
+            "spe": 45
+        },
+        "forms": [
+            "magnemite"
+        ]
+    },
+    "magneton": {
+        "name": "Magneton",
+        "dex": 82,
+        "types": [
+            "electric"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 50,
+            "atk": 60,
+            "def": 95,
+            "spc": 120,
+            "spe": 70
+        },
+        "forms": [
+            "magneton"
+        ]
+    },
+    "farfetchd": {
+        "name": "Farfetch’d",
+        "dex": 83,
+        "types": [
+            "normal",
+            "flying"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 52,
+            "atk": 65,
+            "def": 55,
+            "spc": 58,
+            "spe": 60
+        },
+        "forms": [
+            "farfetchd"
+        ]
+    },
+    "doduo": {
+        "name": "Doduo",
+        "dex": 84,
+        "types": [
+            "normal",
+            "flying"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 35,
+            "atk": 85,
+            "def": 45,
+            "spc": 35,
+            "spe": 75
+        },
+        "forms": [
+            "doduo"
+        ]
+    },
+    "dodrio": {
+        "name": "Dodrio",
+        "dex": 85,
+        "types": [
+            "normal",
+            "flying"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 60,
+            "atk": 110,
+            "def": 70,
+            "spc": 60,
+            "spe": 100
+        },
+        "forms": [
+            "dodrio"
+        ]
+    },
+    "seel": {
+        "name": "Seel",
+        "dex": 86,
+        "types": [
+            "water"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 65,
+            "atk": 45,
+            "def": 55,
+            "spc": 70,
+            "spe": 45
+        },
+        "forms": [
+            "seel"
+        ]
+    },
+    "dewgong": {
+        "name": "Dewgong",
+        "dex": 87,
+        "types": [
+            "water",
+            "ice"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 90,
+            "atk": 70,
+            "def": 80,
+            "spc": 95,
+            "spe": 70
+        },
+        "forms": [
+            "dewgong"
+        ]
+    },
+    "grimer": {
+        "name": "Grimer",
+        "dex": 88,
+        "types": [
+            "poison"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 80,
+            "atk": 80,
+            "def": 50,
+            "spc": 40,
+            "spe": 25
+        },
+        "forms": [
+            "grimer"
+        ]
+    },
+    "muk": {
+        "name": "Muk",
+        "dex": 89,
+        "types": [
+            "poison"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 105,
+            "atk": 105,
+            "def": 75,
+            "spc": 65,
+            "spe": 50
+        },
+        "forms": [
+            "muk"
+        ]
+    },
+    "shellder": {
+        "name": "Shellder",
+        "dex": 90,
+        "types": [
+            "water"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 30,
+            "atk": 65,
+            "def": 100,
+            "spc": 45,
+            "spe": 40
+        },
+        "forms": [
+            "shellder"
+        ]
+    },
+    "cloyster": {
+        "name": "Cloyster",
+        "dex": 91,
+        "types": [
+            "water",
+            "ice"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 50,
+            "atk": 95,
+            "def": 180,
+            "spc": 85,
+            "spe": 70
+        },
+        "forms": [
+            "cloyster"
+        ]
+    },
+    "gastly": {
+        "name": "Gastly",
+        "dex": 92,
+        "types": [
+            "ghost",
+            "poison"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 30,
+            "atk": 35,
+            "def": 30,
+            "spc": 100,
+            "spe": 80
+        },
+        "forms": [
+            "gastly"
+        ]
+    },
+    "haunter": {
+        "name": "Haunter",
+        "dex": 93,
+        "types": [
+            "ghost",
+            "poison"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 45,
+            "atk": 50,
+            "def": 45,
+            "spc": 115,
+            "spe": 95
+        },
+        "forms": [
+            "haunter"
+        ]
+    },
+    "gengar": {
+        "name": "Gengar",
+        "dex": 94,
+        "types": [
+            "ghost",
+            "poison"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 60,
+            "atk": 65,
+            "def": 60,
+            "spc": 130,
+            "spe": 110
+        },
+        "forms": [
+            "gengar"
+        ]
+    },
+    "onix": {
+        "name": "Onix",
+        "dex": 95,
+        "types": [
+            "rock",
+            "ground"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 35,
+            "atk": 45,
+            "def": 160,
+            "spc": 30,
+            "spe": 70
+        },
+        "forms": [
+            "onix"
+        ]
+    },
+    "drowzee": {
+        "name": "Drowzee",
+        "dex": 96,
+        "types": [
+            "psychic"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 60,
+            "atk": 48,
+            "def": 45,
+            "spc": 90,
+            "spe": 42
+        },
+        "forms": [
+            "drowzee"
+        ]
+    },
+    "hypno": {
+        "name": "Hypno",
+        "dex": 97,
+        "types": [
+            "psychic"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 85,
+            "atk": 73,
+            "def": 70,
+            "spc": 115,
+            "spe": 67
+        },
+        "forms": [
+            "hypno"
+        ]
+    },
+    "krabby": {
+        "name": "Krabby",
+        "dex": 98,
+        "types": [
+            "water"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 30,
+            "atk": 105,
+            "def": 90,
+            "spc": 25,
+            "spe": 50
+        },
+        "forms": [
+            "krabby"
+        ]
+    },
+    "kingler": {
+        "name": "Kingler",
+        "dex": 99,
+        "types": [
+            "water"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 55,
+            "atk": 130,
+            "def": 115,
+            "spc": 50,
+            "spe": 75
+        },
+        "forms": [
+            "kingler"
+        ]
+    },
+    "voltorb": {
+        "name": "Voltorb",
+        "dex": 100,
+        "types": [
+            "electric"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 40,
+            "atk": 30,
+            "def": 50,
+            "spc": 55,
+            "spe": 100
+        },
+        "forms": [
+            "voltorb"
+        ]
+    },
+    "electrode": {
+        "name": "Electrode",
+        "dex": 101,
+        "types": [
+            "electric"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 60,
+            "atk": 50,
+            "def": 70,
+            "spc": 80,
+            "spe": 140
+        },
+        "forms": [
+            "electrode"
+        ]
+    },
+    "exeggcute": {
+        "name": "Exeggcute",
+        "dex": 102,
+        "types": [
+            "grass",
+            "psychic"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 60,
+            "atk": 40,
+            "def": 80,
+            "spc": 60,
+            "spe": 40
+        },
+        "forms": [
+            "exeggcute"
+        ]
+    },
+    "exeggutor": {
+        "name": "Exeggutor",
+        "dex": 103,
+        "types": [
+            "grass",
+            "psychic"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 95,
+            "atk": 95,
+            "def": 85,
+            "spc": 125,
+            "spe": 55
+        },
+        "forms": [
+            "exeggutor"
+        ]
+    },
+    "cubone": {
+        "name": "Cubone",
+        "dex": 104,
+        "types": [
+            "ground"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 50,
+            "atk": 50,
+            "def": 95,
+            "spc": 40,
+            "spe": 35
+        },
+        "forms": [
+            "cubone"
+        ]
+    },
+    "marowak": {
+        "name": "Marowak",
+        "dex": 105,
+        "types": [
+            "ground"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 60,
+            "atk": 80,
+            "def": 110,
+            "spc": 50,
+            "spe": 45
+        },
+        "forms": [
+            "marowak"
+        ]
+    },
+    "hitmonlee": {
+        "name": "Hitmonlee",
+        "dex": 106,
+        "types": [
+            "fighting"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 50,
+            "atk": 120,
+            "def": 53,
+            "spc": 35,
+            "spe": 87
+        },
+        "forms": [
+            "hitmonlee"
+        ]
+    },
+    "hitmonchan": {
+        "name": "Hitmonchan",
+        "dex": 107,
+        "types": [
+            "fighting"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 50,
+            "atk": 105,
+            "def": 79,
+            "spc": 35,
+            "spe": 76
+        },
+        "forms": [
+            "hitmonchan"
+        ]
+    },
+    "lickitung": {
+        "name": "Lickitung",
+        "dex": 108,
+        "types": [
+            "normal"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 90,
+            "atk": 55,
+            "def": 75,
+            "spc": 60,
+            "spe": 30
+        },
+        "forms": [
+            "lickitung"
+        ]
+    },
+    "koffing": {
+        "name": "Koffing",
+        "dex": 109,
+        "types": [
+            "poison"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 40,
+            "atk": 65,
+            "def": 95,
+            "spc": 60,
+            "spe": 35
+        },
+        "forms": [
+            "koffing"
+        ]
+    },
+    "weezing": {
+        "name": "Weezing",
+        "dex": 110,
+        "types": [
+            "poison"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 65,
+            "atk": 90,
+            "def": 120,
+            "spc": 85,
+            "spe": 60
+        },
+        "forms": [
+            "weezing"
+        ]
+    },
+    "rhyhorn": {
+        "name": "Rhyhorn",
+        "dex": 111,
+        "types": [
+            "ground",
+            "rock"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 80,
+            "atk": 85,
+            "def": 95,
+            "spc": 30,
+            "spe": 25
+        },
+        "forms": [
+            "rhyhorn"
+        ]
+    },
+    "rhydon": {
+        "name": "Rhydon",
+        "dex": 112,
+        "types": [
+            "ground",
+            "rock"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 105,
+            "atk": 130,
+            "def": 120,
+            "spc": 45,
+            "spe": 40
+        },
+        "forms": [
+            "rhydon"
+        ]
+    },
+    "chansey": {
+        "name": "Chansey",
+        "dex": 113,
+        "types": [
+            "normal"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 250,
+            "atk": 5,
+            "def": 5,
+            "spc": 105,
+            "spe": 50
+        },
+        "forms": [
+            "chansey"
+        ]
+    },
+    "tangela": {
+        "name": "Tangela",
+        "dex": 114,
+        "types": [
+            "grass"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 65,
+            "atk": 55,
+            "def": 115,
+            "spc": 100,
+            "spe": 60
+        },
+        "forms": [
+            "tangela"
+        ]
+    },
+    "kangaskhan": {
+        "name": "Kangaskhan",
+        "dex": 115,
+        "types": [
+            "normal"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 105,
+            "atk": 95,
+            "def": 80,
+            "spc": 40,
+            "spe": 90
+        },
+        "forms": [
+            "kangaskhan"
+        ]
+    },
+    "horsea": {
+        "name": "Horsea",
+        "dex": 116,
+        "types": [
+            "water"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 30,
+            "atk": 40,
+            "def": 70,
+            "spc": 70,
+            "spe": 60
+        },
+        "forms": [
+            "horsea"
+        ]
+    },
+    "seadra": {
+        "name": "Seadra",
+        "dex": 117,
+        "types": [
+            "water"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 55,
+            "atk": 65,
+            "def": 95,
+            "spc": 95,
+            "spe": 85
+        },
+        "forms": [
+            "seadra"
+        ]
+    },
+    "goldeen": {
+        "name": "Goldeen",
+        "dex": 118,
+        "types": [
+            "water"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 45,
+            "atk": 67,
+            "def": 60,
+            "spc": 50,
+            "spe": 63
+        },
+        "forms": [
+            "goldeen"
+        ]
+    },
+    "seaking": {
+        "name": "Seaking",
+        "dex": 119,
+        "types": [
+            "water"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 80,
+            "atk": 92,
+            "def": 65,
+            "spc": 80,
+            "spe": 68
+        },
+        "forms": [
+            "seaking"
+        ]
+    },
+    "staryu": {
+        "name": "Staryu",
+        "dex": 120,
+        "types": [
+            "water"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 30,
+            "atk": 45,
+            "def": 55,
+            "spc": 70,
+            "spe": 85
+        },
+        "forms": [
+            "staryu"
+        ]
+    },
+    "starmie": {
+        "name": "Starmie",
+        "dex": 121,
+        "types": [
+            "water",
+            "psychic"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 60,
+            "atk": 75,
+            "def": 85,
+            "spc": 100,
+            "spe": 115
+        },
+        "forms": [
+            "starmie"
+        ]
+    },
+    "mr-mime": {
+        "name": "Mr. Mime",
+        "dex": 122,
+        "types": [
+            "psychic"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 40,
+            "atk": 45,
+            "def": 65,
+            "spc": 100,
+            "spe": 90
+        },
+        "forms": [
+            "mr-mime"
+        ]
+    },
+    "scyther": {
+        "name": "Scyther",
+        "dex": 123,
+        "types": [
+            "bug",
+            "flying"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 70,
+            "atk": 110,
+            "def": 80,
+            "spc": 55,
+            "spe": 105
+        },
+        "forms": [
+            "scyther"
+        ]
+    },
+    "jynx": {
+        "name": "Jynx",
+        "dex": 124,
+        "types": [
+            "ice",
+            "psychic"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 65,
+            "atk": 50,
+            "def": 35,
+            "spc": 95,
+            "spe": 95
+        },
+        "forms": [
+            "jynx"
+        ]
+    },
+    "electabuzz": {
+        "name": "Electabuzz",
+        "dex": 125,
+        "types": [
+            "electric"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 65,
+            "atk": 83,
+            "def": 57,
+            "spc": 85,
+            "spe": 105
+        },
+        "forms": [
+            "electabuzz"
+        ]
+    },
+    "magmar": {
+        "name": "Magmar",
+        "dex": 126,
+        "types": [
+            "fire"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 65,
+            "atk": 95,
+            "def": 57,
+            "spc": 85,
+            "spe": 93
+        },
+        "forms": [
+            "magmar"
+        ]
+    },
+    "pinsir": {
+        "name": "Pinsir",
+        "dex": 127,
+        "types": [
+            "bug"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 65,
+            "atk": 125,
+            "def": 100,
+            "spc": 55,
+            "spe": 85
+        },
+        "forms": [
+            "pinsir"
+        ]
+    },
+    "tauros": {
+        "name": "Tauros",
+        "dex": 128,
+        "types": [
+            "normal"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 75,
+            "atk": 100,
+            "def": 95,
+            "spc": 70,
+            "spe": 110
+        },
+        "forms": [
+            "tauros"
+        ]
+    },
+    "magikarp": {
+        "name": "Magikarp",
+        "dex": 129,
+        "types": [
+            "water"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 20,
+            "atk": 10,
+            "def": 55,
+            "spc": 20,
+            "spe": 80
+        },
+        "forms": [
+            "magikarp"
+        ]
+    },
+    "gyarados": {
+        "name": "Gyarados",
+        "dex": 130,
+        "types": [
+            "water",
+            "flying"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 95,
+            "atk": 125,
+            "def": 79,
+            "spc": 100,
+            "spe": 81
+        },
+        "forms": [
+            "gyarados"
+        ]
+    },
+    "lapras": {
+        "name": "Lapras",
+        "dex": 131,
+        "types": [
+            "water",
+            "ice"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 130,
+            "atk": 85,
+            "def": 80,
+            "spc": 95,
+            "spe": 60
+        },
+        "forms": [
+            "lapras"
+        ]
+    },
+    "ditto": {
+        "name": "Ditto",
+        "dex": 132,
+        "types": [
+            "normal"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 48,
+            "atk": 48,
+            "def": 48,
+            "spc": 48,
+            "spe": 48
+        },
+        "forms": [
+            "ditto"
+        ]
+    },
+    "eevee": {
+        "name": "Eevee",
+        "dex": 133,
+        "types": [
+            "normal"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 55,
+            "atk": 55,
+            "def": 50,
+            "spc": 65,
+            "spe": 55
+        },
+        "forms": [
+            "eevee"
+        ]
+    },
+    "vaporeon": {
+        "name": "Vaporeon",
+        "dex": 134,
+        "types": [
+            "water"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 130,
+            "atk": 65,
+            "def": 60,
+            "spc": 110,
+            "spe": 65
+        },
+        "forms": [
+            "vaporeon"
+        ]
+    },
+    "jolteon": {
+        "name": "Jolteon",
+        "dex": 135,
+        "types": [
+            "electric"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 65,
+            "atk": 65,
+            "def": 60,
+            "spc": 110,
+            "spe": 130
+        },
+        "forms": [
+            "jolteon"
+        ]
+    },
+    "flareon": {
+        "name": "Flareon",
+        "dex": 136,
+        "types": [
+            "fire"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 65,
+            "atk": 130,
+            "def": 60,
+            "spc": 110,
+            "spe": 65
+        },
+        "forms": [
+            "flareon"
+        ]
+    },
+    "porygon": {
+        "name": "Porygon",
+        "dex": 137,
+        "types": [
+            "normal"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 65,
+            "atk": 60,
+            "def": 70,
+            "spc": 75,
+            "spe": 40
+        },
+        "forms": [
+            "porygon"
+        ]
+    },
+    "omanyte": {
+        "name": "Omanyte",
+        "dex": 138,
+        "types": [
+            "rock",
+            "water"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 35,
+            "atk": 40,
+            "def": 100,
+            "spc": 90,
+            "spe": 35
+        },
+        "forms": [
+            "omanyte"
+        ]
+    },
+    "omastar": {
+        "name": "Omastar",
+        "dex": 139,
+        "types": [
+            "rock",
+            "water"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 70,
+            "atk": 60,
+            "def": 125,
+            "spc": 115,
+            "spe": 55
+        },
+        "forms": [
+            "omastar"
+        ]
+    },
+    "kabuto": {
+        "name": "Kabuto",
+        "dex": 140,
+        "types": [
+            "rock",
+            "water"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 30,
+            "atk": 80,
+            "def": 90,
+            "spc": 45,
+            "spe": 55
+        },
+        "forms": [
+            "kabuto"
+        ]
+    },
+    "kabutops": {
+        "name": "Kabutops",
+        "dex": 141,
+        "types": [
+            "rock",
+            "water"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 60,
+            "atk": 115,
+            "def": 105,
+            "spc": 70,
+            "spe": 80
+        },
+        "forms": [
+            "kabutops"
+        ]
+    },
+    "aerodactyl": {
+        "name": "Aerodactyl",
+        "dex": 142,
+        "types": [
+            "rock",
+            "flying"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 80,
+            "atk": 105,
+            "def": 65,
+            "spc": 60,
+            "spe": 130
+        },
+        "forms": [
+            "aerodactyl"
+        ]
+    },
+    "snorlax": {
+        "name": "Snorlax",
+        "dex": 143,
+        "types": [
+            "normal"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 160,
+            "atk": 110,
+            "def": 65,
+            "spc": 65,
+            "spe": 30
+        },
+        "forms": [
+            "snorlax"
+        ]
+    },
+    "articuno": {
+        "name": "Articuno",
+        "dex": 144,
+        "types": [
+            "ice",
+            "flying"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 90,
+            "atk": 85,
+            "def": 100,
+            "spc": 125,
+            "spe": 85
+        },
+        "forms": [
+            "articuno"
+        ]
+    },
+    "zapdos": {
+        "name": "Zapdos",
+        "dex": 145,
+        "types": [
+            "electric",
+            "flying"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 90,
+            "atk": 90,
+            "def": 85,
+            "spc": 125,
+            "spe": 100
+        },
+        "forms": [
+            "zapdos"
+        ]
+    },
+    "moltres": {
+        "name": "Moltres",
+        "dex": 146,
+        "types": [
+            "fire",
+            "flying"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 90,
+            "atk": 100,
+            "def": 90,
+            "spc": 125,
+            "spe": 90
+        },
+        "forms": [
+            "moltres"
+        ]
+    },
+    "dratini": {
+        "name": "Dratini",
+        "dex": 147,
+        "types": [
+            "dragon"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 41,
+            "atk": 64,
+            "def": 45,
+            "spc": 50,
+            "spe": 50
+        },
+        "forms": [
+            "dratini"
+        ]
+    },
+    "dragonair": {
+        "name": "Dragonair",
+        "dex": 148,
+        "types": [
+            "dragon"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 61,
+            "atk": 84,
+            "def": 65,
+            "spc": 70,
+            "spe": 70
+        },
+        "forms": [
+            "dragonair"
+        ]
+    },
+    "dragonite": {
+        "name": "Dragonite",
+        "dex": 149,
+        "types": [
+            "dragon",
+            "flying"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 91,
+            "atk": 134,
+            "def": 95,
+            "spc": 100,
+            "spe": 80
+        },
+        "forms": [
+            "dragonite"
+        ]
+    },
+    "mewtwo": {
+        "name": "Mewtwo",
+        "dex": 150,
+        "types": [
+            "psychic"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 106,
+            "atk": 110,
+            "def": 90,
+            "spc": 154,
+            "spe": 130
+        },
+        "forms": [
+            "mewtwo"
+        ]
+    },
+    "mew": {
+        "name": "Mew",
+        "dex": 151,
+        "types": [
+            "psychic"
+        ],
+        "abilities": [],
+        "stats": {
+            "hp": 100,
+            "atk": 100,
+            "def": 100,
+            "spc": 100,
+            "spe": 100
+        },
+        "forms": [
+            "mew"
+        ]
+    }
+}

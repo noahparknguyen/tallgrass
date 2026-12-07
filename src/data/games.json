@@ -1,0 +1,53 @@
+[
+    { "id": "latest", "name": "Latest", "abilities": true },
+    { "id": "red-blue", "name": "Red and Blue", "abilities": false },
+    { "id": "yellow", "name": "Yellow", "abilities": false },
+    { "id": "gold-silver", "name": "Gold and Silver", "abilities": false },
+    { "id": "crystal", "name": "Crystal", "abilities": false },
+    { "id": "ruby-sapphire", "name": "Ruby and Sapphire", "abilities": true },
+    { "id": "emerald", "name": "Emerald", "abilities": true },
+    {
+        "id": "firered-leafgreen",
+        "name": "FireRed and LeafGreen",
+        "abilities": true
+    },
+    { "id": "diamond-pearl", "name": "Diamond and Pearl", "abilities": true },
+    { "id": "platinum", "name": "Platinum", "abilities": true },
+    {
+        "id": "heartgold-soulsilver",
+        "name": "HeartGold and SoulSilver",
+        "abilities": true
+    },
+    { "id": "black-white", "name": "Black and White", "abilities": true },
+    {
+        "id": "black-2-white-2",
+        "name": "Black 2 and White 2",
+        "abilities": true
+    },
+    { "id": "x-y", "name": "X and Y", "abilities": true },
+    {
+        "id": "omega-ruby-alpha-sapphire",
+        "name": "Omega Ruby and Alpha Sapphire",
+        "abilities": true
+    },
+    { "id": "sun-moon", "name": "Sun and Moon", "abilities": true },
+    {
+        "id": "ultra-sun-ultra-moon",
+        "name": "Ultra Sun and Ultra Moon",
+        "abilities": true
+    },
+    {
+        "id": "lets-go-pikachu-lets-go-eevee",
+        "name": "Let's Go, Pikachu! and Let's Go, Eevee!",
+        "abilities": false
+    },
+    { "id": "sword-shield", "name": "Sword and Shield", "abilities": true },
+    {
+        "id": "brilliant-diamond-shining-pearl",
+        "name": "Brilliant Diamond and Shining Pearl",
+        "abilities": true
+    },
+    { "id": "legends-arceus", "name": "Legends: Arceus", "abilities": false },
+    { "id": "scarlet-violet", "name": "Scarlet and Violet", "abilities": true },
+    { "id": "legends-za", "name": "Legends: Z-A", "abilities": false }
+]

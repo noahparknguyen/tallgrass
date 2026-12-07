@@ -27,7 +27,7 @@ The adapter's two default bindings are turned off in `astro.config.mjs`, since T
 
 ## Data
 
-A Node script downloads the data and images from [PokéAPI](https://pokeapi.co/) ahead of time. See [FEATURES.md](FEATURES.md#data).
+A Node script downloads the data and images from [PokéAPI](https://pokeapi.co/) ahead of time. It converts images to WebP with [sharp](https://sharp.pixelplumbing.com/), a dev dependency. See [DATA.md](DATA.md).
 
 ## Tooling
 
