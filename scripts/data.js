@@ -1,4 +1,3 @@
-// Downloads Pokémon data from PokéAPI and builds the site's data files.
 // The format and the request rules are in docs/DATA.md.
 
 import { existsSync } from "node:fs";
@@ -12,8 +11,6 @@ const CACHE = ".cache/";
 const PAUSE = 250;
 const USER_AGENT = "pokemon-data-script";
 
-// Every request the script makes goes through here. Returns the file's bytes,
-// from the cache if it was downloaded before, or null if it does not exist.
 async function download(url, file) {
     if (existsSync(file)) {
         return readFile(file);
@@ -40,7 +37,6 @@ async function download(url, file) {
     return data;
 }
 
-// Returns a PokéAPI resource, or null if PokéAPI has no such resource yet.
 async function get(path) {
     // "pokemon?limit=10000" is cached as "pokemon/limit=10000.json".
     const file = CACHE + "pokeapi/" + path.replace("?", "/") + ".json";
@@ -50,8 +46,6 @@ async function get(path) {
     }
     return JSON.parse(data.toString("utf8"));
 }
-
-// Stage 1: download everything.
 
 const list = await get("pokemon?limit=10000");
 
@@ -104,9 +98,6 @@ for (const game of games) {
     }
 }
 
-// Stage 2: work out each game's values.
-
-// PokéAPI's stat names and Tallgrass's keys, in display order.
 const STATS = [
     ["hp", "hp"],
     ["attack", "atk"],
@@ -152,7 +143,6 @@ function pastEntries(entries, generation) {
         );
 }
 
-// Returns a Pokémon's types, abilities and stats in a generation.
 // Infinity gives the current values.
 function valuesIn(p, generation) {
     let types = p.types.map((t) => t.type.name);
@@ -221,7 +211,6 @@ function dexOf(p) {
         .entry_number;
 }
 
-// A Pokémon is in a game if it has moves there.
 function isIn(p, versionGroup) {
     return p.moves.some((m) =>
         m.version_group_details.some(
@@ -230,7 +219,6 @@ function isIn(p, versionGroup) {
     );
 }
 
-// Forms that only appear as opponents, never on the player's team.
 const OPPONENT_ONLY = [
     "raticate-totem-alola",
     "marowak-totem",
@@ -286,8 +274,6 @@ for (const game of games) {
     await writeFile(file, JSON.stringify(data, null, 4) + "\n");
     console.log(`${game.name}: ${inGame.length} Pokémon`);
 }
-
-// Stage 3: download and convert the images.
 
 // Start empty, so images of removed Pokémon do not linger.
 for (const folder of ["public/artwork", "public/sprites"]) {
