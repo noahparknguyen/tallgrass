@@ -21,3 +21,23 @@ export function randomPair(pokemon) {
     }
     return [a, b];
 }
+
+function simplify(text) {
+    return text
+        .normalize("NFD")
+        .replace(/[^a-z0-9]/gi, "")
+        .toLowerCase();
+}
+
+export function search(pokemon, query) {
+    const wanted = simplify(query);
+    if (wanted === "") {
+        return [];
+    }
+    const keys = (id) => [simplify(id), simplify(pokemon[id].name)];
+    const matches = Object.keys(pokemon).filter((id) =>
+        keys(id).some((key) => key.includes(wanted)),
+    );
+    const exact = matches.filter((id) => keys(id).includes(wanted));
+    return exact.length > 0 ? exact : matches;
+}

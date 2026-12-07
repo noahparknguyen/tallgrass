@@ -1,8 +1,9 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import GameSelector from "../components/GameSelector.astro";
+import PokemonSearch from "../components/PokemonSearch.astro";
 import games from "../data/games.json";
-import { loadGame, randomPair } from "../lib/pokemon.js";
+import { loadGame, randomPair, search } from "../lib/pokemon.js";
 
 export const prerender = false;
 
@@ -21,18 +22,68 @@ if (Astro.url.search === "" || params.has("random")) {
     return Astro.redirect(url.pathname + url.search);
 }
 
-function find(id) {
-    return Object.hasOwn(pokemon, id) ? pokemon[id] : null;
+function resolve(side: string) {
+    const query = params.get(side)?.trim() ?? "";
+    if (Object.hasOwn(pokemon, query)) {
+        return { query, pokemon: pokemon[query], ids: [] };
+    }
+    return { query, pokemon: null, ids: search(pokemon, query) };
 }
 
-const a = find(params.get("a"));
-const b = find(params.get("b"));
+const a = resolve("a");
+const b = resolve("b");
+
+if (a.ids.length === 1 || b.ids.length === 1) {
+    const url = new URL(Astro.url);
+    if (a.ids.length === 1) {
+        url.searchParams.set("a", a.ids[0]);
+    }
+    if (b.ids.length === 1) {
+        url.searchParams.set("b", b.ids[0]);
+    }
+    return Astro.redirect(url.pathname + url.search);
+}
+
+const inGame = game.id === "latest" ? "" : ` in ${game.name}`;
+const limit = 10;
+
+function matches(side: string, ids: string[]) {
+    const names = ids.map((id) => pokemon[id].name);
+    return ids.slice(0, limit).map((id) => {
+        const name = pokemon[id].name;
+        const url = new URL(Astro.url);
+        url.searchParams.set(side, id);
+        return {
+            name:
+                names.indexOf(name) === names.lastIndexOf(name)
+                    ? name
+                    : `${name} (${id})`,
+            href: url.pathname + url.search,
+        };
+    });
+}
+
+function note(result: typeof a) {
+    if (result.pokemon || result.query === "") {
+        return null;
+    }
+    if (result.ids.length === 0) {
+        return `No match for “${result.query}”${inGame}.`;
+    }
+    if (result.ids.length > limit) {
+        return `${result.ids.length} matches. Type more to narrow them down.`;
+    }
+    return null;
+}
+
+const names = [...new Set(Object.keys(pokemon).map((id) => pokemon[id].name))];
 
 const tagline =
     "Select two Pokémon, compare their stats, and pick the best fit for your team.";
-const inGame = game.id === "latest" ? "" : ` in ${game.name}`;
 const title =
-    a && b ? `${a.name} vs ${b.name}${inGame} · Tallgrass` : "Tallgrass";
+    a.pokemon && b.pokemon
+        ? `${a.pokemon.name} vs ${b.pokemon.name}${inGame} · Tallgrass`
+        : "Tallgrass";
 ---
 
 <Layout title={title} description={tagline}>
@@ -47,8 +98,28 @@ const title =
             game={game.id}
             keep={{ a: params.get("a"), b: params.get("b") }}
         />
-        <p>
-            {a?.name ?? "Empty"} vs {b?.name ?? "Empty"}
-        </p>
+        <datalist id="pokemon-names">
+            {names.map((name) => (
+                <option value={name} />
+            ))}
+        </datalist>
+        <PokemonSearch
+            name="a"
+            label="First Pokémon"
+            value={a.pokemon?.name ?? a.query}
+            list="pokemon-names"
+            keep={{ game: params.get("game"), b: params.get("b") }}
+            matches={matches("a", a.ids)}
+            note={note(a)}
+        />
+        <PokemonSearch
+            name="b"
+            label="Second Pokémon"
+            value={b.pokemon?.name ?? b.query}
+            list="pokemon-names"
+            keep={{ game: params.get("game"), a: params.get("a") }}
+            matches={matches("b", b.ids)}
+            note={note(b)}
+        />
     </section>
 </Layout>
