@@ -76,6 +76,7 @@ function note(result: typeof a) {
     return null;
 }
 
+const random = game.id === "latest" ? "/?random" : `/?game=${game.id}&random`;
 const names = [...new Set(Object.keys(pokemon).map((id) => pokemon[id].name))];
 
 const tagline =
@@ -92,34 +93,54 @@ const title =
     </p>
     <section
         aria-label="Comparison"
-        class="mt-4 flex flex-col items-center gap-4"
+        class="mx-auto mt-4 flex w-full max-w-7xl flex-col items-center gap-6 px-4"
     >
-        <GameSelector
-            game={game.id}
-            keep={{ a: params.get("a"), b: params.get("b") }}
-        />
+        <div class="flex flex-wrap items-center justify-center gap-3">
+            <GameSelector
+                game={game.id}
+                keep={{ a: params.get("a"), b: params.get("b") }}
+            />
+            <a
+                href={random}
+                class="rounded-full border-6 border-secondary bg-paper px-4.5 py-1.5 font-semibold"
+            >
+                Random pair
+            </a>
+        </div>
         <datalist id="pokemon-names">
             {names.map((name) => (
                 <option value={name} />
             ))}
         </datalist>
-        <PokemonSearch
-            name="a"
-            label="First Pokémon"
-            value={a.pokemon?.name ?? a.query}
-            list="pokemon-names"
-            keep={{ game: params.get("game"), b: params.get("b") }}
-            matches={matches("a", a.ids)}
-            note={note(a)}
-        />
-        <PokemonSearch
-            name="b"
-            label="Second Pokémon"
-            value={b.pokemon?.name ?? b.query}
-            list="pokemon-names"
-            keep={{ game: params.get("game"), a: params.get("a") }}
-            matches={matches("b", b.ids)}
-            note={note(b)}
-        />
+        <div class="grid w-full grid-cols-2 gap-4 lg:grid-cols-[1fr_1.25fr_1fr] lg:gap-x-8">
+            <PokemonSearch
+                name="a"
+                label="First Pokémon"
+                value={a.pokemon?.name ?? a.query}
+                list="pokemon-names"
+                keep={{ game: params.get("game"), b: params.get("b") }}
+                matches={matches("a", a.ids)}
+                note={note(a)}
+            />
+            <PokemonSearch
+                name="b"
+                label="Second Pokémon"
+                value={b.pokemon?.name ?? b.query}
+                list="pokemon-names"
+                keep={{ game: params.get("game"), a: params.get("a") }}
+                matches={matches("b", b.ids)}
+                note={note(b)}
+                class="lg:col-start-3"
+            />
+            <div class="grid h-96 place-items-center rounded-3xl border-6 border-primary lg:col-start-1">
+                {a.pokemon?.name ?? "Empty"}
+            </div>
+            <div class="grid h-96 place-items-center rounded-3xl border-6 border-secondary lg:col-start-3">
+                {b.pokemon?.name ?? "Empty"}
+            </div>
+            <div class="col-span-2 grid h-64 place-items-center rounded-3xl border-6 border-ink-muted lg:col-span-1 lg:col-start-2 lg:row-start-2">
+                Stats
+            </div>
+        </div>
     </section>
 </Layout>
