@@ -7,6 +7,7 @@ interface Props {
     keep?: Record<string, string | null>;
     matches?: { name: string; href: string }[];
     note?: string | null;
+    colour?: "primary" | "secondary";
     class?: string;
 }
 
@@ -18,8 +19,13 @@ const {
     keep = {},
     matches = [],
     note,
+    colour = "primary",
     class: className,
 } = Astro.props;
+const borders = {
+    primary: "border-primary",
+    secondary: "border-secondary",
+};
 const id = `search-${name}`;
 const noteId = `${id}-note`;
 ---
@@ -39,7 +45,10 @@ const noteId = `${id}-note`;
             autocomplete="off"
             spellcheck="false"
             aria-describedby={note ? noteId : undefined}
-            class="w-full rounded-full border-6 border-primary bg-paper py-1.5 pr-12 pl-4.5 font-semibold"
+            class:list={[
+                "w-full rounded-full border-6 bg-paper py-1.5 pr-12 pl-4.5 font-semibold",
+                borders[colour],
+            ]}
         />
         {Object.entries(keep)
             .filter(([, value]) => value)
