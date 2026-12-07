@@ -1,0 +1,58 @@
+---
+const team = [
+    { id: "samurott", name: "Samurott" },
+    { id: "krookodile", name: "Krookodile" },
+    { id: "archeops", name: "Archeops" },
+    { id: "chandelure", name: "Chandelure" },
+    { id: "mienshao", name: "Mienshao" },
+    { id: "volcarona", name: "Volcarona" },
+];
+---
+
+<footer class="mx-auto mt-8 flex w-full max-w-7xl flex-col items-center gap-2 px-4 pb-6 text-center">
+    <div class="mb-4 flex w-full flex-col gap-1.5">
+        <div class="h-1.5 rounded-full bg-secondary"></div>
+        <div class="h-1.5 rounded-full bg-primary"></div>
+    </div>
+    <p class="font-serif text-xl italic">
+        Hey! Wait! Don't go out! It's unsafe! Wild POKéMON live in tall grass!
+    </p>
+    <ul class="flex flex-wrap justify-center">
+        {team.map((pokemon) => (
+            <li>
+                <img
+                    src={`/sprites/${pokemon.id}.webp`}
+                    alt={pokemon.name}
+                    width="96"
+                    height="96"
+                    class="[image-rendering:pixelated]"
+                />
+            </li>
+        ))}
+    </ul>
+    <p class="mt-2 max-w-[60ch] text-sm text-ink-muted">
+        Pokémon and its names, sprites and artwork belong to Nintendo, Game
+        Freak and The Pokémon Company. Tallgrass is a non-commercial fan
+        project.
+    </p>
+    <div class="flex flex-wrap justify-center gap-x-6 gap-y-1 text-sm">
+        <a href="/credits" class="font-semibold underline underline-offset-3">
+            Credits
+        </a>
+        <a
+            href="https://github.com/noahparknguyen/tallgrass"
+            class="font-semibold underline underline-offset-3"
+        >
+            GitHub
+        </a>
+        <p>
+            Made by{" "}
+            <a
+                href="https://noahpn.dev"
+                class="font-semibold underline underline-offset-3"
+            >
+                Noah
+            </a>
+        </p>
+    </div>
+</footer>

@@ -6,6 +6,8 @@ Every resource used in the development of this project.
 
 - **[New Naturalist](https://en.wikipedia.org/wiki/New_Naturalist)** dust jackets by Clifford and Rosemary Ellis. Inspiration for the field guide theme: cream paper, flat colours and a limited palette.
 - **[Audubon Society Field Guide to North American Wildflowers](https://artsandculture.google.com/asset/audubon-society-field-guide-to-north-american-wild-flowers-eastern-region-cover-vignelli-massimo/sgHdawrILFbn-w)** cover by Massimo Vignelli. Inspiration for a plain, modern take on the field guide.
+- **[70s Graphic Design: Disco, Punk, and the End of Modernism](https://madegooddesigns.com/70s-graphic-design/)** from Made Good Designs. 1970s soft serifs with bold coloured frames in rounded shapes. Inspiration for the header's frame.
+- **[Groovy graphic design trends from the 1970s](https://www.linearity.io/blog/70s-design-trends/)** from Linearity. 1970s rainbow stripes. Inspiration for the header's two stripes.
 
 ## Fonts
 
@@ -16,6 +18,10 @@ Every resource used in the development of this project.
 
 - **[Understanding Success Criterion 1.4.3: Contrast (Minimum)](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html)** from the W3C. The 4.5:1 contrast minimum that every text colour meets.
 - **[oklch()](https://developer.mozilla.org/en-US/docs/Web/CSS/color_value/oklch)** on MDN. The colour format used for the palette.
+
+## Images
+
+- **Pokémon Emerald** intro scene by Game Freak, published by Nintendo. The landscape in the header. The original source of this high-resolution copy is unknown.
 
 ## Data
 
