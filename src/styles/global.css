@@ -1,1 +1,15 @@
 @import "tailwindcss";
+
+@theme {
+    --color-*: initial;
+
+    /* Text colours keep at least 4.5:1 contrast on both paper colours. */
+    --color-paper: oklch(94.9% 0.025 91.6);
+    --color-paper-deep: oklch(89.8% 0.035 90.5);
+
+    --color-ink: oklch(31% 0.046 139);
+    --color-ink-muted: oklch(48.9% 0.032 105.2);
+
+    --color-primary: oklch(48.3% 0.1 130.7);
+    --color-secondary: oklch(50.2% 0.139 40.9);
+}

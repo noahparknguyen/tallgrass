@@ -1,0 +1,31 @@
+# Resources
+
+Every resource used in the development of this project.
+
+## Design
+
+- **[New Naturalist](https://en.wikipedia.org/wiki/New_Naturalist)** dust jackets by Clifford and Rosemary Ellis. Inspiration for the field guide theme: cream paper, flat colours and a limited palette.
+- **[Audubon Society Field Guide to North American Wildflowers](https://artsandculture.google.com/asset/audubon-society-field-guide-to-north-american-wild-flowers-eastern-region-cover-vignelli-massimo/sgHdawrILFbn-w)** cover by Massimo Vignelli. Inspiration for a plain, modern take on the field guide.
+
+## Fonts
+
+- **[Fraunces](https://github.com/undercasetype/Fraunces)** by Undercase Type, Phaedra Charles and Flavia Zimbardi ([OFL](https://github.com/undercasetype/Fraunces/blob/master/OFL.txt)). The heading font.
+- **[Figtree](https://github.com/erikdkennedy/figtree)** by Erik Kennedy ([OFL](https://github.com/erikdkennedy/figtree/blob/master/OFL.txt)). The body font.
+
+## Colour
+
+- **[Understanding Success Criterion 1.4.3: Contrast (Minimum)](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html)** from the W3C. The 4.5:1 contrast minimum that every text colour meets.
+- **[oklch()](https://developer.mozilla.org/en-US/docs/Web/CSS/color_value/oklch)** on MDN. The colour format used for the palette.
+
+## Data
+
+- **[PokéAPI](https://github.com/PokeAPI/pokeapi)** by Paul Hallett and the PokéAPI contributors ([BSD-3-Clause](https://github.com/PokeAPI/pokeapi/blob/master/LICENSE.md)). The source of every Pokémon's stats, types and abilities.
+- **[PokéAPI sprites](https://github.com/PokeAPI/sprites)** by the PokéAPI contributors ([CC0](https://github.com/PokeAPI/sprites/blob/master/LICENCE.txt)). The source of the artwork and sprites. The images themselves are copyright The Pokémon Company.
+
+Pokémon and Pokémon character names are trademarks of Nintendo. This is a non-commercial fan project.
+
+## Tools
+
+- **[Astro](https://docs.astro.build/)**, in particular **[manual setup](https://docs.astro.build/en/install-and-setup/)** and **[on-demand rendering](https://docs.astro.build/en/guides/on-demand-rendering/)**. The site framework.
+- **[Tailwind CSS with Astro](https://tailwindcss.com/docs/installation/framework-guides/astro)** and **[theme variables](https://tailwindcss.com/docs/theme)**. The styling setup and the colour palette.
+- **[Astro Cloudflare adapter](https://docs.astro.build/en/guides/integrations-guide/cloudflare/)** and **[Cloudflare Workers limits](https://developers.cloudflare.com/workers/platform/limits/)**. The deployment setup.
