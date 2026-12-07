@@ -35,8 +35,10 @@ A form is listed only if its stats, types or abilities differ from every other l
 
 The answer, with no scrolling. Never more than two Pokémon: more adds clutter without helping the decision.
 
-1. **Pokémon.** Each side shows the Pokémon's artwork, name, Pokédex number and types, with a search box to change it. An empty side shows only the search box. If several Pokémon match a search, such as Rotom's forms, they are listed to choose from.
-2. **Stat comparison.** One row per base stat: a bar for each Pokémon, with the higher value highlighted. The base stat total follows. Labels are short: HP, Atk, Def, SpA, SpD and Spe, in Fraunces italic. Numbers are in Figtree with tabular figures, since Fraunces' digits vary in width.
+The game selector and the random button share one row. The two search boxes share the next row, one above each Pokémon. On a wide screen, the stat comparison sits between the two Pokémon. On a narrow screen, the Pokémon sit side by side, with the stat comparison below.
+
+1. **Pokémon.** Each side shows the Pokémon's artwork, name, Pokédex number, types, and abilities. The hidden ability is marked. Games without abilities leave them out. An empty side shows a blank card of the same size. If several Pokémon match a search, such as Rotom's forms, they are listed inside the blank card.
+2. **Stat comparison.** One row per base stat, with the label in the middle. Each Pokémon's bar grows from the middle toward its own side, in its own colour. Both sides share one scale, up to 255, the highest base stat. The higher value is bold, with the difference beside it. The base stat total follows, with the same rules. Labels are short: HP, Atk, Def, SpA, SpD, and Spe, in Fraunces italic. Numbers are in Figtree with tabular figures, since Fraunces' digits vary in width.
 
 ### Random pair
 
