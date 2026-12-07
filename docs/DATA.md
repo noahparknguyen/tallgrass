@@ -37,7 +37,7 @@ public/
 - `name`: the name shown in the game selector.
 - `abilities`: whether the game has abilities. PokéAPI does not record this.
 
-The order of the list is the order of the game selector. Each game's generation comes from PokéAPI.
+The order of the list is the order of the game selector. The first game is the default, so `latest` stays first. Each game's generation comes from PokéAPI.
 
 Only mainline games are listed. Japan-only releases are left out, since they share data with their global release. DLC Pokémon are recorded under their base game's version group.
 

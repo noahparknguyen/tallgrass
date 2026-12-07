@@ -10,7 +10,7 @@ Most pages are built ahead of time as static files. The comparison page, which i
 
 The picker is a plain HTML form. Submitting it updates the URL, so comparisons can be shared without any client-side JavaScript.
 
-A comparison's URL names the game and both Pokémon, such as `/?game=firered-leafgreen&a=electrode&b=jolteon`. The game is left out for the latest data. A side with no Pokémon in the URL is empty.
+A comparison's URL names the game and both Pokémon, such as `/?game=firered-leafgreen&a=electrode&b=jolteon`. The game may be left out for the latest data. A side with no Pokémon in the URL is empty.
 
 The search box is a plain text input. The server matches the name, and if several Pokémon match, the page lists them as links. A `<datalist>` adds suggestions in browsers that support it. Firefox for Android does not show them yet ([bug 1535985](https://bugzilla.mozilla.org/show_bug.cgi?id=1535985)), so the search must work without them.
 

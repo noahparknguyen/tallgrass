@@ -1,14 +1,13 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import GameSelector from "../components/GameSelector.astro";
 import games from "../data/games.json";
 import { loadGame, randomPair } from "../lib/pokemon.js";
 
 export const prerender = false;
 
 const params = Astro.url.searchParams;
-const game =
-    games.find((g) => g.id === params.get("game")) ??
-    games.find((g) => g.id === "latest");
+const game = games.find((g) => g.id === params.get("game")) ?? games[0];
 const pokemon = await loadGame(game.id);
 
 if (Astro.url.search === "" || params.has("random")) {
@@ -40,7 +39,14 @@ const title =
     <p class="mt-1 px-4 text-center font-serif text-xl text-balance italic">
         {tagline}
     </p>
-    <section aria-label="Comparison">
+    <section
+        aria-label="Comparison"
+        class="mt-4 flex flex-col items-center gap-4"
+    >
+        <GameSelector
+            game={game.id}
+            keep={{ a: params.get("a"), b: params.get("b") }}
+        />
         <p>
             {a?.name ?? "Empty"} vs {b?.name ?? "Empty"}
         </p>
