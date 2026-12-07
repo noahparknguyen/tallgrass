@@ -1,0 +1,13 @@
+# build output
+dist/
+# generated types
+.astro/
+# local Cloudflare runtime state
+.wrangler/
+
+# dependencies
+node_modules/
+
+# environment variables
+.env
+.dev.vars
