@@ -2,46 +2,53 @@
 // The format and the request rules are in docs/DATA.md.
 
 import { existsSync } from "node:fs";
-import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { dirname } from "node:path";
 import { setTimeout as sleep } from "node:timers/promises";
+import sharp from "sharp";
 
 const API = "https://pokeapi.co/api/v2/";
-const CACHE = ".cache/pokeapi/";
+const CACHE = ".cache/";
 const PAUSE = 250;
 const USER_AGENT = "pokemon-data-script";
 
-// Returns a PokéAPI resource, from the cache if it was downloaded before.
-// Returns null if PokéAPI has no such resource yet.
-async function get(path) {
-    // "pokemon?limit=10000" is cached as "pokemon/limit=10000.json".
-    const file = CACHE + path.replace("?", "/") + ".json";
-
+// Every request the script makes goes through here. Returns the file's bytes,
+// from the cache if it was downloaded before, or null if it does not exist.
+async function download(url, file) {
     if (existsSync(file)) {
-        return JSON.parse(await readFile(file, "utf8"));
+        return readFile(file);
     }
 
     await sleep(PAUSE);
-    const response = await fetch(API + path, {
+    const response = await fetch(url, {
         headers: { "User-Agent": USER_AGENT },
     });
 
     // Not cached, so a later run checks again.
     if (response.status === 404) {
-        console.warn(`Not found: ${API + path}`);
+        console.warn(`Not found: ${url}`);
         return null;
     }
 
     if (!response.ok) {
-        throw new Error(
-            `${response.status} ${response.statusText}: ${API + path}`,
-        );
+        throw new Error(`${response.status} ${response.statusText}: ${url}`);
     }
 
-    const data = await response.json();
+    const data = Buffer.from(await response.arrayBuffer());
     await mkdir(dirname(file), { recursive: true });
-    await writeFile(file, JSON.stringify(data));
+    await writeFile(file, data);
     return data;
+}
+
+// Returns a PokéAPI resource, or null if PokéAPI has no such resource yet.
+async function get(path) {
+    // "pokemon?limit=10000" is cached as "pokemon/limit=10000.json".
+    const file = CACHE + "pokeapi/" + path.replace("?", "/") + ".json";
+    const data = await download(API + path, file);
+    if (!data) {
+        return null;
+    }
+    return JSON.parse(data.toString("utf8"));
 }
 
 // Stage 1: download everything.
@@ -140,7 +147,9 @@ function generationOf(resource) {
 function pastEntries(entries, generation) {
     return entries
         .filter((e) => generationOf(e.generation) >= generation)
-        .sort((a, b) => generationOf(b.generation) - generationOf(a.generation));
+        .sort(
+            (a, b) => generationOf(b.generation) - generationOf(a.generation),
+        );
 }
 
 // Returns a Pokémon's types, abilities and stats in a generation.
@@ -208,13 +217,16 @@ function displayName(p) {
 function dexOf(p) {
     return speciesByName
         .get(p.species.name)
-        .pokedex_numbers.find((n) => n.pokedex.name === "national").entry_number;
+        .pokedex_numbers.find((n) => n.pokedex.name === "national")
+        .entry_number;
 }
 
 // A Pokémon is in a game if it has moves there.
 function isIn(p, versionGroup) {
     return p.moves.some((m) =>
-        m.version_group_details.some((v) => v.version_group.name === versionGroup),
+        m.version_group_details.some(
+            (v) => v.version_group.name === versionGroup,
+        ),
     );
 }
 
@@ -273,6 +285,36 @@ for (const game of games) {
     const file = `src/data/pokemon/${game.id}.json`;
     await writeFile(file, JSON.stringify(data, null, 4) + "\n");
     console.log(`${game.name}: ${inGame.length} Pokémon`);
+}
+
+// Stage 3: download and convert the images.
+
+// Start empty, so images of removed Pokémon do not linger.
+for (const folder of ["public/artwork", "public/sprites"]) {
+    await rm(folder, { recursive: true, force: true });
+    await mkdir(folder, { recursive: true });
+}
+
+console.log(`Images: ${kept.length * 2}`);
+for (const p of kept) {
+    const artwork = await download(
+        p.sprites.other["official-artwork"].front_default,
+        `${CACHE}images/artwork/${p.name}.png`,
+    );
+    if (artwork) {
+        await sharp(artwork).webp().toFile(`public/artwork/${p.name}.webp`);
+    }
+
+    // Lossless, so the pixels stay exact.
+    const sprite = await download(
+        p.sprites.front_default,
+        `${CACHE}images/sprites/${p.name}.png`,
+    );
+    if (sprite) {
+        await sharp(sprite)
+            .webp({ lossless: true })
+            .toFile(`public/sprites/${p.name}.webp`);
+    }
 }
 
 console.log("Done.");

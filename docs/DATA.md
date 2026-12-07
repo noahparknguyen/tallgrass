@@ -92,13 +92,15 @@ Each Pokémon and form has two images, shared by every game:
 - **Artwork:** PokéAPI's official artwork, converted to WebP at its original size.
 - **Sprite:** PokéAPI's default sprite, converted to lossless WebP. The site displays it with `image-rendering: pixelated`, so it stays sharp when scaled up.
 
-Images are converted with [sharp](https://sharp.pixelplumbing.com/).
+Images are downloaded from PokéAPI's [sprites repository](https://github.com/PokeAPI/sprites) on GitHub, using the URLs in each Pokémon's data. They are converted with [sharp](https://sharp.pixelplumbing.com/): artwork at sharp's default WebP quality, sprites lossless.
+
+The script empties `public/artwork/` and `public/sprites/` and converts every image on each run, so images of removed Pokémon never linger. Conversion gives the same output each time, so unchanged images do not show up in git.
 
 ## Requests
 
 The script follows PokéAPI's [fair use policy](https://github.com/PokeAPI/pokeapi.co/blob/master/src/content/docs/v2/index.mdx). The policy asks users to cache resources locally and to limit how often they make requests.
 
-- **One request at a time,** with a pause between requests.
+- **One request at a time,** with a pause between requests. Image downloads follow the same rules, since they all go through the script's `download()` function.
 - **Every response is cached on disk,** in `.cache/`. A request is made only if its response is not already cached, so running the script again does not download everything again. The cache is not committed. Deleting it makes the next run download fresh data.
 - **No retries.** On a failed request, the script stops and reports the error.
 - **Missing resources are skipped.** PokéAPI sometimes lists a resource before publishing it, such as the Special Order ability. On a 404, the script warns and carries on, without caching the result. The ability's name is built from its ID until PokéAPI publishes it.
