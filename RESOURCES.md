@@ -26,6 +26,6 @@ Pokémon and Pokémon character names are trademarks of Nintendo. This is a non-
 
 ## Tools
 
-- **[Astro](https://docs.astro.build/)**, in particular **[manual setup](https://docs.astro.build/en/install-and-setup/)** and **[on-demand rendering](https://docs.astro.build/en/guides/on-demand-rendering/)**. The site framework.
+- **[Astro](https://docs.astro.build/)**, in particular **[manual setup](https://docs.astro.build/en/install-and-setup/)**, **[on-demand rendering](https://docs.astro.build/en/guides/on-demand-rendering/)** and **[fonts](https://docs.astro.build/en/guides/fonts/)**. The site framework.
 - **[Tailwind CSS with Astro](https://tailwindcss.com/docs/installation/framework-guides/astro)** and **[theme variables](https://tailwindcss.com/docs/theme)**. The styling setup and the colour palette.
 - **[Astro Cloudflare adapter](https://docs.astro.build/en/guides/integrations-guide/cloudflare/)** and **[Cloudflare Workers limits](https://developers.cloudflare.com/workers/platform/limits/)**. The deployment setup.

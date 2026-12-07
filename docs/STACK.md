@@ -14,6 +14,8 @@ The picker is a plain HTML form. Submitting it updates the URL, so comparisons c
 
 Styles use [Tailwind CSS](https://tailwindcss.com/), set up with its [Vite plugin](https://tailwindcss.com/docs/installation/framework-guides/astro). Utility classes cover most styles. Colours, fonts and other theme values are defined once in `src/styles/global.css`.
 
+Fonts are set up with [Astro's Fonts API](https://docs.astro.build/en/guides/fonts/) in `astro.config.mjs`. Astro downloads them at build time and serves them from the site, so pages make no requests to Google.
+
 ## Cloudflare Workers
 
 The site is deployed to [Cloudflare Workers](https://developers.cloudflare.com/workers/) at `tallgrass.noahpn.dev`, through the [Astro Cloudflare adapter](https://docs.astro.build/en/guides/integrations-guide/cloudflare/). Static files are served as Workers static assets. The comparison page runs in the Worker.

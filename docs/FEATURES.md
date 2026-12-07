@@ -33,7 +33,7 @@ Only forms whose stats, types or abilities differ from the default form are list
 The answer, with no scrolling. Never more than two Pokémon: more adds clutter without helping the decision.
 
 1. **Pokémon.** Each side shows the Pokémon's artwork, name, Pokédex number and types, with a search box to change it.
-2. **Stat comparison.** One row per base stat: a bar for each Pokémon, with the higher value highlighted. The base stat total follows. Labels are short: HP, Atk, Def, SpA, SpD and Spe.
+2. **Stat comparison.** One row per base stat: a bar for each Pokémon, with the higher value highlighted. The base stat total follows. Labels are short: HP, Atk, Def, SpA, SpD and Spe, in Fraunces italic. Numbers are in Figtree with tabular figures, since Fraunces' digits vary in width.
 
 ### Extras
 

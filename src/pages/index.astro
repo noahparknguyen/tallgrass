@@ -1,4 +1,5 @@
 ---
+import { Font } from "astro:assets";
 import "../styles/global.css";
 ---
 
@@ -7,9 +8,12 @@ import "../styles/global.css";
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <title>Tallgrass</title>
+        <Font cssVariable="--font-fraunces" preload />
+        <Font cssVariable="--font-figtree" preload />
     </head>
     <body class="bg-paper text-ink">
-        <h1 class="text-3xl font-bold">Tallgrass</h1>
+        <h1 class="font-serif text-3xl font-bold">Tallgrass</h1>
+        <p class="font-serif italic">Serif italic placeholder.</p>
         <p class="text-ink-muted">Placeholder text.</p>
         <p class="text-primary">Primary placeholder.</p>
         <p class="text-secondary">Secondary placeholder.</p>

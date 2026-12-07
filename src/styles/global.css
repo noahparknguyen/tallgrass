@@ -13,3 +13,8 @@
     --color-primary: oklch(48.3% 0.1 130.7);
     --color-secondary: oklch(50.2% 0.139 40.9);
 }
+
+@theme inline {
+    --font-sans: var(--font-figtree);
+    --font-serif: var(--font-fraunces);
+}

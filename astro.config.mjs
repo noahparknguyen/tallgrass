@@ -1,5 +1,5 @@
 // @ts-check
-import { defineConfig } from "astro/config";
+import { defineConfig, fontProviders } from "astro/config";
 
 import cloudflare from "@astrojs/cloudflare";
 import tailwindcss from "@tailwindcss/vite";
@@ -12,4 +12,24 @@ export default defineConfig({
     vite: {
         plugins: [tailwindcss()],
     },
+    fonts: [
+        {
+            name: "Fraunces",
+            cssVariable: "--font-fraunces",
+            provider: fontProviders.google(),
+            weights: ["400 700"],
+            styles: ["normal", "italic"],
+            subsets: ["latin"],
+            fallbacks: ["serif"],
+        },
+        {
+            name: "Figtree",
+            cssVariable: "--font-figtree",
+            provider: fontProviders.google(),
+            weights: ["400 600"],
+            styles: ["normal"],
+            subsets: ["latin"],
+            fallbacks: ["sans-serif"],
+        },
+    ],
 });
