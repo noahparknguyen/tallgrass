@@ -6,9 +6,11 @@ The tools Tallgrass is built with, and why each was chosen.
 
 The site is built with [Astro](https://astro.build/). Each `.astro` component keeps its markup, styles and any script in one file, so it is clear where code lives.
 
-Most pages are built ahead of time as static files. The comparison page is the exception: with over a thousand Pokémon, there are too many pairs to build ahead of time. It is rendered on the server for each request, from the two Pokémon named in the URL. A page opts in to this with `export const prerender = false` ([on-demand rendering](https://docs.astro.build/en/guides/on-demand-rendering/)).
+Most pages are built ahead of time as static files. The comparison page, which is the home page, is the exception: with over a thousand Pokémon, there are too many pairs to build ahead of time. It is rendered on the server for each request, from the two Pokémon named in the URL. A page opts in to this with `export const prerender = false` ([on-demand rendering](https://docs.astro.build/en/guides/on-demand-rendering/)).
 
 The picker is a plain HTML form. Submitting it updates the URL, so comparisons can be shared without any client-side JavaScript.
+
+A URL with no Pokémon in it gets a random pair. The server picks two Pokémon from the game and redirects to their URL. The random button is a plain link to the current game with no Pokémon, so it needs no client-side JavaScript either.
 
 ## Tailwind CSS
 

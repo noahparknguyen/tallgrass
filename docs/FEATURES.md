@@ -8,6 +8,8 @@ Tallgrass compares two Pokémon side by side. It shows the exact difference in e
 
 ## The compare page
 
+The compare page is the home page, at `/`. There is no separate intro page, so visitors start on a comparison. A one-line tagline below the header says what the page does, since the name alone does not.
+
 The page has three parts, from top to bottom.
 
 ### Game selector
@@ -35,6 +37,12 @@ The answer, with no scrolling. Never more than two Pokémon: more adds clutter w
 1. **Pokémon.** Each side shows the Pokémon's artwork, name, Pokédex number and types, with a search box to change it.
 2. **Stat comparison.** One row per base stat: a bar for each Pokémon, with the higher value highlighted. The base stat total follows. Labels are short: HP, Atk, Def, SpA, SpD and Spe, in Fraunces italic. Numbers are in Figtree with tabular figures, since Fraunces' digits vary in width.
 
+### Random pair
+
+- With no Pokémon chosen, the page compares two random Pokémon from the chosen game. A first visit shows a comparison, not empty boxes.
+- A random button shows a new random pair in the same game.
+- A random pair is kept in the URL like any other comparison, so it can be shared.
+
 ### Extras
 
 Optional detail below the main view. Each extra is its own component, added one at a time.
@@ -54,6 +62,7 @@ A script downloads the data and images from [PokéAPI](https://pokeapi.co/) ahea
 ## Open questions
 
 - **Type chart.** The type chart changed between generations. To be planned with the type matchup.
+- **Other tools.** A table of every Pokémon, and a page per game. Each would be its own page, linked from the header. To be decided once the compare page works.
 
 ## Left out
 
