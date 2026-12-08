@@ -12,6 +12,12 @@ const PAUSE = 250;
 const USER_AGENT = "pokemon-data-script";
 
 async function download(url, file) {
+    // Some forms have no image in PokéAPI.
+    if (!url) {
+        console.warn(`No URL: ${file}`);
+        return null;
+    }
+
     if (existsSync(file)) {
         return readFile(file);
     }
@@ -102,13 +108,13 @@ for (const game of games) {
 const NOT_BATTLE_TYPES = ["stellar", "unknown", "shadow"];
 
 const typeList = await get("type?limit=100");
-const types = [];
+const typeResources = [];
 for (const { name } of typeList.results) {
     if (!NOT_BATTLE_TYPES.includes(name)) {
-        types.push(await get(`type/${name}`));
+        typeResources.push(await get(`type/${name}`));
     }
 }
-console.log(`Types: ${types.length}`);
+console.log(`Types: ${typeResources.length}`);
 
 const STATS = [
     ["hp", "hp"],
@@ -211,7 +217,7 @@ function valuesIn(p, generation) {
 // Only the attacking side of each matchup is read. PokéAPI records every
 // matchup on both types, so the defending side would repeat it.
 function chartIn(generation) {
-    const inGeneration = types.filter(
+    const inGeneration = typeResources.filter(
         (t) => generationOf(t.generation) <= generation,
     );
     const names = inGeneration.map((t) => t.name);
@@ -320,10 +326,7 @@ for (const game of games) {
     console.log(`${game.name}: ${inGame.length} Pokémon`);
 }
 
-await writeFile(
-    "src/data/types.json",
-    JSON.stringify(charts, null, 4) + "\n",
-);
+await writeFile("src/data/types.json", JSON.stringify(charts, null, 4) + "\n");
 console.log(`Type charts: ${Object.keys(charts).length}`);
 
 // Start empty, so images of removed Pokémon do not linger.

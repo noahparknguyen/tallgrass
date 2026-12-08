@@ -123,7 +123,7 @@ The script follows PokéAPI's [fair use policy](https://github.com/PokeAPI/pokea
 - **One request at a time,** with a pause between requests. Image downloads follow the same rules, since they all go through the script's `download()` function.
 - **Every response is cached on disk,** in `.cache/`. A request is made only if its response is not already cached, so running the script again does not download everything again. The cache is not committed. Deleting it makes the next run download fresh data.
 - **No retries.** On a failed request, the script stops and reports the error.
-- **Missing resources are skipped.** PokéAPI sometimes lists a resource before publishing it, such as the Special Order ability. On a 404, the script warns and carries on, without caching the result. The ability's name is built from its ID until PokéAPI publishes it.
+- **Missing resources are skipped.** PokéAPI sometimes lists a resource before publishing it, such as the Special Order ability. On a 404, the script warns and carries on, without caching the result. The ability's name is built from its ID until PokéAPI publishes it. An image with no URL, such as for some of Koraidon's forms, is skipped the same way.
 - **GET requests only,** with no query strings other than `limit` and `offset`. Other requests are blocked by PokéAPI.
 - **A generic `User-Agent` header is sent,** with no names or links. PokéAPI rejects some default user agents, such as Python's.
 
