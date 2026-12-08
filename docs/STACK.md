@@ -8,6 +8,8 @@ The site is built with [Astro](https://astro.build/). Each `.astro` component ke
 
 Most pages are built ahead of time as static files. The comparison page, which is the home page, is the exception: with over a thousand Pokémon, there are too many pairs to build ahead of time. It is rendered on the server for each request, from the two Pokémon named in the URL. A page opts in to this with `export const prerender = false` ([on-demand rendering](https://docs.astro.build/en/guides/on-demand-rendering/)).
 
+Built pages are saved as files, such as `credits.html`, with `build.format: "file"`. Cloudflare serves a file at the address without a trailing slash, such as `/credits`, so links to it are not redirected ([HTML handling](https://developers.cloudflare.com/workers/static-assets/routing/advanced/html-handling/)). `trailingSlash: "never"` matches this, as Astro's [configuration reference](https://docs.astro.build/en/reference/configuration-reference/#trailingslash) recommends for this format.
+
 The picker is a plain HTML form. Submitting it updates the URL, so comparisons can be shared without any client-side JavaScript.
 
 A comparison's URL names the game and both Pokémon, such as `/?game=firered-leafgreen&a=electrode&b=jolteon`. The game may be left out for the latest data. A side with no Pokémon in the URL is empty.

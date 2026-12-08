@@ -9,6 +9,10 @@ export default defineConfig({
     site: "https://tallgrass.noahpn.dev",
     adapter: cloudflare({ imageService: "compile" }),
     session: false,
+    trailingSlash: "never",
+    build: {
+        format: "file",
+    },
     vite: {
         plugins: [tailwindcss()],
     },
