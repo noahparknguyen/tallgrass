@@ -21,15 +21,23 @@ interface Pokemon {
 
 const pokemon: Record<string, Pokemon> = await loadGame(game.id);
 
-if (Astro.url.search === "" || params.has("random")) {
-    const [randomA, randomB] = randomPair(pokemon);
+function comparison(a: string | null, b: string | null) {
     const url = new URL("/", Astro.url);
     if (game.id !== "latest") {
         url.searchParams.set("game", game.id);
     }
-    url.searchParams.set("a", randomA);
-    url.searchParams.set("b", randomB);
-    return Astro.redirect(url.pathname + url.search);
+    if (a) {
+        url.searchParams.set("a", a);
+    }
+    if (b) {
+        url.searchParams.set("b", b);
+    }
+    return url.pathname + url.search;
+}
+
+if (Astro.url.search === "" || params.has("random")) {
+    const [randomA, randomB] = randomPair(pokemon);
+    return Astro.redirect(comparison(randomA, randomB));
 }
 
 function resolve(side: string) {
@@ -158,13 +166,22 @@ const names = [...new Set(Object.keys(pokemon).map((id) => pokemon[id].name))];
 
 const tagline =
     "Select two Pokémon, compare their stats, and pick the best fit for your team.";
-const title =
+const heading =
     a.pokemon && b.pokemon
-        ? `${a.pokemon.name} vs ${b.pokemon.name}${inGame} · Tallgrass`
-        : "Tallgrass";
+        ? `${a.pokemon.name} vs ${b.pokemon.name}${inGame}`
+        : "Compare Pokémon";
+const canonical = comparison(
+    a.pokemon ? a.query : null,
+    b.pokemon ? b.query : null,
+);
 ---
 
-<Layout title={title} description={tagline}>
+<Layout
+    title={`${heading} · Tallgrass`}
+    description={tagline}
+    canonical={canonical}
+>
+    <h1 class="sr-only">{heading}</h1>
     <p class="mt-1 px-4 text-center font-serif text-xl text-balance italic">
         {tagline}
     </p>
