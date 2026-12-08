@@ -1,0 +1,54 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { compiledContent } from "../../RESOURCES.md";
+
+const html = await compiledContent();
+const sections = html.split(/(?=<h2)/).slice(1);
+---
+
+<Layout
+    title="Credits · Tallgrass"
+    description="Every resource used in the development of Tallgrass."
+>
+    <h1 class="text-center font-serif text-4xl font-bold sm:text-5xl">
+        Credits
+    </h1>
+    <div
+        aria-hidden="true"
+        class="mt-4 h-16 w-1/2 rounded-br-[36px] border-r-6 border-b-6 border-secondary pr-1.5 pb-1.5"
+    >
+        <div class="h-full rounded-br-3xl border-r-6 border-b-6 border-primary"></div>
+    </div>
+    {sections.map((section, i) => (
+        <>
+            <section
+                class="mx-auto max-w-3xl px-6 py-8 [&_a]:font-semibold [&_a]:underline [&_a]:underline-offset-3 [&_h2]:mb-3 [&_h2]:font-serif [&_h2]:text-3xl [&_h2]:italic [&_li]:mb-2"
+                set:html={section}
+            />
+            {i < sections.length - 1 &&
+                (i % 2 === 0 ? (
+                    <div aria-hidden="true" class="grid grid-cols-2">
+                        <div class="h-12 rounded-tr-[36px] border-t-6 border-r-6 border-primary pt-1.5 pr-1.5">
+                            <div class="h-full rounded-tr-3xl border-t-6 border-r-6 border-secondary" />
+                        </div>
+                        <div />
+                        <div />
+                        <div class="-ml-4.5 h-12 rounded-bl-[36px] border-b-6 border-l-6 border-secondary pb-1.5 pl-1.5">
+                            <div class="h-full rounded-bl-3xl border-b-6 border-l-6 border-primary" />
+                        </div>
+                    </div>
+                ) : (
+                    <div aria-hidden="true" class="grid grid-cols-2">
+                        <div />
+                        <div class="-ml-4.5 h-12 rounded-tl-[36px] border-t-6 border-l-6 border-primary pt-1.5 pl-1.5">
+                            <div class="h-full rounded-tl-3xl border-t-6 border-l-6 border-secondary" />
+                        </div>
+                        <div class="h-12 rounded-br-[36px] border-r-6 border-b-6 border-secondary pr-1.5 pb-1.5">
+                            <div class="h-full rounded-br-3xl border-r-6 border-b-6 border-primary" />
+                        </div>
+                        <div />
+                    </div>
+                ))}
+        </>
+    ))}
+</Layout>
