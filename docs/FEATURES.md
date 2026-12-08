@@ -55,8 +55,7 @@ The game selector and the random button share one row. Each search box sits abov
 
 Optional detail below the main view. Each extra is its own component, added one at a time.
 
-- **Stat panel.** The same stats in a second layout: labels on the left, with one thin bar per Pokémon.
-- **Type matchup.** How each Pokémon's types fare against the other's.
+- **Type defences.** Each Pokémon's weaknesses, resistances, and immunities, shown as type badges with their multipliers. They follow the chosen game's type chart, since the chart changed between generations. Abilities that change them, such as Levitate, are not counted, and a note says so.
 
 ## Site-wide
 
@@ -66,10 +65,6 @@ Optional detail below the main view. Each extra is its own component, added one 
 ## Data
 
 A script downloads the data and images from [PokéAPI](https://pokeapi.co/) ahead of time, so pages never call PokéAPI. The format and the script's rules are in [DATA.md](DATA.md).
-
-## Open questions
-
-- **Type chart.** The type chart changed between generations. To be planned with the type matchup.
 
 ## Ideas under discussion
 
@@ -93,4 +88,4 @@ These are left out to keep the site small. Each may be reconsidered later.
 - Movesets.
 - Where to catch each Pokémon in each game.
 - Evolution details.
-- A team builder.
+- A second stat layout, with labels on the left and one bar per Pokémon. It repeats the stat comparison.
