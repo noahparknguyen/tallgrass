@@ -113,6 +113,43 @@ const sides = [
     },
 ];
 
+const labels: Record<string, string> = {
+    hp: "HP",
+    atk: "Atk",
+    def: "Def",
+    spa: "SpA",
+    spd: "SpD",
+    spc: "Spc",
+    spe: "Spe",
+};
+
+function total(p: Pokemon | null) {
+    return p
+        ? Object.values(p.stats).reduce((sum, value) => sum + value, 0)
+        : null;
+}
+
+const rows = [
+    ...Object.keys(Object.values(pokemon)[0].stats).map((key) => ({
+        label: labels[key],
+        a: a.pokemon?.stats[key] ?? null,
+        b: b.pokemon?.stats[key] ?? null,
+        bar: true,
+    })),
+    { label: "Total", a: total(a.pokemon), b: total(b.pokemon), bar: false },
+];
+
+function compare(a: number | null, b: number | null) {
+    if (a === null || b === null || a === b) {
+        return { winner: null, diff: 0 };
+    }
+    return a > b ? { winner: "a", diff: a - b } : { winner: "b", diff: b - a };
+}
+
+function width(value: number | null) {
+    return `width: ${((value ?? 0) / 255) * 100}%`;
+}
+
 const random = game.id === "latest" ? "/?random" : `/?game=${game.id}&random`;
 const names = [...new Set(Object.keys(pokemon).map((id) => pokemon[id].name))];
 
@@ -184,13 +221,13 @@ const title =
                                 height="475"
                                 class="aspect-square w-full max-w-56"
                             />
-                            <div class="flex flex-wrap items-baseline justify-center gap-x-2">
-                                <h2 class="text-2xl font-bold">
-                                    {result.pokemon.name}
-                                </h2>
+                            <div>
                                 <p class="text-ink-muted tabular-nums">
                                     #{result.pokemon.dex}
                                 </p>
+                                <h2 class="flex min-h-[2lh] items-center justify-center text-2xl font-bold text-balance">
+                                    {result.pokemon.name}
+                                </h2>
                             </div>
                             <div class="flex flex-wrap justify-center gap-1.5">
                                 {result.pokemon.types.map((type) => (
@@ -265,9 +302,146 @@ const title =
                     )}
                 </article>
             ))}
-            <div class="col-span-2 grid h-64 place-items-center rounded-3xl border-6 border-ink-muted lg:col-span-1 lg:col-start-2 lg:row-start-2">
-                Stats
-            </div>
+            <section
+                aria-label="Stats"
+                class="col-span-2 self-start rounded-3xl border-6 border-ink-muted p-4 lg:col-span-1 lg:col-start-2 lg:row-start-2"
+            >
+                <table class="w-full table-fixed">
+                    <colgroup>
+                        <col class="w-[5ch]" />
+                        <col />
+                        <col class="w-16" />
+                        <col />
+                        <col class="w-[5ch]" />
+                    </colgroup>
+                    <thead>
+                        <tr>
+                            <th
+                                scope="col"
+                                colspan="2"
+                                class="h-[2lh] pb-2 text-right align-bottom text-balance"
+                            >
+                                {a.pokemon?.name ?? "Empty"}
+                            </th>
+                            <td></td>
+                            <th
+                                scope="col"
+                                colspan="2"
+                                class="h-[2lh] pb-2 text-left align-bottom text-balance"
+                            >
+                                {b.pokemon?.name ?? "Empty"}
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody class="tabular-nums">
+                        {rows.map((row) => {
+                            const { winner, diff } = compare(row.a, row.b);
+                            return (
+                                <tr>
+                                    <td
+                                        class:list={[
+                                            "text-right",
+                                            winner === "a" && "font-bold",
+                                            row.a === null && "text-ink-muted",
+                                        ]}
+                                    >
+                                        {row.a ?? "—"}
+                                        {winner === "a" && (
+                                            <span class="sr-only">
+                                                {" "}
+                                                (+{diff})
+                                            </span>
+                                        )}
+                                    </td>
+                                    <td class="pl-2">
+                                        {row.bar && (
+                                            <div
+                                                aria-hidden="true"
+                                                class="flex h-3 justify-end rounded-full bg-paper-deep"
+                                            >
+                                                {row.a !== null && (
+                                                    <div
+                                                        class="min-w-3 rounded-full bg-primary"
+                                                        style={width(row.a)}
+                                                    />
+                                                )}
+                                            </div>
+                                        )}
+                                    </td>
+                                    <th
+                                        scope="row"
+                                        class="py-0.5 text-center font-serif font-normal italic"
+                                    >
+                                        {row.label}
+                                        <span
+                                            aria-hidden="true"
+                                            class:list={[
+                                                "flex h-4 items-center justify-center gap-1 font-sans text-xs font-semibold not-italic",
+                                                winner === "a"
+                                                    ? "text-primary"
+                                                    : "text-secondary",
+                                            ]}
+                                        >
+                                            {winner === "a" && (
+                                                <svg
+                                                    viewBox="0 0 6 8"
+                                                    class="h-2"
+                                                >
+                                                    <path
+                                                        d="M6 0v8L0 4z"
+                                                        fill="currentColor"
+                                                    ></path>
+                                                </svg>
+                                            )}
+                                            {winner && diff}
+                                            {winner === "b" && (
+                                                <svg
+                                                    viewBox="0 0 6 8"
+                                                    class="h-2"
+                                                >
+                                                    <path
+                                                        d="M0 0v8l6-4z"
+                                                        fill="currentColor"
+                                                    ></path>
+                                                </svg>
+                                            )}
+                                        </span>
+                                    </th>
+                                    <td class="pr-2">
+                                        {row.bar && (
+                                            <div
+                                                aria-hidden="true"
+                                                class="flex h-3 rounded-full bg-paper-deep"
+                                            >
+                                                {row.b !== null && (
+                                                    <div
+                                                        class="min-w-3 rounded-full bg-secondary"
+                                                        style={width(row.b)}
+                                                    />
+                                                )}
+                                            </div>
+                                        )}
+                                    </td>
+                                    <td
+                                        class:list={[
+                                            winner === "b" && "font-bold",
+                                            row.b === null && "text-ink-muted",
+                                        ]}
+                                    >
+                                        {row.b ?? "—"}
+                                        {winner === "b" && (
+                                            <span class="sr-only">
+                                                {" "}
+                                                (+{diff})
+                                            </span>
+                                        )}
+                                    </td>
+                                </tr>
+                            );
+                        })}
+                    </tbody>
+                </table>
+            </section>
         </div>
     </section>
 </Layout>
