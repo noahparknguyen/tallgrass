@@ -16,6 +16,7 @@ Pokédex numbers are not used as identifiers, since forms share their Pokémon's
 src/data/
     games.json              hand-written: the list of games
     pokemon/latest.json     generated: one file per game
+    types.json              generated: the type chart for each game
     pokemon/red-blue.json
 public/
     artwork/blastoise-mega.webp
@@ -76,6 +77,23 @@ These files are generated. They are not edited or formatted by hand, since the s
 
 The same Pokémon is repeated across game files. This keeps each lookup to a single file.
 
+## Types
+
+`src/data/types.json` holds the type chart for each game, keyed by the game's `id`. Each chart maps an attacking type to the defending types it does not hit for normal damage.
+
+```json
+{
+    "red-blue": {
+        "ghost": { "ghost": 2, "normal": 0, "psychic": 0 }
+    }
+}
+```
+
+- A missing pair means normal damage, 1×.
+- A chart only has the types that exist in its game. Generation I has no Dark or Steel, and Generations I to V have no Fairy.
+- Stellar, Unknown, and Shadow are left out, since no Pokémon has them as a type in a mainline battle.
+- The site multiplies the values for each of a Pokémon's types. Electric against Water and Flying is 2 × 2 = 4×.
+
 ## How the script decides
 
 - **Which Pokémon are in a game.** A Pokémon or form is in a game if it has moves for that version group. PokéAPI's Pokédexes are not used, since they only list regional Pokédexes.
@@ -84,6 +102,8 @@ The same Pokémon is repeated across game files. This keeps each lookup to a sin
     - A past entry holds the values a Pokémon had up to and including its generation. Electrode's Generation VI entry gives Speed 140 for every game up to Generation VI.
     - For each stat, type list and ability slot, the script uses the earliest past entry at or after the game's generation. Without one, it uses the current value.
     - A past ability can be empty, meaning the slot did not exist yet. Clefairy's hidden ability slot is empty up to Generation IV.
+- **Which type chart a game has.** Current matchups come from each type's `damage_relations`. Older matchups come from `past_damage_relations`, chosen the same way as past stats.
+    - Only the attacking side is read: `double_damage_to`, `half_damage_to`, and `no_damage_to`. PokéAPI records every matchup on both types, so the defending side would repeat it.
 
 ## Images
 

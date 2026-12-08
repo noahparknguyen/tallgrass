@@ -1,3 +1,5 @@
+import charts from "../data/types.json";
+
 const files = import.meta.glob("../data/pokemon/*.json");
 
 export async function loadGame(id) {
@@ -40,4 +42,16 @@ export function search(pokemon, query) {
     );
     const exact = matches.filter((id) => keys(id).includes(wanted));
     return exact.length > 0 ? exact : matches;
+}
+
+export function defences(game, types) {
+    const chart = charts[game];
+    const multipliers = {};
+    for (const attacker of Object.keys(chart)) {
+        multipliers[attacker] = types.reduce(
+            (product, defender) => product * (chart[attacker][defender] ?? 1),
+            1,
+        );
+    }
+    return multipliers;
 }

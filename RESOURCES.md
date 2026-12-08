@@ -9,6 +9,7 @@ Every resource used in the development of this project.
 - **[70s Graphic Design: Disco, Punk, and the End of Modernism](https://madegooddesigns.com/70s-graphic-design/)** from Made Good Designs. 1970s soft serifs with bold coloured frames in rounded shapes. Inspiration for the header's frame.
 - **[Groovy graphic design trends from the 1970s](https://www.linearity.io/blog/70s-design-trends/)** from Linearity. 1970s rainbow stripes. Inspiration for the header's two stripes.
 - **[Show Your Stripes](https://www.cooperhewitt.org/2020/02/12/show-your-stripes/)** by Gregory Herringshaw at Cooper Hewitt. A 1970s supergraphic of bold stripes at wall scale. Inspiration for the stripes that weave between sections on the credits page.
+- **[Jolteon](https://pokemondb.net/pokedex/jolteon)** on Pokémon Database. Its "Type defenses" section is the inspiration for the type defences.
 - **Pokémon Red and Blue** by Game Freak, published by Nintendo. Professor Oak's warning about tall grass, quoted in the footer.
 
 ## Fonts
@@ -31,6 +32,7 @@ Every resource used in the development of this project.
 - **[PokéAPI](https://github.com/PokeAPI/pokeapi)** by Paul Hallett and the PokéAPI contributors ([BSD-3-Clause](https://github.com/PokeAPI/pokeapi/blob/master/LICENSE.md)). The source of every Pokémon's stats, types and abilities.
 - **[PokéAPI sprites](https://github.com/PokeAPI/sprites)** by the PokéAPI contributors ([CC0](https://github.com/PokeAPI/sprites/blob/master/LICENCE.txt)). The source of the artwork and sprites. The images themselves are copyright The Pokémon Company.
 - **[PokéAPI documentation](https://github.com/PokeAPI/pokeapi.co/blob/master/src/content/docs/v2/index.mdx)** by the PokéAPI contributors. The fair use policy and request rules the data script follows.
+- **[Type chart](https://pokemondb.net/type)** on Pokémon Database. Its list of type chart changes, used to check the type chart for each game.
 
 Pokémon and Pokémon character names are trademarks of Nintendo. This is a non-commercial fan project.
 

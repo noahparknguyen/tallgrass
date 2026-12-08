@@ -55,7 +55,7 @@ The game selector and the random button share one row. Each search box sits abov
 
 Optional detail below the main view. Each extra is its own component, added one at a time.
 
-- **Type defences.** Each Pokémon's weaknesses, resistances, and immunities, shown as type badges with their multipliers. They follow the chosen game's type chart, since the chart changed between generations. Abilities that change them, such as Levitate, are not counted, and a note says so.
+- **Type defences.** Each Pokémon's weaknesses, resistances, and immunities. There is one row per multiplier, from 4× to 0×, with the multiplier in the middle. Each Pokémon's types sit on its own side as type badges. They follow the chosen game's type chart, since the chart changed between generations. Abilities that change them, such as Levitate, are not counted, and a note says so.
 
 ## Site-wide
 
