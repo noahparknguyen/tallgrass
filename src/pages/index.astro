@@ -189,6 +189,24 @@ function bstSummary() {
 
 const summary = bstSummary();
 
+function speedSummary() {
+    if (!a.pokemon || !b.pokemon) {
+        return { faster: null, slower: null, diff: 0, tie: null };
+    }
+    const { winner, diff } = compare(a.pokemon.stats.spe, b.pokemon.stats.spe);
+    const sideA = { name: a.pokemon.name, colour: "text-primary" };
+    const sideB = { name: b.pokemon.name, colour: "text-secondary" };
+    if (winner === "a") {
+        return { faster: sideA, slower: sideB, diff, tie: null };
+    }
+    if (winner === "b") {
+        return { faster: sideB, slower: sideA, diff, tie: null };
+    }
+    return { faster: null, slower: null, diff: 0, tie: a.pokemon.stats.spe };
+}
+
+const speed = speedSummary();
+
 function width(value: number | null) {
     return `width: ${((value ?? 0) / 255) * 100}%`;
 }
@@ -442,152 +460,171 @@ const canonical = comparison(
                 </p>
                 {summary.sentence && <p class="sr-only">{summary.sentence}</p>}
             </div>
-            <section
-                aria-label="Stats"
-                class="self-start rounded-3xl border-6 border-ink-muted p-4 sm:col-span-2 lg:col-span-1 lg:col-start-2 lg:row-start-2"
-            >
-                <table class="w-full table-fixed">
-                    <colgroup>
-                        <col class="w-[5ch]" />
-                        <col />
-                        <col class="w-16" />
-                        <col />
-                        <col class="w-[5ch]" />
-                    </colgroup>
-                    <thead>
-                        <tr>
-                            <th
-                                scope="col"
-                                colspan="2"
-                                class="h-[2lh] pb-2 text-right align-bottom text-balance"
-                            >
-                                {a.pokemon?.name ?? "Empty"}
-                            </th>
-                            <td></td>
-                            <th
-                                scope="col"
-                                colspan="2"
-                                class="h-[2lh] pb-2 text-left align-bottom text-balance"
-                            >
-                                {b.pokemon?.name ?? "Empty"}
-                            </th>
-                        </tr>
-                    </thead>
-                    <tbody class="tabular-nums">
-                        {rows.map((row) => {
-                            const { winner, diff } = compare(row.a, row.b);
-                            return (
-                                <tr>
-                                    <td
-                                        class:list={[
-                                            "text-right",
-                                            winner === "a" && "font-bold",
-                                            row.a === null && "text-ink-muted",
-                                        ]}
-                                    >
-                                        {row.a ?? "—"}
-                                        {winner === "a" && (
-                                            <span class="sr-only">
-                                                {" "}
-                                                (+{diff})
-                                            </span>
-                                        )}
-                                    </td>
-                                    <td class="pl-2">
-                                        {row.bar && (
-                                            <div
-                                                aria-hidden="true"
-                                                class="flex h-3 justify-end rounded-full bg-paper-deep"
-                                            >
-                                                {row.a !== null && (
-                                                    <div
-                                                        class="min-w-3 rounded-full bg-primary"
-                                                        style={width(row.a)}
-                                                    />
-                                                )}
-                                            </div>
-                                        )}
-                                    </td>
-                                    <th
-                                        scope="row"
-                                        class="py-0.5 text-center font-serif font-normal italic"
-                                    >
-                                        {row.label}
-                                        <span
-                                            aria-hidden="true"
+            <div class="flex flex-col gap-3 self-start sm:col-span-2 lg:col-span-1 lg:col-start-2 lg:row-start-2">
+                <section
+                    aria-label="Stats"
+                    class="rounded-3xl border-6 border-ink-muted p-4"
+                >
+                    <table class="w-full table-fixed">
+                        <colgroup>
+                            <col class="w-[5ch]" />
+                            <col />
+                            <col class="w-16" />
+                            <col />
+                            <col class="w-[5ch]" />
+                        </colgroup>
+                        <thead>
+                            <tr>
+                                <th
+                                    scope="col"
+                                    colspan="2"
+                                    class="h-[2lh] pb-2 text-right align-bottom text-balance"
+                                >
+                                    {a.pokemon?.name ?? "Empty"}
+                                </th>
+                                <td></td>
+                                <th
+                                    scope="col"
+                                    colspan="2"
+                                    class="h-[2lh] pb-2 text-left align-bottom text-balance"
+                                >
+                                    {b.pokemon?.name ?? "Empty"}
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody class="tabular-nums">
+                            {rows.map((row) => {
+                                const { winner, diff } = compare(row.a, row.b);
+                                return (
+                                    <tr>
+                                        <td
                                             class:list={[
-                                                "flex h-4 items-center justify-center gap-1 font-sans text-xs font-semibold not-italic",
-                                                winner === "a" &&
-                                                    "text-primary",
-                                                winner === "b" &&
-                                                    "text-secondary",
-                                                winner === null &&
+                                                "text-right",
+                                                winner === "a" && "font-bold",
+                                                row.a === null &&
                                                     "text-ink-muted",
                                             ]}
                                         >
+                                            {row.a ?? "—"}
                                             {winner === "a" && (
-                                                <svg
-                                                    viewBox="0 0 6 8"
-                                                    class="h-2"
-                                                >
-                                                    <path
-                                                        d="M6 0v8L0 4z"
-                                                        fill="currentColor"
-                                                    ></path>
-                                                </svg>
+                                                <span class="sr-only">
+                                                    {" "}
+                                                    (+{diff})
+                                                </span>
                                             )}
-                                            {winner && diff}
-                                            {row.a !== null &&
-                                                row.a === row.b &&
-                                                "="}
-                                            {winner === "b" && (
-                                                <svg
-                                                    viewBox="0 0 6 8"
-                                                    class="h-2"
+                                        </td>
+                                        <td class="pl-2">
+                                            {row.bar && (
+                                                <div
+                                                    aria-hidden="true"
+                                                    class="flex h-3 justify-end rounded-full bg-paper-deep"
                                                 >
-                                                    <path
-                                                        d="M0 0v8l6-4z"
-                                                        fill="currentColor"
-                                                    ></path>
-                                                </svg>
+                                                    {row.a !== null && (
+                                                        <div
+                                                            class="min-w-3 rounded-full bg-primary"
+                                                            style={width(row.a)}
+                                                        />
+                                                    )}
+                                                </div>
                                             )}
-                                        </span>
-                                    </th>
-                                    <td class="pr-2">
-                                        {row.bar && (
-                                            <div
+                                        </td>
+                                        <th
+                                            scope="row"
+                                            class="py-0.5 text-center font-serif font-normal italic"
+                                        >
+                                            {row.label}
+                                            <span
                                                 aria-hidden="true"
-                                                class="flex h-3 rounded-full bg-paper-deep"
+                                                class:list={[
+                                                    "flex h-4 items-center justify-center gap-1 font-sans text-xs font-semibold not-italic",
+                                                    winner === "a" &&
+                                                        "text-primary",
+                                                    winner === "b" &&
+                                                        "text-secondary",
+                                                    winner === null &&
+                                                        "text-ink-muted",
+                                                ]}
                                             >
-                                                {row.b !== null && (
-                                                    <div
-                                                        class="min-w-3 rounded-full bg-secondary"
-                                                        style={width(row.b)}
-                                                    />
+                                                {winner === "a" && (
+                                                    <svg
+                                                        viewBox="0 0 6 8"
+                                                        class="h-2"
+                                                    >
+                                                        <path
+                                                            d="M6 0v8L0 4z"
+                                                            fill="currentColor"
+                                                        ></path>
+                                                    </svg>
                                                 )}
-                                            </div>
-                                        )}
-                                    </td>
-                                    <td
-                                        class:list={[
-                                            winner === "b" && "font-bold",
-                                            row.b === null && "text-ink-muted",
-                                        ]}
-                                    >
-                                        {row.b ?? "—"}
-                                        {winner === "b" && (
-                                            <span class="sr-only">
-                                                {" "}
-                                                (+{diff})
+                                                {winner && diff}
+                                                {row.a !== null &&
+                                                    row.a === row.b &&
+                                                    "="}
+                                                {winner === "b" && (
+                                                    <svg
+                                                        viewBox="0 0 6 8"
+                                                        class="h-2"
+                                                    >
+                                                        <path
+                                                            d="M0 0v8l6-4z"
+                                                            fill="currentColor"
+                                                        ></path>
+                                                    </svg>
+                                                )}
                                             </span>
-                                        )}
-                                    </td>
-                                </tr>
-                            );
-                        })}
-                    </tbody>
-                </table>
-            </section>
+                                        </th>
+                                        <td class="pr-2">
+                                            {row.bar && (
+                                                <div
+                                                    aria-hidden="true"
+                                                    class="flex h-3 rounded-full bg-paper-deep"
+                                                >
+                                                    {row.b !== null && (
+                                                        <div
+                                                            class="min-w-3 rounded-full bg-secondary"
+                                                            style={width(row.b)}
+                                                        />
+                                                    )}
+                                                </div>
+                                            )}
+                                        </td>
+                                        <td
+                                            class:list={[
+                                                winner === "b" && "font-bold",
+                                                row.b === null &&
+                                                    "text-ink-muted",
+                                            ]}
+                                        >
+                                            {row.b ?? "—"}
+                                            {winner === "b" && (
+                                                <span class="sr-only">
+                                                    {" "}
+                                                    (+{diff})
+                                                </span>
+                                            )}
+                                        </td>
+                                    </tr>
+                                );
+                            })}
+                        </tbody>
+                    </table>
+                </section>
+                <p class="min-h-lh text-center font-serif text-xl text-balance italic">
+                    {speed.faster && speed.slower && (
+                        <>
+                            <span class={speed.faster.colour}>
+                                {speed.faster.name}
+                            </span>{" "}
+                            is faster than{" "}
+                            <span class={speed.slower.colour}>
+                                {speed.slower.name}
+                            </span>
+                            , by {speed.diff}.
+                        </>
+                    )}
+                    {speed.tie !== null && `Speed tie at ${speed.tie}.`}
+                </p>
+            </div>
             <section
                 aria-label="Type defences"
                 class="rounded-3xl border-6 border-ink-muted p-4 sm:col-span-2 lg:col-span-3"
@@ -661,7 +698,7 @@ const canonical = comparison(
                 </table>
                 {game.abilities && (
                     <p class="mt-3 text-center text-sm text-balance text-ink-muted">
-                        Abilities such as Levitate are not counted.
+                        Abilities such as Levitate are not currently counted.
                     </p>
                 )}
             </section>
