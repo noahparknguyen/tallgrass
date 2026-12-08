@@ -398,6 +398,7 @@ const canonical = comparison(
                                 </>
                             ) : (
                                 <div class="col-span-2 flex min-h-40 w-full grow flex-col items-center justify-center gap-2 text-center">
+                                    <h2 class="sr-only">{label}</h2>
                                     <p id={`${id}-note`} class="text-ink-muted">
                                         {note(result) ??
                                             (result.ids.length > 0
