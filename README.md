@@ -1,0 +1,38 @@
+# Tallgrass
+
+A site to compare two Pokémon's stats against each other. Try it at **[tallgrass.noahpn.dev](https://tallgrass.noahpn.dev)**.
+
+I was replaying the mainline Pokémon games in order, and I'd encounter the same problem over and over again: deciding between Pokémon that played similar roles on my team. In FireRed, it was Jolteon or Magneton. A lot of the other comparison tools out there have strange UIs that are hard to parse, or are packed with features I just don't need. Tallgrass gives you exactly what you want, without the fluff and filler.
+
+## Features
+
+- **Compare:** two Pokémon side by side, with every base stat, the base stat total, and which is faster.
+- **Games:** every mainline game, from Red and Blue to Legends: Z-A, with the Pokémon, stats, types, and abilities of that game.
+- **Forms:** Mega Evolutions and regional forms, one click away.
+- **Type matchups:** defensive coverage and STAB coverage, using the chosen game's type chart.
+- **Random:** a random pair, for browsing.
+- **Shareable links:** every comparison has its own address.
+
+## How it works
+
+The site is built with Astro and Tailwind CSS, and deployed on Cloudflare Workers. A script downloads the Pokémon data and images from PokéAPI ahead of time, so the site never calls PokéAPI. Each comparison is rendered on the server, with no client-side JavaScript. The details are in [docs/STACK.md](docs/STACK.md) and [docs/DATA.md](docs/DATA.md).
+
+## Building
+
+| Command        | Result                                           |
+| -------------- | ------------------------------------------------ |
+| `pnpm install` | Installs the dependencies.                       |
+| `pnpm dev`     | Serves the site at `http://localhost:4321`.      |
+| `pnpm build`   | Builds the site in `dist/`.                      |
+| `pnpm preview` | Serves the built site in the Cloudflare runtime. |
+| `pnpm data`    | Downloads the data and images from PokéAPI.      |
+
+Building needs Node, at the version in `.node-version`, and pnpm.
+
+## Credits
+
+Every resource used in this project is listed in [RESOURCES.md](RESOURCES.md).
+
+Pokémon and its names, sprites, and artwork belong to Nintendo, Game Freak, and The Pokémon Company. Tallgrass is a non-commercial fan project.
+
+There's no licence, and I'm not taking contributions.
