@@ -4,7 +4,7 @@ The tools Tallgrass is built with, and why each was chosen.
 
 ## Astro
 
-The site is built with [Astro](https://astro.build/). Each `.astro` component keeps its markup, styles and any script in one file, so it is clear where code lives.
+The site is built with [Astro](https://astro.build/). Each `.astro` component keeps its markup, styles, and any script in one file, so it is clear where code lives.
 
 Most pages are built ahead of time as static files. The comparison page, which is the home page, is the exception: with over a thousand Pokémon, there are too many pairs to build ahead of time. It is rendered on the server for each request, from the two Pokémon named in the URL. A page opts in to this with `export const prerender = false` ([on-demand rendering](https://docs.astro.build/en/guides/on-demand-rendering/)).
 
@@ -18,9 +18,11 @@ The search box is a plain text input. The server matches the name, and if severa
 
 The bare home page, `/`, gets a random pair. The server picks two Pokémon and redirects to their URL. The random button is a plain link to `/?game=<game>&random`, which does the same within that game.
 
+Links and forms that change part of a comparison end in an anchor, such as `#side-a` or `#controls`. The new page then opens at the part that changed, instead of at the top.
+
 ## Tailwind CSS
 
-Styles use [Tailwind CSS](https://tailwindcss.com/), set up with its [Vite plugin](https://tailwindcss.com/docs/installation/framework-guides/astro). Utility classes cover most styles. Colours, fonts and other theme values are defined once in `src/styles/global.css`.
+Styles use [Tailwind CSS](https://tailwindcss.com/), set up with its [Vite plugin](https://tailwindcss.com/docs/installation/framework-guides/astro). Utility classes cover most styles. Colours, fonts, and other theme values are defined once in `src/styles/global.css`.
 
 Fonts are set up with [Astro's Fonts API](https://docs.astro.build/en/guides/fonts/) in `astro.config.mjs`. Astro downloads them at build time and serves them from the site, so pages make no requests to Google.
 

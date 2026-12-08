@@ -14,14 +14,14 @@ The page has three parts, from top to bottom.
 
 ### Game selector
 
-Chooses the game to compare in. The game decides which Pokémon are available and which stats, types and abilities they have.
+Chooses the game to compare in. The game decides which Pokémon are available and which stats, types, and abilities they have.
 
 - The default is the latest data: every Pokémon and form, with current stats.
 - Choosing a game shows only that game's Pokémon, with the values they had in that game. For example, Red and Blue shows the 151 Kanto Pokémon, with a single Special stat.
 - The selector lists games rather than generations, since some differences are per game. Games released as a pair, such as Red and Blue, are one choice.
 - Only mainline games are listed, including Let's Go, Legends: Arceus and Legends: Z-A. Japan-only releases are grouped with their global release: Red and Green with Red and Blue.
 - DLC is always included with its base game.
-- A game shows every Pokémon usable in it, including through trades, transfers and DLC. A Pokémon never appears in a game released before it.
+- A game shows every Pokémon usable in it, including through trades, transfers, and DLC. A Pokémon never appears in a game released before it.
 - Regional forms and Mega Evolutions follow the same rule. For example, Mega Blastoise is absent from Red and Blue.
 - Switching to a game that lacks a chosen Pokémon empties that side.
 
@@ -29,7 +29,7 @@ Chooses the game to compare in. The game decides which Pokémon are available an
 
 When a chosen Pokémon has other forms, buttons below it switch between them. For example, choosing Blastoise shows a button for Mega Blastoise. Every form is also listed in the search box on its own.
 
-A form is listed only if its stats, types or abilities differ from every other listed form. Forms that differ only in looks, such as Pikachu's caps, are left out.
+A form is listed only if its stats, types, or abilities differ from every other listed form. Forms that differ only in looks, such as Pikachu's caps, are left out.
 
 ### Main view
 
@@ -55,7 +55,7 @@ The game selector and the random button share one row. Each search box sits abov
 
 ### Extras
 
-Optional detail below the main view. Each extra is its own component, added one at a time.
+Optional detail below the main view. Each extra is added one at a time.
 
 - **Defensive coverage.** Each Pokémon's weaknesses, resistances, and immunities. There is one row per multiplier, from 4× to 0×, with the multiplier in the middle. Each Pokémon's types sit on its own side as type badges. They follow the chosen game's type chart, since the chart changed between generations. Abilities that change them, such as Levitate, are not counted, and a note says so.
 - **STAB coverage.** Each of a Pokémon's own types, with the types it hits for 2×. Grouping by type shows which STAB covers what, which matters for a Pokémon with two types.
@@ -63,7 +63,7 @@ Optional detail below the main view. Each extra is its own component, added one 
 
 ## Site-wide
 
-- **Shareable link.** The game and both Pokémon are kept in the URL, so a comparison can be shared, bookmarked or refreshed.
+- **Shareable link.** The game and both Pokémon are kept in the URL, so a comparison can be shared, bookmarked, or refreshed.
 - **Credits page.** Every source is credited, with a note that this is a non-commercial fan project.
 - **Not found page.** An address that does not exist shows a short message and a link back to the compare page, with a 404 status.
 
@@ -83,7 +83,6 @@ Not decided yet. Tallgrass may grow from a compare tool into a small team-buildi
 - **Games.** Two quick games that test knowledge of types and stats.
     - **Type game.** Guess how effective an attacking type is against a defender. Easy: one defending type. Medium: two defending types. Hard: a Pokémon, without its types shown.
     - **Stat game.** Guess which Pokémon has the higher stat. Easy: two Pokémon, base stat total. Medium: two Pokémon, any stat. Hard: four Pokémon, any stat.
-- **Credits.** Already planned.
 
 ## Left out
 

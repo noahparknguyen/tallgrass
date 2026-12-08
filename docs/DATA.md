@@ -6,7 +6,7 @@ The script does the hard work, so the site's code only looks things up.
 
 ## Names
 
-Every Pokémon and form is identified by its PokéAPI name, such as `blastoise`, `blastoise-mega` or `raichu-alola`. The same name is used in the URL, as the key in the data and as the image file name.
+Every Pokémon and form is identified by its PokéAPI name, such as `blastoise`, `blastoise-mega` or `raichu-alola`. The same name is used in the URL, as the key in the data, and as the image file name.
 
 Pokédex numbers are not used as identifiers, since forms share their Pokémon's number. A few default Pokémon have a form in their name, such as `deoxys-normal`.
 
@@ -73,7 +73,7 @@ These files are generated. They are not edited or formatted by hand, since the s
 - `types`: lowercase type IDs, such as `water`.
 - `abilities`: display names, with whether each is a hidden ability. Empty in games without abilities.
 - `stats`: the base stats that exist in that game, in display order. Generation I uses `spc` in place of `spa` and `spd`. The total is not stored.
-- `forms`: every form of the Pokémon in that game, including itself, in the same order on each. A form is included only if its stats, types or abilities differ from every other form included, so Minior's seven identical cores appear once.
+- `forms`: every form of the Pokémon in that game, including itself, in the same order on each. A form is included only if its stats, types, or abilities differ from every other form included, so Minior's seven identical cores appear once.
 
 The same Pokémon is repeated across game files. This keeps each lookup to a single file.
 
@@ -100,7 +100,7 @@ The same Pokémon is repeated across game files. This keeps each lookup to a sin
 - **Opponent-only forms.** Some forms have moves only because players battle them, such as Totem Raticate and Eternamax Eternatus. The script leaves out a hand-written list of these.
 - **Which values it has.** Current values come from each Pokémon's `stats`, `types` and `abilities`. Older values come from `past_stats`, `past_types` and `past_abilities`.
     - A past entry holds the values a Pokémon had up to and including its generation. Electrode's Generation VI entry gives Speed 140 for every game up to Generation VI.
-    - For each stat, type list and ability slot, the script uses the earliest past entry at or after the game's generation. Without one, it uses the current value.
+    - For each stat, type list, and ability slot, the script uses the earliest past entry at or after the game's generation. Without one, it uses the current value.
     - A past ability can be empty, meaning the slot did not exist yet. Clefairy's hidden ability slot is empty up to Generation IV.
 - **Which type chart a game has.** Current matchups come from each type's `damage_relations`. Older matchups come from `past_damage_relations`, chosen the same way as past stats.
     - Only the attacking side is read: `double_damage_to`, `half_damage_to`, and `no_damage_to`. PokéAPI records every matchup on both types, so the defending side would repeat it.
