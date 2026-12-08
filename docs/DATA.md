@@ -29,7 +29,7 @@ public/
 
 ```json
 [
-    { "id": "latest", "name": "Latest", "abilities": true },
+    { "id": "latest", "name": "Latest games", "abilities": true },
     { "id": "red-blue", "name": "Red and Blue", "abilities": false }
 ]
 ```

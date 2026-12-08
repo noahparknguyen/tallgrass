@@ -1,5 +1,5 @@
 [
-    { "id": "latest", "name": "Latest", "abilities": true },
+    { "id": "latest", "name": "Latest games", "abilities": true },
     { "id": "red-blue", "name": "Red and Blue", "abilities": false },
     { "id": "yellow", "name": "Yellow", "abilities": false },
     { "id": "gold-silver", "name": "Gold and Silver", "abilities": false },
