@@ -65,6 +65,7 @@ Optional detail below the main view. Each extra is its own component, added one 
 
 - **Shareable link.** The game and both Pokémon are kept in the URL, so a comparison can be shared, bookmarked or refreshed.
 - **Credits page.** Every source is credited, with a note that this is a non-commercial fan project.
+- **Not found page.** An address that does not exist shows a short message and a link back to the compare page, with a 404 status.
 
 ## Data
 
