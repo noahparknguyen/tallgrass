@@ -55,3 +55,8 @@ export function defences(game, types) {
     }
     return multipliers;
 }
+
+export function superEffective(game, type) {
+    const chart = charts[game];
+    return Object.keys(chart).filter((defender) => chart[type][defender] === 2);
+}

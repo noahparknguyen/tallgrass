@@ -9,7 +9,7 @@ Every resource used in the development of this project.
 - **[70s Graphic Design: Disco, Punk, and the End of Modernism](https://madegooddesigns.com/70s-graphic-design/)** from Made Good Designs. 1970s soft serifs with bold coloured frames in rounded shapes. Inspiration for the header's frame.
 - **[Groovy graphic design trends from the 1970s](https://www.linearity.io/blog/70s-design-trends/)** from Linearity. 1970s rainbow stripes. Inspiration for the header's two stripes.
 - **[Show Your Stripes](https://www.cooperhewitt.org/2020/02/12/show-your-stripes/)** by Gregory Herringshaw at Cooper Hewitt. A 1970s supergraphic of bold stripes at wall scale. Inspiration for the stripes that weave between sections on the credits page.
-- **[Jolteon](https://pokemondb.net/pokedex/jolteon)** on Pokémon Database. Its "Type defenses" section is the inspiration for the type defences.
+- **[Jolteon](https://pokemondb.net/pokedex/jolteon)** on Pokémon Database. Its "Type defenses" section is the inspiration for the defensive coverage.
 - **Pokémon Red and Blue** by Game Freak, published by Nintendo. Professor Oak's warning about tall grass, quoted in the footer.
 
 ## Fonts

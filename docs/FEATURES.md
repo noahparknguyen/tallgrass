@@ -57,7 +57,9 @@ The game selector and the random button share one row. Each search box sits abov
 
 Optional detail below the main view. Each extra is its own component, added one at a time.
 
-- **Type defences.** Each Pokémon's weaknesses, resistances, and immunities. There is one row per multiplier, from 4× to 0×, with the multiplier in the middle. Each Pokémon's types sit on its own side as type badges. They follow the chosen game's type chart, since the chart changed between generations. Abilities that change them, such as Levitate, are not counted, and a note says so.
+- **Defensive coverage.** Each Pokémon's weaknesses, resistances, and immunities. There is one row per multiplier, from 4× to 0×, with the multiplier in the middle. Each Pokémon's types sit on its own side as type badges. They follow the chosen game's type chart, since the chart changed between generations. Abilities that change them, such as Levitate, are not counted, and a note says so.
+- **STAB coverage.** Each of a Pokémon's own types, with the types it hits for 2×. Grouping by type shows which STAB covers what, which matters for a Pokémon with two types.
+- Each extra has its own box, with a short title and a one-line description. On a wide screen, the two sit side by side.
 
 ## Site-wide
 
