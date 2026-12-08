@@ -19,7 +19,7 @@ Chooses the game to compare in. The game decides which Pokémon are available an
 - The default is the latest data: every Pokémon and form, with current stats.
 - Choosing a game shows only that game's Pokémon, with the values they had in that game. For example, Red and Blue shows the 151 Kanto Pokémon, with a single Special stat.
 - The selector lists games rather than generations, since some differences are per game. Games released as a pair, such as Red and Blue, are one choice.
-- Only mainline games are listed, including Let's Go, Legends: Arceus and Legends: Z-A. Japan-only releases are grouped with their global release: Red and Green with Red and Blue.
+- Only mainline games are listed, including Let's Go, Legends: Arceus, and Legends: Z-A. Japan-only releases are grouped with their global release: Red and Green with Red and Blue.
 - DLC is always included with its base game.
 - A game shows every Pokémon usable in it, including through trades, transfers, and DLC. A Pokémon never appears in a game released before it.
 - Regional forms and Mega Evolutions follow the same rule. For example, Mega Blastoise is absent from Red and Blue.
@@ -43,7 +43,7 @@ The game selector and the random button share one row. Each search box sits abov
 
 1. **Pokémon.** Each side shows the Pokémon's artwork, name, Pokédex number, types, and abilities. The hidden ability is marked. Games without abilities leave them out. An empty side shows a blank card of the same size. If several Pokémon match a search, such as Rotom's forms, they are listed inside the blank card.
 2. **Base stat total.** The two totals in large type, such as 540 > 535, so the overall comparison comes first. The sign points to the higher total, in that Pokémon's colour, with the difference above it. On a wide screen, it sits between the two search boxes. Otherwise, it sits above the stat comparison.
-3. **Stat comparison.** One row per base stat, with the label in the middle. Each Pokémon's bar grows from the middle toward its own side, in its own colour. Both sides share one scale, up to 255, the highest base stat. The higher value is bold, with the difference beside it. The base stat total follows, with the same rules. Labels are short: HP, Atk, Def, SpA, SpD, and Spe, in Fraunces italic. Numbers are in Figtree with tabular figures, since Fraunces' digits vary in width.
+3. **Stat comparison.** One row per base stat, with the label in the middle. Each Pokémon's bar grows from the middle toward its own side, in its own colour. Both sides share one scale, up to 255, the highest base stat. The higher value is bold. The difference sits under the label, with an arrow toward the higher value. Equal values show a muted =. The base stat total follows, with the same rules. Labels are short: HP, Atk, Def, SpA, SpD, and Spe, in Fraunces italic. Numbers are in Figtree with tabular figures, since Fraunces' digits vary in width.
 4. **Speed.** A sentence below the stat comparison says which Pokémon is faster, and by how much, such as "Gyarados is faster than Lapras, by 21." Each name is in its Pokémon's colour. Equal Speed reads "Speed tie at 65."
 
 ### Random pair
@@ -57,7 +57,7 @@ The game selector and the random button share one row. Each search box sits abov
 
 Optional detail below the main view. Each extra is added one at a time.
 
-- **Defensive coverage.** Each Pokémon's weaknesses, resistances, and immunities. There is one row per multiplier, from 4× to 0×, with the multiplier in the middle. Each Pokémon's types sit on its own side as type badges. They follow the chosen game's type chart, since the chart changed between generations. Abilities that change them, such as Levitate, are not counted, and a note says so.
+- **Defensive coverage.** Each Pokémon's weaknesses, resistances, and immunities. There is one row per multiplier, from 4× to 0×, with the multiplier in the middle. The attacking types sit on each Pokémon's side, as type badges. They follow the chosen game's type chart, since the chart changed between generations. Abilities that change them, such as Levitate, are not counted, and a note says so.
 - **STAB coverage.** Each of a Pokémon's own types, with the types it hits for 2×. Grouping by type shows which STAB covers what, which matters for a Pokémon with two types.
 - Each extra has its own box, with a short title and a one-line description. On a wide screen, the two sit side by side.
 

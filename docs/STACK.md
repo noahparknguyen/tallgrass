@@ -10,11 +10,11 @@ Most pages are built ahead of time as static files. The comparison page, which i
 
 Built pages are saved as files, such as `credits.html`, with `build.format: "file"`. Cloudflare serves a file at the address without a trailing slash, such as `/credits`, so links to it are not redirected ([HTML handling](https://developers.cloudflare.com/workers/static-assets/routing/advanced/html-handling/)). `trailingSlash: "never"` matches this, as Astro's [configuration reference](https://docs.astro.build/en/reference/configuration-reference/#trailingslash) recommends for this format.
 
-The picker is a plain HTML form. Submitting it updates the URL, so comparisons can be shared without any client-side JavaScript.
+The game selector and search boxes are plain HTML forms. Submitting one updates the URL, so comparisons can be shared without any client-side JavaScript.
 
 A comparison's URL names the game and both Pokémon, such as `/?game=firered-leafgreen&a=electrode&b=jolteon`. The game may be left out for the latest data. A side with no Pokémon in the URL is empty.
 
-The search box is a plain text input. The server matches the name, and if several Pokémon match, the page lists them as links. A `<datalist>` adds suggestions in browsers that support it. Firefox for Android does not show them yet ([bug 1535985](https://bugzilla.mozilla.org/show_bug.cgi?id=1535985)), so the search must work without them.
+The search box is a plain search input. The server matches the name, and if several Pokémon match, the page lists them as links. A `<datalist>` adds suggestions in browsers that support it. Firefox for Android does not show them yet ([bug 1535985](https://bugzilla.mozilla.org/show_bug.cgi?id=1535985)), so the search must work without them.
 
 The bare home page, `/`, gets a random pair. The server picks two Pokémon and redirects to their URL. The random button is a plain link to `/?game=<game>&random`, which does the same within that game.
 
@@ -28,7 +28,7 @@ Fonts are set up with [Astro's Fonts API](https://docs.astro.build/en/guides/fon
 
 ## Cloudflare Workers
 
-The site is deployed to [Cloudflare Workers](https://developers.cloudflare.com/workers/) at `tallgrass.noahpn.dev`, through the [Astro Cloudflare adapter](https://docs.astro.build/en/guides/integrations-guide/cloudflare/). Static files are served as Workers static assets. The comparison page runs in the Worker.
+The site is deployed to [Cloudflare Workers](https://developers.cloudflare.com/workers/) at `tallgrass.noahpn.dev`, through the [Astro Cloudflare adapter](https://docs.astro.build/en/guides/integrations-guide/cloudflare/). Static files are served as Workers static assets. The comparison page runs in the Worker. `wrangler.jsonc` sets the Worker's name, custom domain, and compatibility date.
 
 The adapter's two default bindings are turned off in `astro.config.mjs`, since Tallgrass uses neither:
 
