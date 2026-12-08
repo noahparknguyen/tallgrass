@@ -3,7 +3,7 @@ import landscape from "../assets/images/pokemon-emerald-landscape.png";
 ---
 
 <header class="mx-auto w-full max-w-7xl px-4 pt-12 pb-4">
-    <!-- Each radius is the one inside it plus 12px, so the corners share a centre. -->
+    {/* Each radius is the one inside it plus 12px, so the corners share a centre. */}
     <div class="relative rounded-[36px] border-6 border-secondary p-1.5">
         <a
             href="/"
@@ -11,8 +11,8 @@ import landscape from "../assets/images/pokemon-emerald-landscape.png";
         >
             Tallgrass
         </a>
-        <!-- 3/4 size turns the art's 4px blocks into exact 3px blocks.
-        The -180px offset crops just below the grass line. -->
+        {/* 3/4 size turns the art's 4px blocks into exact 3px blocks.
+        The -180px offset crops just below the grass line. */}
         <div
             class="h-32 rounded-3xl border-6 border-primary bg-size-[1440px_auto] bg-position-[center_bottom_-180px] bg-no-repeat [image-rendering:pixelated] sm:h-57"
             style={`background-image: url(${landscape.src})`}

@@ -19,6 +19,7 @@ const sections = html.split(/(?=<h2)/).slice(1);
     >
         <div class="h-full rounded-br-3xl border-r-6 border-b-6 border-primary"></div>
     </div>
+    {/* -ml-4.5 pulls each step back by the 18px stripe width, so its stripes line up with the ones above. */}
     {sections.map((section, i) => (
         <>
             <section
