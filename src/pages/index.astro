@@ -213,6 +213,7 @@ function speedSummary() {
 
 const speed = speedSummary();
 
+// A full bar is 255, the highest a base stat can be.
 function width(value: number | null) {
     return `width: ${((value ?? 0) / 255) * 100}%`;
 }
