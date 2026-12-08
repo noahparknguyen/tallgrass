@@ -4,12 +4,17 @@ import games from "../data/games.json";
 interface Props {
     game: string;
     keep?: Record<string, string | null>;
+    action?: string;
 }
 
-const { game, keep = {} } = Astro.props;
+const { game, keep = {}, action } = Astro.props;
 ---
 
-<form method="get" class="contents sm:flex sm:items-center sm:gap-3">
+<form
+    method="get"
+    action={action}
+    class="contents sm:flex sm:items-center sm:gap-3"
+>
     <label for="game" class="sr-only">
         Game
     </label>

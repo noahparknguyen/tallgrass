@@ -68,7 +68,7 @@ const limit = 10;
 function link(side: string, id: string) {
     const url = new URL(Astro.url);
     url.searchParams.set(side, id);
-    return url.pathname + url.search;
+    return `${url.pathname}${url.search}#side-${side}`;
 }
 
 function matches(side: string, ids: string[]) {
@@ -161,7 +161,10 @@ function width(value: number | null) {
     return `width: ${((value ?? 0) / 255) * 100}%`;
 }
 
-const random = game.id === "latest" ? "/?random" : `/?game=${game.id}&random`;
+const random =
+    game.id === "latest"
+        ? "/?random#controls"
+        : `/?game=${game.id}&random#controls`;
 const names = [...new Set(Object.keys(pokemon).map((id) => pokemon[id].name))];
 
 const tagline =
@@ -189,10 +192,14 @@ const canonical = comparison(
         aria-label="Comparison"
         class="mx-auto mt-4 flex w-full max-w-7xl flex-col items-center gap-6 px-4"
     >
-        <div class="flex w-full flex-wrap items-center justify-center gap-3">
+        <div
+            id="controls"
+            class="flex w-full scroll-mt-4 flex-wrap items-center justify-center gap-3"
+        >
             <GameSelector
                 game={game.id}
                 keep={{ a: params.get("a"), b: params.get("b") }}
+                action="#controls"
             />
             <a
                 href={random}

@@ -27,7 +27,12 @@ const borders = {
 const id = `search-${name}`;
 ---
 
-<form method="get" class:list={["relative w-full", className]}>
+<form
+    id={`side-${name}`}
+    method="get"
+    action={`#side-${name}`}
+    class:list={["relative w-full scroll-mt-4", className]}
+>
     <label for={id} class="sr-only">
         {label}
     </label>
