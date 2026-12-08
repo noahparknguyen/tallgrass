@@ -9,15 +9,15 @@ interface Props {
 const { game, keep = {} } = Astro.props;
 ---
 
-<form method="get" class="flex flex-wrap items-center justify-center gap-3">
-    <label for="game" class="font-serif text-xl italic">
+<form method="get" class="contents sm:flex sm:items-center sm:gap-3">
+    <label for="game" class="sr-only">
         Game
     </label>
-    <span class="relative">
+    <span class="relative basis-full sm:basis-auto">
         <select
             id="game"
             name="game"
-            class="appearance-none rounded-full border-6 border-primary bg-paper py-1.5 pr-10 pl-4.5 font-semibold"
+            class="w-full appearance-none rounded-full border-6 border-primary bg-paper py-1.5 pr-10 pl-4.5 font-semibold"
         >
             {games.map((g) => (
                 <option value={g.id} selected={g.id === game}>

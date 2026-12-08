@@ -99,7 +99,8 @@ const sides = [
         colour: "primary" as const,
         border: "border-primary",
         fill: "bg-primary",
-        place: "lg:col-start-1",
+        searchPlace: "sm:col-start-1 sm:row-start-1",
+        cardPlace: "sm:col-start-1 sm:row-start-2",
     },
     {
         id: "b",
@@ -109,7 +110,9 @@ const sides = [
         colour: "secondary" as const,
         border: "border-secondary",
         fill: "bg-secondary",
-        place: "lg:col-start-3",
+        searchPlace:
+            "mt-4 sm:col-start-2 sm:row-start-1 sm:mt-0 lg:col-start-3",
+        cardPlace: "sm:col-start-2 sm:row-start-2 lg:col-start-3",
     },
 ];
 
@@ -169,7 +172,7 @@ const title =
         aria-label="Comparison"
         class="mx-auto mt-4 flex w-full max-w-7xl flex-col items-center gap-6 px-4"
     >
-        <div class="flex flex-wrap items-center justify-center gap-3">
+        <div class="flex w-full flex-wrap items-center justify-center gap-3">
             <GameSelector
                 game={game.id}
                 keep={{ a: params.get("a"), b: params.get("b") }}
@@ -186,125 +189,148 @@ const title =
                 <option value={name} />
             ))}
         </datalist>
-        <div class="grid w-full grid-cols-2 gap-4 lg:grid-cols-[1fr_1.25fr_1fr] lg:gap-x-8">
-            {sides.map((side) => (
-                <PokemonSearch
-                    name={side.id}
-                    label={side.label}
-                    value={side.result.pokemon?.name ?? side.result.query}
-                    list="pokemon-names"
-                    keep={{
-                        game: params.get("game"),
-                        [side.other]: params.get(side.other),
-                    }}
-                    describedby={
-                        note(side.result) ? `${side.id}-note` : undefined
-                    }
-                    colour={side.colour}
-                    class={side.place}
-                />
-            ))}
-            {sides.map(({ id, result, border, fill, place }) => (
-                <article
-                    class:list={[
-                        "flex flex-col items-center gap-3 rounded-3xl border-6 p-4 text-center",
-                        border,
-                        place,
-                    ]}
-                >
-                    {result.pokemon ? (
-                        <>
-                            <img
-                                src={`/artwork/${result.query}.webp`}
-                                alt=""
-                                width="475"
-                                height="475"
-                                class="aspect-square w-full max-w-56"
-                            />
-                            <div>
-                                <p class="text-ink-muted tabular-nums">
-                                    #{result.pokemon.dex}
-                                </p>
-                                <h2 class="flex min-h-[2lh] items-center justify-center text-2xl font-bold text-balance">
-                                    {result.pokemon.name}
-                                </h2>
-                            </div>
-                            <div class="flex flex-wrap justify-center gap-1.5">
-                                {result.pokemon.types.map((type) => (
-                                    <TypeBadge type={type} />
-                                ))}
-                            </div>
-                            {result.pokemon.abilities.length > 0 && (
-                                <ul class="flex flex-col flex-wrap justify-center text-sm lg:flex-row lg:gap-x-3">
-                                    {result.pokemon.abilities.map((ability) => (
-                                        <li>
-                                            {ability.name}
-                                            {ability.hidden && (
-                                                <span class="text-ink-muted">
-                                                    {" "}
-                                                    (hidden)
-                                                </span>
+        <div class="grid w-full gap-4 sm:grid-cols-2 lg:grid-cols-[1fr_1.25fr_1fr] lg:gap-x-8">
+            {sides.map(
+                ({
+                    id,
+                    other,
+                    label,
+                    result,
+                    colour,
+                    border,
+                    fill,
+                    searchPlace,
+                    cardPlace,
+                }) => (
+                    <>
+                        <PokemonSearch
+                            name={id}
+                            label={label}
+                            value={result.pokemon?.name ?? result.query}
+                            list="pokemon-names"
+                            keep={{
+                                game: params.get("game"),
+                                [other]: params.get(other),
+                            }}
+                            describedby={
+                                note(result) ? `${id}-note` : undefined
+                            }
+                            colour={colour}
+                            class={searchPlace}
+                        />
+                        <article
+                            class:list={[
+                                "grid grid-cols-[6rem_1fr] items-center gap-x-4 gap-y-2 rounded-3xl border-6 p-4 sm:flex sm:flex-col sm:gap-3 sm:text-center",
+                                border,
+                                cardPlace,
+                            ]}
+                        >
+                            {result.pokemon ? (
+                                <>
+                                    <img
+                                        src={`/artwork/${result.query}.webp`}
+                                        alt=""
+                                        width="475"
+                                        height="475"
+                                        class="row-span-3 aspect-square w-24 sm:w-full sm:max-w-56"
+                                    />
+                                    <div>
+                                        <p class="text-ink-muted tabular-nums">
+                                            #{result.pokemon.dex}
+                                        </p>
+                                        <h2 class="text-xl font-bold text-balance sm:flex sm:min-h-[2lh] sm:items-center sm:justify-center sm:text-2xl">
+                                            {result.pokemon.name}
+                                        </h2>
+                                    </div>
+                                    <div class="flex flex-wrap gap-1.5 sm:justify-center">
+                                        {result.pokemon.types.map((type) => (
+                                            <TypeBadge type={type} />
+                                        ))}
+                                    </div>
+                                    {result.pokemon.abilities.length > 0 && (
+                                        <ul class="flex flex-wrap gap-x-3 text-sm sm:flex-col sm:justify-center lg:flex-row">
+                                            {result.pokemon.abilities.map(
+                                                (ability) => (
+                                                    <li>
+                                                        {ability.name}
+                                                        {ability.hidden && (
+                                                            <span class="text-ink-muted">
+                                                                {" "}
+                                                                (hidden)
+                                                            </span>
+                                                        )}
+                                                    </li>
+                                                ),
                                             )}
-                                        </li>
-                                    ))}
-                                </ul>
+                                        </ul>
+                                    )}
+                                    {result.pokemon.forms.length > 1 && (
+                                        <ul class="col-span-2 flex flex-wrap gap-2 sm:mt-auto sm:justify-center">
+                                            {result.pokemon.forms.map(
+                                                (form) => (
+                                                    <li>
+                                                        <a
+                                                            href={link(
+                                                                id,
+                                                                form,
+                                                            )}
+                                                            aria-current={
+                                                                form ===
+                                                                result.query
+                                                                    ? "true"
+                                                                    : undefined
+                                                            }
+                                                            class:list={[
+                                                                "block rounded-full border-3 px-3 py-0.5 text-sm font-semibold",
+                                                                border,
+                                                                form ===
+                                                                    result.query && [
+                                                                    fill,
+                                                                    "text-paper",
+                                                                ],
+                                                            ]}
+                                                        >
+                                                            {pokemon[form].name}
+                                                        </a>
+                                                    </li>
+                                                ),
+                                            )}
+                                        </ul>
+                                    )}
+                                </>
+                            ) : (
+                                <div class="col-span-2 flex min-h-40 w-full grow flex-col items-center justify-center gap-2 text-center">
+                                    <p id={`${id}-note`} class="text-ink-muted">
+                                        {note(result) ??
+                                            (result.ids.length > 0
+                                                ? "Pick one:"
+                                                : "Search for a Pokémon.")}
+                                    </p>
+                                    {result.ids.length > 0 && (
+                                        <ul class="flex flex-wrap justify-center gap-x-4 gap-y-1">
+                                            {matches(id, result.ids).map(
+                                                (match) => (
+                                                    <li>
+                                                        <a
+                                                            href={match.href}
+                                                            class="font-semibold underline underline-offset-3"
+                                                        >
+                                                            {match.name}
+                                                        </a>
+                                                    </li>
+                                                ),
+                                            )}
+                                        </ul>
+                                    )}
+                                </div>
                             )}
-                            {result.pokemon.forms.length > 1 && (
-                                <ul class="mt-auto flex flex-wrap justify-center gap-2">
-                                    {result.pokemon.forms.map((form) => (
-                                        <li>
-                                            <a
-                                                href={link(id, form)}
-                                                aria-current={
-                                                    form === result.query
-                                                        ? "true"
-                                                        : undefined
-                                                }
-                                                class:list={[
-                                                    "block rounded-full border-3 px-3 py-0.5 text-sm font-semibold",
-                                                    border,
-                                                    form === result.query && [
-                                                        fill,
-                                                        "text-paper",
-                                                    ],
-                                                ]}
-                                            >
-                                                {pokemon[form].name}
-                                            </a>
-                                        </li>
-                                    ))}
-                                </ul>
-                            )}
-                        </>
-                    ) : (
-                        <div class="flex min-h-40 w-full grow flex-col items-center justify-center gap-2">
-                            <p id={`${id}-note`} class="text-ink-muted">
-                                {note(result) ??
-                                    (result.ids.length > 0
-                                        ? "Pick one:"
-                                        : "Search for a Pokémon.")}
-                            </p>
-                            {result.ids.length > 0 && (
-                                <ul class="flex flex-wrap justify-center gap-x-4 gap-y-1">
-                                    {matches(id, result.ids).map((match) => (
-                                        <li>
-                                            <a
-                                                href={match.href}
-                                                class="font-semibold underline underline-offset-3"
-                                            >
-                                                {match.name}
-                                            </a>
-                                        </li>
-                                    ))}
-                                </ul>
-                            )}
-                        </div>
-                    )}
-                </article>
-            ))}
+                        </article>
+                    </>
+                ),
+            )}
             <section
                 aria-label="Stats"
-                class="col-span-2 self-start rounded-3xl border-6 border-ink-muted p-4 lg:col-span-1 lg:col-start-2 lg:row-start-2"
+                class="self-start rounded-3xl border-6 border-ink-muted p-4 sm:col-span-2 lg:col-span-1 lg:col-start-2 lg:row-start-2"
             >
                 <table class="w-full table-fixed">
                     <colgroup>
