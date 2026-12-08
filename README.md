@@ -19,15 +19,16 @@ The site is built with Astro and Tailwind CSS, and deployed on Cloudflare Worker
 
 ## Building
 
-| Command        | Result                                           |
-| -------------- | ------------------------------------------------ |
-| `pnpm install` | Installs the dependencies.                       |
-| `pnpm dev`     | Serves the site at `http://localhost:4321`.      |
-| `pnpm build`   | Builds the site in `dist/`.                      |
-| `pnpm preview` | Serves the built site in the Cloudflare runtime. |
-| `pnpm data`    | Downloads the data and images from PokéAPI.      |
+| Command           | Result                                             |
+| ----------------- | -------------------------------------------------- |
+| `pnpm install`    | Installs the dependencies.                         |
+| `pnpm dev`        | Serves the site at `http://localhost:4321`.        |
+| `pnpm build`      | Checks the types, then builds the site in `dist/`. |
+| `pnpm preview`    | Serves the built site in the Cloudflare runtime.   |
+| `pnpm run deploy` | Builds the site and publishes it to Cloudflare.    |
+| `pnpm data`       | Downloads the data and images from PokéAPI.        |
 
-Building needs Node, at the version in `.node-version`, and pnpm.
+Building needs Node, at the version in `.node-version`, and pnpm. Deploying needs a Cloudflare login, from `pnpm exec wrangler login`.
 
 ## Credits
 

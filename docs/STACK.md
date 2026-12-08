@@ -41,3 +41,5 @@ A Node script downloads the data and images from [PokéAPI](https://pokeapi.co/)
 
 - **Package manager:** [pnpm](https://pnpm.io/). Dependency build scripts are blocked in `pnpm-workspace.yaml`.
 - **Node version:** set in `.node-version`.
+- **Type checking:** `pnpm build` runs [`astro check`](https://docs.astro.build/en/guides/typescript/#type-checking) first, so a type error stops the build. It needs `@astrojs/check` and `typescript`, which are dev dependencies.
+- **Deploying:** `pnpm run deploy` builds the site, then publishes it with [Wrangler](https://docs.astro.build/en/guides/deploy/cloudflare/). It needs `run`, since `pnpm deploy` is a built-in pnpm command.
