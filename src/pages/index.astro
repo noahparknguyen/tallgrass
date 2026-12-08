@@ -335,7 +335,7 @@ const canonical = comparison(
                                         <p class="text-ink-muted tabular-nums">
                                             #{result.pokemon.dex}
                                         </p>
-                                        <h2 class="text-xl font-bold text-balance sm:flex sm:min-h-[2lh] sm:items-center sm:justify-center sm:text-2xl">
+                                        <h2 class="text-xl font-semibold text-balance sm:flex sm:min-h-[2lh] sm:items-center sm:justify-center sm:text-2xl">
                                             {result.pokemon.name}
                                         </h2>
                                     </div>
@@ -433,7 +433,7 @@ const canonical = comparison(
                     <span
                         class:list={[
                             "text-right",
-                            bst.winner === "a" && "font-bold",
+                            bst.winner === "a" && "font-semibold",
                             bstA === null && "text-ink-muted",
                         ]}
                     >
@@ -454,7 +454,7 @@ const canonical = comparison(
                     </span>
                     <span
                         class:list={[
-                            bst.winner === "b" && "font-bold",
+                            bst.winner === "b" && "font-semibold",
                             bstB === null && "text-ink-muted",
                         ]}
                     >
@@ -506,7 +506,8 @@ const canonical = comparison(
                                         <td
                                             class:list={[
                                                 "text-right",
-                                                winner === "a" && "font-bold",
+                                                winner === "a" &&
+                                                    "font-semibold",
                                                 row.a === null &&
                                                     "text-ink-muted",
                                             ]}
@@ -596,7 +597,8 @@ const canonical = comparison(
                                         </td>
                                         <td
                                             class:list={[
-                                                winner === "b" && "font-bold",
+                                                winner === "b" &&
+                                                    "font-semibold",
                                                 row.b === null &&
                                                     "text-ink-muted",
                                             ]}
