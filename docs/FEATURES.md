@@ -42,7 +42,8 @@ The game selector and the random button share one row. Each search box sits abov
 - **Phone:** the two sides stack, with the stat comparison below. Each card shows its artwork beside the name.
 
 1. **Pokémon.** Each side shows the Pokémon's artwork, name, Pokédex number, types, and abilities. The hidden ability is marked. Games without abilities leave them out. An empty side shows a blank card of the same size. If several Pokémon match a search, such as Rotom's forms, they are listed inside the blank card.
-2. **Stat comparison.** One row per base stat, with the label in the middle. Each Pokémon's bar grows from the middle toward its own side, in its own colour. Both sides share one scale, up to 255, the highest base stat. The higher value is bold, with the difference beside it. The base stat total follows, with the same rules. Labels are short: HP, Atk, Def, SpA, SpD, and Spe, in Fraunces italic. Numbers are in Figtree with tabular figures, since Fraunces' digits vary in width.
+2. **Base stat total.** The two totals in large type, such as 540 > 535, so the overall comparison comes first. The sign points to the higher total, in that Pokémon's colour, with the difference above it. On a wide screen, it sits between the two search boxes. Otherwise, it sits above the stat comparison.
+3. **Stat comparison.** One row per base stat, with the label in the middle. Each Pokémon's bar grows from the middle toward its own side, in its own colour. Both sides share one scale, up to 255, the highest base stat. The higher value is bold, with the difference beside it. The base stat total follows, with the same rules. Labels are short: HP, Atk, Def, SpA, SpD, and Spe, in Fraunces italic. Numbers are in Figtree with tabular figures, since Fraunces' digits vary in width.
 
 ### Random pair
 

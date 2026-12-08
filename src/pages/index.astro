@@ -107,7 +107,7 @@ const sides = [
         colour: "primary" as const,
         border: "border-primary",
         fill: "bg-primary",
-        searchPlace: "sm:col-start-1 sm:row-start-1",
+        searchPlace: "sm:col-start-1 sm:row-start-1 lg:self-end",
         cardPlace: "sm:col-start-1 sm:row-start-2",
     },
     {
@@ -119,7 +119,7 @@ const sides = [
         border: "border-secondary",
         fill: "bg-secondary",
         searchPlace:
-            "mt-4 sm:col-start-2 sm:row-start-1 sm:mt-0 lg:col-start-3",
+            "mt-4 sm:col-start-2 sm:row-start-1 sm:mt-0 lg:col-start-3 lg:self-end",
         cardPlace: "sm:col-start-2 sm:row-start-2 lg:col-start-3",
     },
 ];
@@ -140,6 +140,9 @@ function total(p: Pokemon | null) {
         : null;
 }
 
+const bstA = total(a.pokemon);
+const bstB = total(b.pokemon);
+
 const rows = [
     ...Object.keys(Object.values(pokemon)[0].stats).map((key) => ({
         label: labels[key],
@@ -147,7 +150,7 @@ const rows = [
         b: b.pokemon?.stats[key] ?? null,
         bar: true,
     })),
-    { label: "Total", a: total(a.pokemon), b: total(b.pokemon), bar: false },
+    { label: "Total", a: bstA, b: bstB, bar: false },
 ];
 
 function compare(a: number | null, b: number | null) {
@@ -156,6 +159,35 @@ function compare(a: number | null, b: number | null) {
     }
     return a > b ? { winner: "a", diff: a - b } : { winner: "b", diff: b - a };
 }
+
+const bst = compare(bstA, bstB);
+
+function bstSummary() {
+    if (!a.pokemon || !b.pokemon) {
+        return { sign: "", colour: "", sentence: null };
+    }
+    if (bst.winner === "a") {
+        return {
+            sign: ">",
+            colour: "text-primary",
+            sentence: `${a.pokemon.name} has the higher base stat total, by ${bst.diff}.`,
+        };
+    }
+    if (bst.winner === "b") {
+        return {
+            sign: "<",
+            colour: "text-secondary",
+            sentence: `${b.pokemon.name} has the higher base stat total, by ${bst.diff}.`,
+        };
+    }
+    return {
+        sign: "=",
+        colour: "text-ink-muted",
+        sentence: `Both have a base stat total of ${bstA}.`,
+    };
+}
+
+const summary = bstSummary();
 
 function width(value: number | null) {
     return `width: ${((value ?? 0) / 255) * 100}%`;
@@ -369,6 +401,47 @@ const canonical = comparison(
                     </>
                 ),
             )}
+            <div class="flex flex-col items-center sm:col-span-2 lg:col-span-1 lg:col-start-2 lg:row-start-1">
+                <p
+                    aria-hidden="true"
+                    class="grid w-full grid-cols-[1fr_auto_1fr] items-end gap-x-4 text-4xl tabular-nums"
+                >
+                    <span
+                        class:list={[
+                            "text-right",
+                            bst.winner === "a" && "font-bold",
+                            bstA === null && "text-ink-muted",
+                        ]}
+                    >
+                        {bstA ?? "—"}
+                    </span>
+                    <span
+                        class:list={[
+                            "flex min-w-[1ch] flex-col items-center",
+                            summary.colour,
+                        ]}
+                    >
+                        <span class="-mb-1.5 h-4 text-xs font-semibold">
+                            {bst.winner && bst.diff}
+                        </span>
+                        <span class="leading-none font-semibold">
+                            {summary.sign}
+                        </span>
+                    </span>
+                    <span
+                        class:list={[
+                            bst.winner === "b" && "font-bold",
+                            bstB === null && "text-ink-muted",
+                        ]}
+                    >
+                        {bstB ?? "—"}
+                    </span>
+                </p>
+                <p aria-hidden="true" class="font-serif italic">
+                    Base stat total
+                </p>
+                {summary.sentence && <p class="sr-only">{summary.sentence}</p>}
+            </div>
             <section
                 aria-label="Stats"
                 class="self-start rounded-3xl border-6 border-ink-muted p-4 sm:col-span-2 lg:col-span-1 lg:col-start-2 lg:row-start-2"
@@ -444,9 +517,12 @@ const canonical = comparison(
                                             aria-hidden="true"
                                             class:list={[
                                                 "flex h-4 items-center justify-center gap-1 font-sans text-xs font-semibold not-italic",
-                                                winner === "a"
-                                                    ? "text-primary"
-                                                    : "text-secondary",
+                                                winner === "a" &&
+                                                    "text-primary",
+                                                winner === "b" &&
+                                                    "text-secondary",
+                                                winner === null &&
+                                                    "text-ink-muted",
                                             ]}
                                         >
                                             {winner === "a" && (
@@ -461,6 +537,9 @@ const canonical = comparison(
                                                 </svg>
                                             )}
                                             {winner && diff}
+                                            {row.a !== null &&
+                                                row.a === row.b &&
+                                                "="}
                                             {winner === "b" && (
                                                 <svg
                                                     viewBox="0 0 6 8"
