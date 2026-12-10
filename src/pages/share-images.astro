@@ -1,0 +1,98 @@
+---
+import { Font } from "astro:assets";
+import "../styles/global.css";
+
+export const prerender = false;
+
+// Only for making the share images in development. Each image is screenshotted at its exact size.
+if (import.meta.env.PROD) {
+    return new Response(null, { status: 404 });
+}
+---
+
+<html lang="en-CA">
+    <head>
+        <meta charset="utf-8" />
+        <title>Share images · Tallgrass</title>
+        <Font cssVariable="--font-fraunces" />
+        <Font cssVariable="--font-figtree" />
+    </head>
+    <body class="flex flex-col items-start gap-12 bg-ink-muted p-12 text-ink">
+        <section
+            id="og"
+            class="relative h-157.5 w-300 shrink-0 overflow-hidden bg-paper"
+        >
+            <div class="absolute -left-12 top-16 h-56 w-203 rounded-tr-[108px] border-t-18 border-r-18 border-secondary pt-4.5 pr-4.5">
+                <div class="h-full rounded-tr-[72px] border-t-18 border-r-18 border-primary"></div>
+            </div>
+            <div class="absolute -right-12 top-72 left-177.5 h-48 rounded-bl-[108px] border-b-18 border-l-18 border-primary pb-4.5 pl-4.5">
+                <div class="h-full rounded-bl-[72px] border-b-18 border-l-18 border-secondary"></div>
+            </div>
+            <img
+                src="/icon.svg"
+                alt=""
+                width="200"
+                height="200"
+                class="absolute top-13 right-29.5"
+            />
+            <div class="absolute top-59 left-18 w-140">
+                <h1 class="font-serif text-[120px] leading-none font-bold">
+                    Tallgrass
+                </h1>
+                <p class="mt-6 font-serif text-[34px] leading-tight text-balance italic">
+                    Select two Pokémon, compare their stats, and pick the best
+                    fit for your team.
+                </p>
+            </div>
+            <p class="absolute right-18 bottom-12 text-2xl font-semibold">
+                tallgrass.noahpn.dev
+            </p>
+        </section>
+
+        <section
+            id="github"
+            class="flex h-160 w-7xl shrink-0 flex-col items-center justify-between overflow-hidden bg-paper px-16 pt-12 pb-10"
+        >
+            <p class="rounded-full border-12 border-secondary px-12 pt-1 pb-3 font-serif text-7xl font-bold">
+                Tallgrass
+            </p>
+            <div class="grid w-full grid-cols-[1fr_auto_1fr] items-center gap-12">
+                <div class="flex flex-col items-center rounded-[48px] border-12 border-primary p-6">
+                    <img
+                        src="/artwork/jolteon.webp"
+                        alt=""
+                        width="475"
+                        height="475"
+                        class="size-56"
+                    />
+                    <p class="mt-2 text-4xl font-semibold">Jolteon</p>
+                </div>
+                <div class="flex flex-col items-center gap-3">
+                    <p class="grid grid-cols-[1fr_auto_1fr] items-end gap-x-6 text-8xl tabular-nums">
+                        <span class="text-right font-semibold">525</span>
+                        <span class="flex flex-col items-center text-primary">
+                            <span class="-mb-3 text-3xl font-semibold">60</span>
+                            <span class="leading-none font-semibold">&gt;</span>
+                        </span>
+                        <span>465</span>
+                    </p>
+                    <p class="font-serif text-3xl italic">Base stat total</p>
+                </div>
+                <div class="flex flex-col items-center rounded-[48px] border-12 border-secondary p-6">
+                    <img
+                        src="/artwork/magneton.webp"
+                        alt=""
+                        width="475"
+                        height="475"
+                        class="size-56"
+                    />
+                    <p class="mt-2 text-4xl font-semibold">Magneton</p>
+                </div>
+            </div>
+            <p class="font-serif text-3xl italic">
+                Compare two Pokémon in every mainline game, from Red and Blue
+                to Legends: Z-A.
+            </p>
+        </section>
+    </body>
+</html>

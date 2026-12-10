@@ -8,7 +8,7 @@ Every resource used in the development of this project.
 - **[Audubon Society Field Guide to North American Wildflowers](https://artsandculture.google.com/asset/audubon-society-field-guide-to-north-american-wild-flowers-eastern-region-cover-vignelli-massimo/sgHdawrILFbn-w)** cover by Massimo Vignelli. Inspiration for a plain, modern take on the field guide.
 - **[70s Graphic Design: Disco, Punk, and the End of Modernism](https://madegooddesigns.com/70s-graphic-design/)** from Made Good Designs. 1970s soft serifs with bold coloured frames in rounded shapes. Inspiration for the header's frame.
 - **[Groovy graphic design trends from the 1970s](https://www.linearity.io/blog/70s-design-trends/)** from Linearity. 1970s rainbow stripes. Inspiration for the header's two stripes.
-- **[Show Your Stripes](https://www.cooperhewitt.org/2020/02/12/show-your-stripes/)** by Gregory Herringshaw at Cooper Hewitt. A 1970s supergraphic of bold stripes at wall scale. Inspiration for the stripes that weave between sections on the credits page.
+- **[Show Your Stripes](https://www.cooperhewitt.org/2020/02/12/show-your-stripes/)** by Gregory Herringshaw at Cooper Hewitt. A 1970s supergraphic of bold stripes at wall scale. Inspiration for the stripes that weave between sections on the credits page, and across the share image.
 - **[Jolteon](https://pokemondb.net/pokedex/jolteon)** on Pokémon Database. Its "Type defenses" section is the inspiration for the defensive coverage.
 - **Pokémon Red and Blue** by Game Freak, published by Nintendo. Professor Oak's warning about tall grass, quoted in the footer.
 
@@ -44,3 +44,5 @@ Pokémon and Pokémon character names are trademarks of Nintendo. This is a non-
 - **[sharp](https://github.com/lovell/sharp)** by Lovell Fuller ([Apache-2.0](https://github.com/lovell/sharp/blob/main/LICENSE)). Converts the images to WebP, and renders the favicon's PNG and ICO files.
 - **[How to Favicon in 2026](https://evilmartians.com/chronicles/how-to-favicon-in-2021-six-files-that-fit-most-needs)** by Andrey Sitnik at Evil Martians. The three favicon files and their link tags.
 - **[fontTools](https://github.com/fonttools/fonttools)** by Just van Rossum and the fontTools contributors ([MIT](https://github.com/fonttools/fonttools/blob/main/LICENSE)). Turned Fraunces' T into the favicon's path.
+- **[The Open Graph protocol](https://ogp.me/)** and **[Cards markup](https://developer.x.com/cards/markup)** from X. The share image tags.
+- **[Customizing your repository's social media preview](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/customizing-your-repositorys-social-media-preview)** from GitHub. The size of the GitHub preview.
