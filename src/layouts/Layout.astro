@@ -7,16 +7,21 @@ import "../styles/global.css";
 interface Props {
     title: string;
     description: string;
-    canonical?: string;
+    canonical?: string | null;
 }
 
 const { title, description } = Astro.props;
 
+// Null leaves the canonical out, for the 404 page, which has no address of its own.
 // Built pages have ".html" in Astro.url, such as "/credits.html".
-const canonical = new URL(
-    Astro.props.canonical ?? Astro.url.pathname.replace(/\.html$/, ""),
-    Astro.site,
-);
+const canonical =
+    Astro.props.canonical === null
+        ? null
+        : new URL(
+              Astro.props.canonical ??
+                  Astro.url.pathname.replace(/\.html$/, ""),
+              Astro.site,
+          );
 ---
 
 <html lang="en-CA">
@@ -25,10 +30,10 @@ const canonical = new URL(
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <title>{title}</title>
         <meta name="description" content={description} />
-        <link rel="canonical" href={canonical} />
+        {canonical && <link rel="canonical" href={canonical} />}
         <meta property="og:type" content="website" />
         <meta property="og:site_name" content="Tallgrass" />
-        <meta property="og:url" content={canonical} />
+        {canonical && <meta property="og:url" content={canonical} />}
         <meta property="og:title" content={title} />
         <meta property="og:description" content={description} />
         <meta property="og:locale" content="en_CA" />
