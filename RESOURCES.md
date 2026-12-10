@@ -14,7 +14,7 @@ Every resource used in the development of this project.
 
 ## Fonts
 
-- **[Fraunces](https://github.com/undercasetype/Fraunces)** by Undercase Type, Phaedra Charles, and Flavia Zimbardi ([OFL](https://github.com/undercasetype/Fraunces/blob/master/OFL.txt)). The heading font.
+- **[Fraunces](https://github.com/undercasetype/Fraunces)** by Undercase Type, Phaedra Charles, and Flavia Zimbardi ([OFL](https://github.com/undercasetype/Fraunces/blob/master/OFL.txt)). The heading font, and the T in the favicon.
 - **[Figtree](https://github.com/erikdkennedy/figtree)** by Erik Kennedy ([OFL](https://github.com/erikdkennedy/figtree/blob/master/OFL.txt)). The body font.
 
 ## Colour
@@ -38,7 +38,9 @@ Pokémon and Pokémon character names are trademarks of Nintendo. This is a non-
 
 ## Tools
 
-- **[Astro](https://docs.astro.build/)**, in particular **[manual setup](https://docs.astro.build/en/install-and-setup/)**, **[on-demand rendering](https://docs.astro.build/en/guides/on-demand-rendering/)** and **[fonts](https://docs.astro.build/en/guides/fonts/)**. The site framework.
+- **[Astro](https://docs.astro.build/)**, in particular **[manual setup](https://docs.astro.build/en/install-and-setup/)**, **[on-demand rendering](https://docs.astro.build/en/guides/on-demand-rendering/)**, and **[fonts](https://docs.astro.build/en/guides/fonts/)**. The site framework.
 - **[Tailwind CSS with Astro](https://tailwindcss.com/docs/installation/framework-guides/astro)**, **[theme variables](https://tailwindcss.com/docs/theme)**, and **[upgrade guide](https://tailwindcss.com/docs/upgrade-guide#buttons-use-the-default-cursor)**. The styling setup, the colour palette, and the pointer cursor on buttons.
 - **[Astro Cloudflare adapter](https://docs.astro.build/en/guides/integrations-guide/cloudflare/)** and **[Cloudflare Workers limits](https://developers.cloudflare.com/workers/platform/limits/)**. The deployment setup.
-- **[sharp](https://github.com/lovell/sharp)** by Lovell Fuller ([Apache-2.0](https://github.com/lovell/sharp/blob/main/LICENSE)). Converts the images to WebP.
+- **[sharp](https://github.com/lovell/sharp)** by Lovell Fuller ([Apache-2.0](https://github.com/lovell/sharp/blob/main/LICENSE)). Converts the images to WebP, and renders the favicon's PNG and ICO files.
+- **[How to Favicon in 2026](https://evilmartians.com/chronicles/how-to-favicon-in-2021-six-files-that-fit-most-needs)** by Andrey Sitnik at Evil Martians. The three favicon files and their link tags.
+- **[fontTools](https://github.com/fonttools/fonttools)** by Just van Rossum and the fontTools contributors ([MIT](https://github.com/fonttools/fonttools/blob/main/LICENSE)). Turned Fraunces' T into the favicon's path.
