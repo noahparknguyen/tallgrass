@@ -2,13 +2,13 @@
 
 A site to compare two Pokémon's stats against each other. Try it at **[tallgrass.noahpn.dev](https://tallgrass.noahpn.dev)**.
 
-I was replaying the mainline Pokémon games in order, and I'd encounter the same problem over and over again: deciding between Pokémon that played similar roles on my team. In FireRed, it was Jolteon or Magneton. A lot of the other comparison tools out there have strange UIs that are hard to parse, or are packed with features I just don't need. Tallgrass gives you exactly what you want, without the fluff and filler.
+I was replaying the mainline Pokémon games in order, and I'd encounter the same problem over and over again: deciding between Pokémon that played similar roles on my team. In FireRed, it was Jolteon or Magneton. A lot of the other comparison tools out there have strange UIs that are hard to parse, or are packed with features I just don't need.
 
 ## Features
 
 - **Compare:** two Pokémon side by side, with every base stat, the base stat total, and which is faster.
 - **Games:** every mainline game, from Red and Blue to Legends: Z-A, with the Pokémon, stats, types, and abilities of that game.
-- **Forms:** Mega Evolutions and regional forms, one click away.
+- **Forms:** switch between a Pokémon's forms, such as Mega Evolutions and regional forms.
 - **Type matchups:** defensive coverage and STAB coverage, using the chosen game's type chart.
 - **Random:** a random pair, for browsing.
 - **Shareable links:** every comparison has its own address.
