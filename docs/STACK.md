@@ -39,6 +39,12 @@ The adapter's two default bindings are turned off in `astro.config.mjs`, since T
 
 A Node script downloads the data and images from [PokéAPI](https://pokeapi.co/) ahead of time. It converts images to WebP with [sharp](https://sharp.pixelplumbing.com/), a dev dependency. See [DATA.md](DATA.md).
 
+## Icons and share images
+
+The favicon is drawn by hand in `public/icon.svg`. Its T is Fraunces Bold, converted to a path, since an SVG favicon cannot load fonts. `pnpm icons` renders `public/favicon.ico` and `public/apple-touch-icon.png` from it, with sharp. It is run by hand after the SVG changes.
+
+The share image, `public/og.png`, and the GitHub preview, `.github/social-preview.png`, are built in HTML at `/share-images`, with the site's own CSS and fonts. Each is screenshotted at its exact size: 1200×630 for the share image, and 1280×640 for GitHub. The page only works in development. A built site returns a 404 for it. The GitHub preview is uploaded by hand, in the repository's settings under "Social preview".
+
 ## Tooling
 
 - **Package manager:** [pnpm](https://pnpm.io/). Dependency build scripts are blocked in `pnpm-workspace.yaml`.

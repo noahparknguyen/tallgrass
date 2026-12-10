@@ -12,7 +12,8 @@
         "preview": "astro preview",
         "deploy": "pnpm build && wrangler deploy",
         "astro": "astro",
-        "data": "node scripts/data.js"
+        "data": "node scripts/data.js",
+        "icons": "node scripts/icons.js"
     },
     "dependencies": {
         "@astrojs/cloudflare": "^14.4.10",

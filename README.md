@@ -29,6 +29,7 @@ The site is built with Astro and Tailwind CSS, and deployed on Cloudflare Worker
 | `pnpm preview`    | Serves the built site in the Cloudflare runtime.   |
 | `pnpm run deploy` | Builds the site and publishes it to Cloudflare.    |
 | `pnpm data`       | Downloads the data and images from PokéAPI.        |
+| `pnpm icons`      | Renders the favicon's PNG and ICO files.           |
 
 Building needs Node, at the version in `.node-version`, and pnpm. Deploying needs a Cloudflare login, from `pnpm exec wrangler login`.
 
