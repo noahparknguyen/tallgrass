@@ -2,6 +2,8 @@
 
 A site to compare two Pokémon's stats against each other. Try it at **[tallgrass.noahpn.dev](https://tallgrass.noahpn.dev)**.
 
+![Jolteon and Magneton compared in FireRed and LeafGreen, with the base stat totals and each stat side by side.](.github/screenshot.png)
+
 I was replaying the mainline Pokémon games in order, and I'd encounter the same problem over and over again: deciding between Pokémon that played similar roles on my team. In FireRed, it was Jolteon or Magneton. A lot of the other comparison tools out there have strange UIs that are hard to parse, or are packed with features I just don't need.
 
 ## Features
