@@ -9,50 +9,50 @@ const team = [
 ];
 ---
 
-<footer class="mx-auto mt-8 flex w-full max-w-7xl flex-col items-center gap-2 px-4 pb-6 text-center">
-    <div class="mb-4 flex w-full flex-col gap-1.5">
-        <div class="h-1.5 rounded-full bg-secondary"></div>
-        <div class="h-1.5 rounded-full bg-primary"></div>
-    </div>
-    <p class="font-serif text-xl text-balance italic">
-        Hey! Wait! Don't go out! It's unsafe! Wild POKéMON live in tall grass!
-    </p>
-    <ul class="flex flex-wrap justify-center">
-        {team.map((pokemon) => (
-            <li>
-                <img
-                    src={`/sprites/${pokemon.id}.webp`}
-                    alt={pokemon.name}
-                    width="96"
-                    height="96"
-                    class="[image-rendering:pixelated]"
-                />
-            </li>
-        ))}
-    </ul>
-    <p class="mt-2 max-w-[60ch] text-sm text-ink-muted">
-        Pokémon and its names, sprites, and artwork belong to Nintendo, Game
-        Freak, and The Pokémon Company. Tallgrass is a non-commercial fan
-        project.
-    </p>
-    <div class="flex flex-wrap justify-center gap-x-6 gap-y-1 text-sm">
-        <a href="/credits" class="font-semibold underline underline-offset-3">
-            Credits
-        </a>
-        <a
-            href="https://github.com/noahparknguyen/tallgrass"
-            class="font-semibold underline underline-offset-3"
-        >
-            GitHub
-        </a>
-        <p>
-            Made by{" "}
-            <a
-                href="https://noahpn.dev"
-                class="font-semibold underline underline-offset-3"
-            >
-                Noah
-            </a>
-        </p>
+<footer class="mx-auto mt-8 w-full max-w-7xl px-4">
+    <div class="rounded-t-[36px] border-x-6 border-t-6 border-secondary px-1.5 pt-1.5">
+        <div class="flex flex-col items-center gap-2 rounded-t-3xl border-x-6 border-t-6 border-primary px-4 pt-8 pb-6 text-center">
+            <p class="font-serif text-xl text-balance italic">
+                Hey! Wait! Don't go out! It's unsafe! Wild POKéMON live in tall grass!
+            </p>
+            <ul class="flex flex-wrap justify-center">
+                {team.map((pokemon) => (
+                    <li>
+                        <img
+                            src={`/sprites/${pokemon.id}.webp`}
+                            alt={pokemon.name}
+                            width="96"
+                            height="96"
+                            class="[image-rendering:pixelated]"
+                        />
+                    </li>
+                ))}
+            </ul>
+            <p class="mt-2 max-w-[60ch] text-sm text-ink-muted">
+                Pokémon and its names, sprites, and artwork belong to Nintendo, Game
+                Freak, and The Pokémon Company. Tallgrass is a non-commercial fan
+                project.
+            </p>
+            <div class="flex flex-wrap justify-center gap-x-6 gap-y-1 text-sm">
+                <a href="/credits" class="font-semibold underline underline-offset-3">
+                    Credits
+                </a>
+                <a
+                    href="https://github.com/noahparknguyen/tallgrass"
+                    class="font-semibold underline underline-offset-3"
+                >
+                    GitHub
+                </a>
+                <p>
+                    Made by{" "}
+                    <a
+                        href="https://noahpn.dev"
+                        class="font-semibold underline underline-offset-3"
+                    >
+                        Noah
+                    </a>
+                </p>
+            </div>
+        </div>
     </div>
 </footer>
