@@ -61,6 +61,14 @@ Optional detail below the main view. Each extra is added one at a time.
 - **STAB coverage.** Each of a Pokémon's own types, with the types it hits for 2×. Grouping by type shows which STAB covers what, which matters for a Pokémon with two types.
 - Each extra has its own box, with a short title and a one-line description. On a wide screen, the two sit side by side.
 
+## The type chart page
+
+The type chart is at `/types`. It shows every attacking type against every defending type.
+
+- **Game selector.** The same one as on the compare page, since the chart changed between generations. Only the types in the chosen game are shown. The game is kept in the URL.
+- **Chart.** Attacking types run down the side, and defending types run across the top. Each cell shows 2, ½, or 0 on a filled colour. Normal damage is left blank, so the cells that matter stand out. A rounded frame surrounds the grid and the defending types. The attacking types sit outside it.
+- **Phone.** The chart scrolls sideways, with the attacking types fixed on the left.
+
 ## Site-wide
 
 - **Navigation.** Links to each page sit below the header, with the current page underlined.
@@ -79,7 +87,6 @@ Not decided yet. Tallgrass may grow from a compare tool into a small team-buildi
 - **Compare.** The home page. Picks between two Pokémon.
 - **Team builder.** Pick up to six Pokémon. The team shows in the header on every page until it is reset.
 - **Team coverage.** A chart below the team builder, with one row per type and one column per team member. The defensive view shows what each type does to each member. The attacking view shows what each member's types do to each type.
-- **Type chart.** Every type against every type, with weaknesses, resistances, and immunities.
 - **Pokédex.** Every Pokémon in one table, with sorting and filtering.
 - **Games.** Two quick games that test knowledge of types and stats.
     - **Type game.** Guess how effective an attacking type is against a defender. Easy: one defending type. Medium: two defending types. Hard: a Pokémon, without its types shown.

@@ -6,7 +6,7 @@ The tools Tallgrass is built with, and why each was chosen.
 
 The site is built with [Astro](https://astro.build/). Each `.astro` component keeps its markup, styles, and any script in one file, so it is clear where code lives.
 
-Most pages are built ahead of time as static files. The comparison page, which is the home page, is the exception: with over a thousand Pokémon, there are too many pairs to build ahead of time. It is rendered on the server for each request, from the two Pokémon named in the URL. A page opts in to this with `export const prerender = false` ([on-demand rendering](https://docs.astro.build/en/guides/on-demand-rendering/)).
+Most pages are built ahead of time as static files. The comparison page, which is the home page, is an exception: with over a thousand Pokémon, there are too many pairs to build ahead of time. It is rendered on the server for each request, from the two Pokémon named in the URL. The type chart is another, since the URL names its game. A page opts in to this with `export const prerender = false` ([on-demand rendering](https://docs.astro.build/en/guides/on-demand-rendering/)).
 
 Built pages are saved as files, such as `credits.html`, with `build.format: "file"`. Cloudflare serves a file at the address without a trailing slash, such as `/credits`, so links to it are not redirected ([HTML handling](https://developers.cloudflare.com/workers/static-assets/routing/advanced/html-handling/)). `trailingSlash: "never"` matches this, as Astro's [configuration reference](https://docs.astro.build/en/reference/configuration-reference/#trailingslash) recommends for this format.
 
@@ -28,7 +28,7 @@ Fonts are set up with [Astro's Fonts API](https://docs.astro.build/en/guides/fon
 
 ## Cloudflare Workers
 
-The site is deployed to [Cloudflare Workers](https://developers.cloudflare.com/workers/) at `tallgrass.noahpn.dev`, through the [Astro Cloudflare adapter](https://docs.astro.build/en/guides/integrations-guide/cloudflare/). Static files are served as Workers static assets. The comparison page runs in the Worker. `wrangler.jsonc` sets the Worker's name, custom domain, and compatibility date.
+The site is deployed to [Cloudflare Workers](https://developers.cloudflare.com/workers/) at `tallgrass.noahpn.dev`, through the [Astro Cloudflare adapter](https://docs.astro.build/en/guides/integrations-guide/cloudflare/). Static files are served as Workers static assets. The comparison and type chart pages run in the Worker. `wrangler.jsonc` sets the Worker's name, custom domain, and compatibility date.
 
 The adapter's two default bindings are turned off in `astro.config.mjs`, since Tallgrass uses neither:
 

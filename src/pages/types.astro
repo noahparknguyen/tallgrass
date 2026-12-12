@@ -1,0 +1,104 @@
+---
+import Layout from "../layouts/Layout.astro";
+import GameSelector from "../components/GameSelector.astro";
+import TypeBadge from "../components/TypeBadge.astro";
+import games from "../data/games.json";
+import types from "../data/types.json";
+
+export const prerender = false;
+
+const params = Astro.url.searchParams;
+const game = games.find((g) => g.id === params.get("game")) ?? games[0];
+
+const charts: Record<string, Record<string, Record<string, number>>> = types;
+const chart = charts[game.id];
+const names = Object.keys(chart);
+
+const cells: Record<number, { text: string; colour: string }> = {
+    2: { text: "2", colour: "bg-primary text-paper" },
+    0.5: { text: "½", colour: "bg-secondary text-paper" },
+    0: { text: "0", colour: "bg-ink text-paper" },
+};
+
+const latest = game.id === "latest";
+const title = latest ? "Type chart" : `Type chart in ${game.name}`;
+---
+
+<Layout
+    title={`${title} · Tallgrass`}
+    description="How effective each attacking type is against each defending type."
+    canonical={latest ? "/types" : `/types?game=${game.id}`}
+>
+    <div class="mx-auto mt-1 flex w-full max-w-7xl flex-col gap-6 px-4">
+        <div
+            id="controls"
+            class="flex scroll-mt-4 flex-wrap items-center justify-center gap-3"
+        >
+            <GameSelector game={game.id} action="#controls" />
+        </div>
+        <section>
+            <h1
+                id="chart-title"
+                class="text-center font-serif text-lg text-balance italic"
+            >
+                {title}
+            </h1>
+            <p class="mb-3 text-center text-sm text-balance text-ink-muted">
+                Attacking type on the left, defending type up top.
+            </p>
+            <div class="relative">
+                <div
+                    role="region"
+                    aria-labelledby="chart-title"
+                    tabindex="0"
+                    class="overflow-x-auto rounded-r-3xl py-2 pr-1.5"
+                >
+                    <table class="-ml-1 w-[calc(100%+--spacing(1))] min-w-200 table-fixed border-separate border-spacing-1 text-center sm:min-w-220">
+                        <thead>
+                            <tr>
+                                <td class="sticky left-0 z-10 w-20 bg-paper sm:w-26"></td>
+                                {names.map((defender) => (
+                                    <th
+                                        scope="col"
+                                        class="h-23 rotate-180 [writing-mode:vertical-rl] [&>span]:block"
+                                    >
+                                        <TypeBadge type={defender} />
+                                    </th>
+                                ))}
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {names.map((attacker) => (
+                                <tr>
+                                    <th
+                                        scope="row"
+                                        class="sticky left-0 bg-paper pr-3 [&>span]:block max-sm:[&>span]:px-2 max-sm:[&>span]:text-xs"
+                                    >
+                                        <TypeBadge type={attacker} />
+                                    </th>
+                                    {names.map((defender) => {
+                                        const cell = cells[chart[attacker][defender]];
+                                        return (
+                                            <td
+                                                class:list={[
+                                                    "h-9 rounded-lg font-semibold",
+                                                    cell?.colour ?? "bg-paper-deep",
+                                                ]}
+                                            >
+                                                {cell?.text}
+                                            </td>
+                                        );
+                                    })}
+                                </tr>
+                            ))}
+                        </tbody>
+                    </table>
+                </div>
+                <div
+                    aria-hidden="true"
+                    class="pointer-events-none absolute inset-y-0 right-0 left-18.5 z-10 rounded-3xl border-6 border-ink-muted sm:left-24.5"
+                ></div>
+            </div>
+        </section>
+    </div>
+</Layout>
