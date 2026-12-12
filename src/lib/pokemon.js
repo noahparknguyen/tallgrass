@@ -51,12 +51,12 @@ export function findPokemon(pokemon, text) {
 
 const matchLimit = 10;
 
-export function listMatches(pokemon, ids) {
+export function listMatches(pokemon, ids, link) {
     const names = ids.map((id) => pokemon[id].name);
     return ids.slice(0, matchLimit).map((id) => {
         const name = pokemon[id].name;
         const unique = names.indexOf(name) === names.lastIndexOf(name);
-        return { id, name: unique ? name : `${name} (${id})` };
+        return { name: unique ? name : `${name} (${id})`, href: link(id) };
     });
 }
 

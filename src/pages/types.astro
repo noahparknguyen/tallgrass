@@ -2,6 +2,7 @@
 import Layout from "../layouts/Layout.astro";
 import GameSelector from "../components/GameSelector.astro";
 import PokemonSearch from "../components/PokemonSearch.astro";
+import SearchPrompt from "../components/SearchPrompt.astro";
 import TypeBadge from "../components/TypeBadge.astro";
 import games from "../data/games.json";
 import types from "../data/types.json";
@@ -141,33 +142,12 @@ if (result.pokemon) {
                             </div>
                         </>
                     ) : (
-                        <div class="flex w-full flex-col gap-2 text-center">
-                            <p id="pokemon-note" class="text-ink-muted">
-                                {note ??
-                                    (result.ids.length > 0
-                                        ? "Pick one:"
-                                        : "Search for a Pokémon.")}
-                            </p>
-                            {result.ids.length > 0 && (
-                                <ul class="flex flex-wrap justify-center gap-x-4 gap-y-1">
-                                    {listMatches(pokemon, result.ids).map(
-                                        (match: {
-                                            id: string;
-                                            name: string;
-                                        }) => (
-                                            <li>
-                                                <a
-                                                    href={link(match.id)}
-                                                    class="font-semibold underline underline-offset-3"
-                                                >
-                                                    {match.name}
-                                                </a>
-                                            </li>
-                                        ),
-                                    )}
-                                </ul>
-                            )}
-                        </div>
+                        <SearchPrompt
+                            name="pokemon"
+                            label="Pokémon"
+                            note={note}
+                            matches={listMatches(pokemon, result.ids, link)}
+                        />
                     )}
                 </article>
             </div>

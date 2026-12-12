@@ -2,6 +2,7 @@
 import Layout from "../layouts/Layout.astro";
 import GameSelector from "../components/GameSelector.astro";
 import PokemonSearch from "../components/PokemonSearch.astro";
+import SearchPrompt from "../components/SearchPrompt.astro";
 import TypeBadge from "../components/TypeBadge.astro";
 import games from "../data/games.json";
 import {
@@ -390,40 +391,17 @@ const canonical = comparison(
                                     )}
                                 </>
                             ) : (
-                                <div class="col-span-2 flex min-h-40 w-full grow flex-col items-center justify-center gap-2 text-center">
-                                    <h2 class="sr-only">{label}</h2>
-                                    <p id={`${id}-note`} class="text-ink-muted">
-                                        {searchNote(result, inGame) ??
-                                            (result.ids.length > 0
-                                                ? "Pick one:"
-                                                : "Search for a Pokémon.")}
-                                    </p>
-                                    {result.ids.length > 0 && (
-                                        <ul class="flex flex-wrap justify-center gap-x-4 gap-y-1">
-                                            {listMatches(
-                                                pokemon,
-                                                result.ids,
-                                            ).map(
-                                                (match: {
-                                                    id: string;
-                                                    name: string;
-                                                }) => (
-                                                    <li>
-                                                        <a
-                                                            href={link(
-                                                                id,
-                                                                match.id,
-                                                            )}
-                                                            class="font-semibold underline underline-offset-3"
-                                                        >
-                                                            {match.name}
-                                                        </a>
-                                                    </li>
-                                                ),
-                                            )}
-                                        </ul>
+                                <SearchPrompt
+                                    name={id}
+                                    label={label}
+                                    note={searchNote(result, inGame)}
+                                    matches={listMatches(
+                                        pokemon,
+                                        result.ids,
+                                        (match: string) => link(id, match),
                                     )}
-                                </div>
+                                    class="col-span-2 min-h-40 grow items-center justify-center"
+                                />
                             )}
                         </article>
                     </>
