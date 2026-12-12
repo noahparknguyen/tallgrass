@@ -50,9 +50,11 @@ function comparison(a: string | null, b: string | null) {
 }
 
 if (Astro.url.search === "") {
-    const last = Astro.cookies.get("comparison")?.value;
+    const last = Astro.cookies.get("comparison")?.value ?? "";
+    // A cookie can be edited, so only an address on this page is followed.
+    const valid = /^\/\?[\w=&-]+$/.test(last);
     return Astro.redirect(
-        last ?? "/?game=firered-leafgreen&a=jolteon&b=magneton",
+        valid ? last : "/?game=firered-leafgreen&a=jolteon&b=magneton",
     );
 }
 
