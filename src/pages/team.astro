@@ -162,6 +162,12 @@ const panels = [
 
 const fractions: Record<number, string> = { 0.5: "½", 0.25: "¼" };
 
+const borders = { primary: "border-primary", secondary: "border-secondary" };
+
+function colourOf(index: number) {
+    return index % 2 === 0 ? "primary" : "secondary";
+}
+
 const heading = `Team${inGame}`;
 ---
 
@@ -186,7 +192,7 @@ const heading = `Team${inGame}`;
                 <li
                     class:list={[
                         "relative flex min-h-70 flex-col items-center rounded-3xl border-6 p-3 text-center",
-                        index % 2 === 0 ? "border-primary" : "border-secondary",
+                        borders[colourOf(index)],
                     ]}
                 >
                     <img
@@ -240,7 +246,10 @@ const heading = `Team${inGame}`;
             {team.length < slots && (
                 <li
                     id="next"
-                    class="flex min-h-70 scroll-mt-76 flex-col items-center justify-center gap-3 rounded-3xl border-6 border-ink-muted p-2 sm:scroll-mt-112"
+                    class:list={[
+                        "flex min-h-70 scroll-mt-76 flex-col items-center justify-center gap-3 rounded-3xl border-6 p-2 sm:scroll-mt-112",
+                        borders[colourOf(team.length)],
+                    ]}
                 >
                     <PokemonSearch
                         name="add"
@@ -251,6 +260,7 @@ const heading = `Team${inGame}`;
                             team: params.get("team"),
                         }}
                         describedby={note ? "add-note" : undefined}
+                        colour={colourOf(team.length)}
                         small
                     />
                     <SearchPrompt
