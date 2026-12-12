@@ -106,6 +106,7 @@ export function ranking(pokemon, stat, id) {
 
 export function defences(game, types) {
     const chart = charts[game];
+    /** @type {Record<string, number>} */
     const multipliers = {};
     for (const attacker of Object.keys(chart)) {
         multipliers[attacker] = types.reduce(

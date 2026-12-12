@@ -86,6 +86,10 @@ The team page is at `/team`. It holds a team of up to six Pokémon, for one game
 - **Slots.** There are six. Each chosen Pokémon has a small card with its artwork, name, types, and stats, and a button to remove it. The same Pokémon can be added more than once.
 - **Adding.** The next empty slot has a search box, so the team fills in order. If several Pokémon match, they are listed inside the slot.
 - **Clear team.** Empties every slot and keeps the game.
+- **Defensive coverage.** Below the slots, a grid shows how hard each attacking type hits the team. It has one row per type and one column per slot. Weaknesses are rust, and resistances are green. Normal damage is left blank, the same as on the type chart.
+    - The last column counts the Pokémon that are weak to each type.
+    - A line above the grid lists the types that more of the team is weak to than resists. An immunity counts as resisting.
+    - Abilities are not counted, and a note says so.
 - **Shareable.** The game and the team are kept in the URL.
 - **Sizes.** The slots are in one row on a wide screen, three to a row on a tablet, and two to a row on a phone.
 
@@ -106,7 +110,7 @@ Not decided yet. Tallgrass may grow from a compare tool into a small team-buildi
 
 - **Compare.** The home page. Picks between two Pokémon.
 - **Team banner.** The sprites of the team stand in the header on every page, until the team is cleared.
-- **Team coverage.** Two charts below the team, with one row per type and one column per Pokémon. The defensive chart shows how hard each type hits the team. The STAB chart shows how hard the team's own types hit each type.
+- **STAB coverage.** A second grid on the team page, which shows how hard the team's own types hit each type.
 - **Pokédex.** Every Pokémon in one table, with sorting and filtering.
 - **Games.** Two quick games that test knowledge of types and stats.
     - **Type game.** Guess how effective an attacking type is against a defender. Easy: one defending type. Medium: two defending types. Hard: a Pokémon, without its types shown.

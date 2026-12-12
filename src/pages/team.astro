@@ -5,7 +5,9 @@ import PokemonSearch from "../components/PokemonSearch.astro";
 import SearchPrompt from "../components/SearchPrompt.astro";
 import TypeBadge from "../components/TypeBadge.astro";
 import games from "../data/games.json";
+import types from "../data/types.json";
 import {
+    defences,
     findPokemon,
     listMatches,
     loadGame,
@@ -67,12 +69,40 @@ const note =
         ? await missingNote()
         : (searchNote(result, inGame) as string | null);
 
+const charts: Record<string, Record<string, Record<string, number>>> = types;
+const typeNames = Object.keys(charts[game.id]);
+
+const taken: Record<string, number>[] = team.map((id) =>
+    defences(game.id, pokemon[id].types),
+);
+
+const weaknesses = typeNames.map((type) => {
+    const values = taken.map((multipliers) => multipliers[type]);
+    const weak = values.filter((value) => value > 1).length;
+    const resistant = values.filter((value) => value < 1).length;
+    return { type, values, count: weak, problem: weak > resistant };
+});
+
+const panels = [
+    {
+        id: "defensive",
+        title: "Defensive coverage",
+        summary: "Team weaknesses:",
+        rows: weaknesses,
+        count: "Weak",
+        high: "bg-secondary",
+        low: "bg-primary",
+    },
+];
+
+const fractions: Record<number, string> = { 0.5: "½", 0.25: "¼" };
+
 const heading = `Team${inGame}`;
 ---
 
 <Layout
     title={`${heading} · Tallgrass`}
-    description="Pick up to six Pokémon for a team, and see their types and stats."
+    description="Pick up to six Pokémon for a team, and see its stats and weaknesses."
     canonical="/team"
 >
     <h1 class="sr-only">{heading}</h1>
@@ -195,5 +225,106 @@ const heading = `Team${inGame}`;
                 </li>
             ))}
         </ul>
+        {panels.map((panel) => (
+            <section
+                aria-labelledby={`${panel.id}-title`}
+                class="rounded-3xl border-6 border-ink-muted p-2 sm:p-4"
+            >
+                <h2
+                    id={`${panel.id}-title`}
+                    class="text-center font-serif text-lg italic"
+                >
+                    {panel.title}
+                </h2>
+                <p class="mt-1 mb-3 text-center font-semibold text-balance">
+                    {panel.summary}{" "}
+                    <span class="capitalize">
+                        {panel.rows
+                            .filter((row) => row.problem)
+                            .map((row) => row.type)
+                            .join(", ") || "—"}
+                    </span>
+                </p>
+                <table class="w-full table-fixed border-separate border-spacing-1 text-center">
+                    <thead>
+                        <tr>
+                            <td class="w-19 sm:w-24"></td>
+                            {team.map((id) => (
+                                <th scope="col">
+                                    <img
+                                        src={`/sprites/${id}.webp`}
+                                        alt={pokemon[id].name}
+                                        width="48"
+                                        height="48"
+                                        class="relative left-1/2 max-w-none -translate-x-1/2"
+                                    />
+                                </th>
+                            ))}
+                            {Array.from({ length: slots - team.length }, () => (
+                                <td class="h-12"></td>
+                            ))}
+                            <th
+                                scope="col"
+                                class="w-10 align-bottom text-xs font-semibold sm:w-14 sm:text-sm"
+                            >
+                                {panel.count}
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {panel.rows.map((row) => (
+                            <tr>
+                                <th
+                                    scope="row"
+                                    class="pr-1 [&>span]:block [&>span]:px-1 max-sm:[&>span]:text-xs"
+                                >
+                                    <TypeBadge type={row.type} />
+                                </th>
+                                {row.values.map((value) => (
+                                    <td
+                                        class:list={[
+                                            "h-8 rounded-lg font-semibold",
+                                            value > 1 && [
+                                                panel.high,
+                                                "text-paper",
+                                            ],
+                                            value === 1 && "bg-paper-deep",
+                                            value < 1 && [
+                                                value === 0
+                                                    ? "bg-ink"
+                                                    : panel.low,
+                                                "text-paper",
+                                            ],
+                                        ]}
+                                    >
+                                        {value !== 1 &&
+                                            (fractions[value] ?? value)}
+                                    </td>
+                                ))}
+                                {Array.from(
+                                    { length: slots - team.length },
+                                    () => (
+                                        <td class="h-8 rounded-lg bg-paper-deep/50"></td>
+                                    ),
+                                )}
+                                <td
+                                    class:list={[
+                                        "font-semibold tabular-nums",
+                                        row.problem && "text-secondary",
+                                    ]}
+                                >
+                                    {team.length > 0 ? row.count : "—"}
+                                </td>
+                            </tr>
+                        ))}
+                    </tbody>
+                </table>
+                {panel.id === "defensive" && game.abilities && (
+                    <p class="mt-3 text-center text-sm text-balance text-ink-muted">
+                        Abilities such as Levitate are not currently counted.
+                    </p>
+                )}
+            </section>
+        ))}
     </div>
 </Layout>
