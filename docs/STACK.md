@@ -18,7 +18,7 @@ The search box is a plain search input. The server matches the name, and if seve
 
 The bare home page, `/`, redirects to the last matchup. Each time the server renders two Pokémon, it saves their URL in a cookie named `comparison` ([Astro cookies](https://docs.astro.build/en/guides/on-demand-rendering/#cookies)). Without the cookie, or if it holds anything else, `/` redirects to Jolteon and Magneton in FireRed and LeafGreen. The cookie has no expiry date, so the browser deletes it when it closes ([session cookies](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Set-Cookie#expiresdate)). It holds nothing else, and nothing else uses it.
 
-The random button is a plain link to `/?game=<game>&random`. The server picks two Pokémon from that game and redirects to their URL. The link also carries the chosen stat.
+The random button is a plain link to `/?game=<game>&random`. The server picks two Pokémon from that game and redirects to their URL. The link also carries the chosen stat. `public/robots.txt` asks crawlers not to open it, since each visit leads to a new pair.
 
 Links and forms that change part of a comparison end in an anchor, such as `#side-a`, `#controls`, or `#ranking`. The new page then opens at the part that changed, instead of at the top.
 
