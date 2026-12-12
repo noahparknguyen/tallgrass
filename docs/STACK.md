@@ -32,6 +32,12 @@ Fonts are set up with [Astro's Fonts API](https://docs.astro.build/en/guides/fon
 
 The site is deployed to [Cloudflare Workers](https://developers.cloudflare.com/workers/) at `tallgrass.noahpn.dev`, through the [Astro Cloudflare adapter](https://docs.astro.build/en/guides/integrations-guide/cloudflare/). Static files are served as Workers static assets. The comparison and type chart pages run in the Worker. `wrangler.jsonc` sets the Worker's name, custom domain, and compatibility date.
 
+Every response carries three security headers. They are set in two places, with the same values, since Cloudflare applies `public/_headers` [only to static files](https://developers.cloudflare.com/workers/static-assets/headers/). `src/middleware.js` adds them to the pages rendered in the Worker.
+
+- `Content-Security-Policy` only allows files from the site itself. It allows inline styles, which set the width of each stat bar. No script may run inline, including the bot detection script that Cloudflare adds to pages.
+- `Strict-Transport-Security` makes browsers use HTTPS for a year after each visit.
+- `X-Content-Type-Options` stops browsers from guessing a file's type.
+
 The adapter's two default bindings are turned off in `astro.config.mjs`, since Tallgrass uses neither:
 
 - `session: false` turns off sessions, which would otherwise need a Cloudflare KV namespace.
