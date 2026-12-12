@@ -46,9 +46,14 @@ The game selector and the random button share one row. Each search box sits abov
 3. **Stat comparison.** One row per base stat, with the label in the middle. Each Pokémon's bar grows from the middle toward its own side, in its own colour. Both sides share one scale, up to 255, the highest base stat. The higher value is bold. The difference sits under the label, with an arrow toward the higher value. Equal values show a muted =. The base stat total follows, with the same rules. Labels are short: HP, Atk, Def, SpA, SpD, and Spe, in Fraunces italic. Numbers are in Figtree with tabular figures, since Fraunces' digits vary in width.
 4. **Speed.** A sentence below the stat comparison says which Pokémon is faster, and by how much, such as "Gyarados is faster than Lapras, by 21." Each name is in its Pokémon's colour. Equal Speed reads "Speed tie at 65."
 
+### Last matchup
+
+- The logo and the Compare link open the last matchup, with its game and stat.
+- A first visit opens Jolteon and Magneton in FireRed and LeafGreen, so it shows a comparison, not empty boxes.
+- Only a matchup with two Pokémon is remembered. It is forgotten when the browser closes.
+
 ### Random pair
 
-- A first visit compares two random Pokémon, so it shows a comparison, not empty boxes.
 - A random button shows a new random pair in the same game.
 - A side is never filled at random otherwise.
 - A random pair is kept in the URL like any other comparison, so it can be shared.

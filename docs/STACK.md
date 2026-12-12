@@ -16,7 +16,9 @@ A comparison's URL names the game and both Pokémon, such as `/?game=firered-lea
 
 The search box is a plain search input. The server matches the name, and if several Pokémon match, the page lists them as links. A `<datalist>` adds suggestions in browsers that support it. Firefox for Android does not show them yet ([bug 1535985](https://bugzilla.mozilla.org/show_bug.cgi?id=1535985)), so the search must work without them.
 
-The bare home page, `/`, gets a random pair. The server picks two Pokémon and redirects to their URL. The random button is a plain link to `/?game=<game>&random`, which does the same within that game. It also carries the chosen stat.
+The bare home page, `/`, redirects to the last matchup. Each time the server renders two Pokémon, it saves their URL in a cookie named `comparison` ([Astro cookies](https://docs.astro.build/en/guides/on-demand-rendering/#cookies)). Without the cookie, `/` redirects to Jolteon and Magneton in FireRed and LeafGreen. The cookie has no expiry date, so the browser deletes it when it closes ([session cookies](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Set-Cookie#expiresdate)). It holds nothing else, and nothing else uses it.
+
+The random button is a plain link to `/?game=<game>&random`. The server picks two Pokémon from that game and redirects to their URL. The link also carries the chosen stat.
 
 Links and forms that change part of a comparison end in an anchor, such as `#side-a`, `#controls`, or `#ranking`. The new page then opens at the part that changed, instead of at the top.
 

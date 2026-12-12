@@ -49,7 +49,14 @@ function comparison(a: string | null, b: string | null) {
     return url.pathname + url.search;
 }
 
-if (Astro.url.search === "" || params.has("random")) {
+if (Astro.url.search === "") {
+    const last = Astro.cookies.get("comparison")?.value;
+    return Astro.redirect(
+        last ?? "/?game=firered-leafgreen&a=jolteon&b=magneton",
+    );
+}
+
+if (params.has("random")) {
     const [randomA, randomB] = randomPair(pokemon);
     return Astro.redirect(comparison(randomA, randomB));
 }
@@ -72,6 +79,15 @@ if (a.ids.length === 1 || b.ids.length === 1) {
         url.searchParams.set("b", b.ids[0]);
     }
     return Astro.redirect(url.pathname + url.search);
+}
+
+if (a.pokemon && b.pokemon) {
+    Astro.cookies.set("comparison", comparison(a.query, b.query), {
+        path: "/",
+        httpOnly: true,
+        sameSite: "lax",
+        secure: true,
+    });
 }
 
 const inGame = game.id === "latest" ? "" : ` in ${game.name}`;
