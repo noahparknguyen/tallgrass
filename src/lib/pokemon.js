@@ -1,5 +1,16 @@
 import charts from "../data/types.json";
 
+/** @type {Record<string, { short: string, full: string }>} */
+export const statNames = {
+    hp: { short: "HP", full: "HP" },
+    atk: { short: "Atk", full: "Attack" },
+    def: { short: "Def", full: "Defense" },
+    spa: { short: "SpA", full: "Special Attack" },
+    spd: { short: "SpD", full: "Special Defense" },
+    spc: { short: "Spc", full: "Special" },
+    spe: { short: "Spe", full: "Speed" },
+};
+
 const files = import.meta.glob("../data/pokemon/*.json");
 
 export async function loadGame(id) {

@@ -13,6 +13,7 @@ import {
     randomPair,
     ranking,
     searchNote,
+    statNames,
 } from "../lib/pokemon.js";
 
 export const prerender = false;
@@ -133,16 +134,6 @@ const sides = [
     },
 ];
 
-const labels: Record<string, { short: string; full: string }> = {
-    hp: { short: "HP", full: "HP" },
-    atk: { short: "Atk", full: "Attack" },
-    def: { short: "Def", full: "Defense" },
-    spa: { short: "SpA", full: "Special Attack" },
-    spd: { short: "SpD", full: "Special Defense" },
-    spc: { short: "Spc", full: "Special" },
-    spe: { short: "Spe", full: "Speed" },
-};
-
 function total(p: Pokemon | null) {
     return p
         ? Object.values(p.stats).reduce((sum, value) => sum + value, 0)
@@ -154,7 +145,7 @@ const bstB = total(b.pokemon);
 
 const rows = [
     ...stats.map((key) => ({
-        label: labels[key].short,
+        label: statNames[key].short,
         a: a.pokemon?.stats[key] ?? null,
         b: b.pokemon?.stats[key] ?? null,
         bar: true,
@@ -627,7 +618,7 @@ const canonical = comparison(
                                 aria-current={key === stat ? "true" : undefined}
                                 class="block rounded-full px-1.5 py-1 text-sm font-semibold aria-current:bg-ink-muted aria-current:text-paper sm:px-4 sm:text-base"
                             >
-                                {labels[key].short}
+                                {statNames[key].short}
                             </a>
                         </li>
                     ))}
@@ -645,8 +636,8 @@ const canonical = comparison(
                             class="text-center font-serif text-lg text-balance italic"
                         >
                             {result.pokemon
-                                ? `${result.pokemon.name}'s ${labels[stat].full}`
-                                : labels[stat].full}
+                                ? `${result.pokemon.name}'s ${statNames[stat].full}`
+                                : statNames[stat].full}
                         </h2>
                         <p class="mb-3 text-center text-sm text-balance text-ink-muted">
                             {result.pokemon
