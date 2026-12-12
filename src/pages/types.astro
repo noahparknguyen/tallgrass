@@ -1,14 +1,46 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import GameSelector from "../components/GameSelector.astro";
+import PokemonSearch from "../components/PokemonSearch.astro";
 import TypeBadge from "../components/TypeBadge.astro";
 import games from "../data/games.json";
 import types from "../data/types.json";
+import {
+    defences,
+    findPokemon,
+    listMatches,
+    loadGame,
+    searchNote,
+} from "../lib/pokemon.js";
 
 export const prerender = false;
 
 const params = Astro.url.searchParams;
 const game = games.find((g) => g.id === params.get("game")) ?? games[0];
+
+interface Pokemon {
+    name: string;
+    types: string[];
+}
+
+interface Result {
+    query: string;
+    pokemon: Pokemon | null;
+    ids: string[];
+}
+
+const pokemon: Record<string, Pokemon> = await loadGame(game.id);
+const result: Result = findPokemon(pokemon, params.get("pokemon"));
+
+function link(id: string) {
+    const url = new URL(Astro.url);
+    url.searchParams.set("pokemon", id);
+    return `${url.pathname}${url.search}#side-pokemon`;
+}
+
+if (result.ids.length === 1) {
+    return Astro.redirect(link(result.ids[0]));
+}
 
 const charts: Record<string, Record<string, Record<string, number>>> = types;
 const chart = charts[game.id];
@@ -20,29 +52,180 @@ const cells: Record<number, { text: string; colour: string }> = {
     0: { text: "0", colour: "bg-ink text-paper" },
 };
 
-const latest = game.id === "latest";
-const title = latest ? "Type chart" : `Type chart in ${game.name}`;
+const taken: [string, number][] = result.pokemon
+    ? Object.entries(defences(game.id, result.pokemon.types))
+    : [];
+
+const damage = [
+    { label: "4×", multiplier: 4 },
+    { label: "2×", multiplier: 2 },
+    { label: "½×", multiplier: 0.5 },
+    { label: "¼×", multiplier: 0.25 },
+    { label: "0×", multiplier: 0 },
+].map(({ label, multiplier }) => ({
+    label,
+    types: taken
+        .filter(([, value]) => value === multiplier)
+        .map(([type]) => type),
+}));
+
+const inGame = game.id === "latest" ? "" : ` in ${game.name}`;
+const note = searchNote(result, inGame);
+const title = `Type chart${inGame}`;
+const heading = result.pokemon
+    ? `${result.pokemon.name} type matchups${inGame}`
+    : title;
+
+const canonical = new URL("/types", Astro.url);
+if (game.id !== "latest") {
+    canonical.searchParams.set("game", game.id);
+}
+if (result.pokemon) {
+    canonical.searchParams.set("pokemon", result.query);
+}
 ---
 
 <Layout
-    title={`${title} · Tallgrass`}
+    title={`${heading} · Tallgrass`}
     description="How effective each attacking type is against each defending type."
-    canonical={latest ? "/types" : `/types?game=${game.id}`}
+    canonical={canonical.pathname + canonical.search}
 >
+    <h1 class="sr-only">{heading}</h1>
     <div class="mx-auto mt-1 flex w-full max-w-7xl flex-col gap-6 px-4">
         <div
             id="controls"
             class="flex scroll-mt-4 flex-wrap items-center justify-center gap-3"
         >
-            <GameSelector game={game.id} action="#controls" />
+            <GameSelector
+                game={game.id}
+                keep={{ pokemon: params.get("pokemon") }}
+                action="#controls"
+            />
+        </div>
+        <datalist id="pokemon-names">
+            {[...new Set(Object.values(pokemon).map((p) => p.name))].map(
+                (name) => (
+                    <option value={name} />
+                ),
+            )}
+        </datalist>
+        <div class="grid gap-4 md:grid-cols-[1fr_2fr]">
+            <div class="flex flex-col gap-4">
+                <PokemonSearch
+                    name="pokemon"
+                    label="Pokémon"
+                    value={result.pokemon?.name ?? result.query}
+                    list="pokemon-names"
+                    keep={{ game: params.get("game") }}
+                    describedby={note ? "pokemon-note" : undefined}
+                />
+                <article class="flex min-h-35 grow items-center gap-4 rounded-3xl border-6 border-primary p-4 md:min-h-78 md:flex-col md:justify-center md:gap-3 md:text-center">
+                    {result.pokemon ? (
+                        <>
+                            <img
+                                src={`/artwork/${result.query}.webp`}
+                                alt=""
+                                width="475"
+                                height="475"
+                                class="aspect-square w-24 md:w-44"
+                            />
+                            <div class="flex flex-col gap-2">
+                                <h2 class="text-xl font-semibold text-balance md:text-2xl">
+                                    {result.pokemon.name}
+                                </h2>
+                                <div class="flex flex-wrap gap-1.5 md:justify-center">
+                                    {result.pokemon.types.map((type) => (
+                                        <TypeBadge type={type} />
+                                    ))}
+                                </div>
+                            </div>
+                        </>
+                    ) : (
+                        <div class="flex w-full flex-col gap-2 text-center">
+                            <p id="pokemon-note" class="text-ink-muted">
+                                {note ??
+                                    (result.ids.length > 0
+                                        ? "Pick one:"
+                                        : "Search for a Pokémon.")}
+                            </p>
+                            {result.ids.length > 0 && (
+                                <ul class="flex flex-wrap justify-center gap-x-4 gap-y-1">
+                                    {listMatches(pokemon, result.ids).map(
+                                        (match: {
+                                            id: string;
+                                            name: string;
+                                        }) => (
+                                            <li>
+                                                <a
+                                                    href={link(match.id)}
+                                                    class="font-semibold underline underline-offset-3"
+                                                >
+                                                    {match.name}
+                                                </a>
+                                            </li>
+                                        ),
+                                    )}
+                                </ul>
+                            )}
+                        </div>
+                    )}
+                </article>
+            </div>
+            <section
+                aria-labelledby="coverage-title"
+                class="rounded-3xl border-6 border-ink-muted p-4"
+            >
+                <h2
+                    id="coverage-title"
+                    class="text-center font-serif text-lg italic"
+                >
+                    Defensive coverage
+                </h2>
+                <p class="mb-3 text-center text-sm text-balance text-ink-muted">
+                    How hard each attacking type hits{" "}
+                    {result.pokemon?.name ?? "a Pokémon"}.
+                </p>
+                <table class="w-full table-fixed">
+                    <tbody>
+                        {damage.map((row) => (
+                            <tr>
+                                <th
+                                    scope="row"
+                                    class="w-12 py-1.5 text-left align-top font-serif leading-7 font-normal italic"
+                                >
+                                    {row.label}
+                                </th>
+                                <td class="py-1.5">
+                                    {row.types.length > 0 ? (
+                                        <div class="flex flex-wrap gap-1.5">
+                                            {row.types.map((type) => (
+                                                <TypeBadge type={type} />
+                                            ))}
+                                        </div>
+                                    ) : (
+                                        <p class="leading-7 text-ink-muted">
+                                            —
+                                        </p>
+                                    )}
+                                </td>
+                            </tr>
+                        ))}
+                    </tbody>
+                </table>
+                {game.abilities && (
+                    <p class="mt-3 text-center text-sm text-balance text-ink-muted">
+                        Abilities such as Levitate are not currently counted.
+                    </p>
+                )}
+            </section>
         </div>
         <section>
-            <h1
+            <h2
                 id="chart-title"
                 class="text-center font-serif text-lg text-balance italic"
             >
                 {title}
-            </h1>
+            </h2>
             <p class="mb-3 text-center text-sm text-balance text-ink-muted">
                 Attacking type on the left, defending type up top.
             </p>
@@ -53,7 +236,7 @@ const title = latest ? "Type chart" : `Type chart in ${game.name}`;
                     tabindex="0"
                     class="overflow-x-auto rounded-r-3xl py-2 pr-1.5"
                 >
-                    <table class="-ml-1 w-[calc(100%+--spacing(1))] min-w-200 table-fixed border-separate border-spacing-1 text-center sm:min-w-220">
+                    <table class="-ml-1 w-[calc(100%+(--spacing(1)))] min-w-200 table-fixed border-separate border-spacing-1 text-center sm:min-w-220">
                         <thead>
                             <tr>
                                 <td class="sticky left-0 z-10 w-20 bg-paper sm:w-26"></td>
@@ -77,12 +260,14 @@ const title = latest ? "Type chart" : `Type chart in ${game.name}`;
                                         <TypeBadge type={attacker} />
                                     </th>
                                     {names.map((defender) => {
-                                        const cell = cells[chart[attacker][defender]];
+                                        const cell =
+                                            cells[chart[attacker][defender]];
                                         return (
                                             <td
                                                 class:list={[
                                                     "h-9 rounded-lg font-semibold",
-                                                    cell?.colour ?? "bg-paper-deep",
+                                                    cell?.colour ??
+                                                        "bg-paper-deep",
                                                 ]}
                                             >
                                                 {cell?.text}
