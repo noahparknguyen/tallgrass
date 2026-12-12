@@ -241,8 +241,6 @@ const random =
         : `/?game=${game.id}&random#controls`;
 const names = [...new Set(Object.keys(pokemon).map((id) => pokemon[id].name))];
 
-const tagline =
-    "Select two Pokémon, compare their stats, and pick the best fit for your team.";
 const heading =
     a.pokemon && b.pokemon
         ? `${a.pokemon.name} vs ${b.pokemon.name}${inGame}`
@@ -255,16 +253,13 @@ const canonical = comparison(
 
 <Layout
     title={`${heading} · Tallgrass`}
-    description={tagline}
+    description="Select two Pokémon, compare their stats, and pick the best fit for your team."
     canonical={canonical}
 >
     <h1 class="sr-only">{heading}</h1>
-    <p class="mt-1 px-4 text-center font-serif text-xl text-balance italic">
-        {tagline}
-    </p>
     <section
         aria-label="Comparison"
-        class="mx-auto mt-4 flex w-full max-w-7xl flex-col items-center gap-6 px-4"
+        class="mx-auto mt-1 flex w-full max-w-7xl flex-col items-center gap-6 px-4"
     >
         <div
             id="controls"

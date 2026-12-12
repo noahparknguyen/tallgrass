@@ -8,7 +8,7 @@ Tallgrass compares two Pokémon side by side. It shows the exact difference in e
 
 ## The compare page
 
-The compare page is the home page, at `/`. There is no separate intro page, so visitors start on a comparison. A one-line tagline below the header says what the page does, since the name alone does not.
+The compare page is the home page, at `/`. There is no separate intro page, so visitors start on a comparison.
 
 The page has three parts, from top to bottom.
 
