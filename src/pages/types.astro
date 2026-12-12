@@ -70,10 +70,9 @@ const damage = [
 
 const inGame = game.id === "latest" ? "" : ` in ${game.name}`;
 const note = searchNote(result, inGame);
-const title = `Type chart${inGame}`;
 const heading = result.pokemon
     ? `${result.pokemon.name} type matchups${inGame}`
-    : title;
+    : `Type chart${inGame}`;
 
 const description = result.pokemon
     ? `How hard each attacking type hits ${result.pokemon.name}${inGame}.`
@@ -192,7 +191,7 @@ if (result.pokemon) {
                 </table>
                 {game.abilities && (
                     <p class="mt-3 text-center text-sm text-balance text-ink-muted">
-                        Abilities such as Levitate are not currently counted.
+                        Abilities are not counted.
                     </p>
                 )}
             </section>
@@ -200,13 +199,10 @@ if (result.pokemon) {
         <section>
             <h2
                 id="chart-title"
-                class="text-center font-serif text-lg text-balance italic"
+                class="mb-3 text-center font-serif text-lg italic"
             >
-                {title}
+                Type chart
             </h2>
-            <p class="mb-3 text-center text-sm text-balance text-ink-muted">
-                Attacking type on the left, defending type up top.
-            </p>
             <div class="relative">
                 <div
                     role="region"
@@ -217,7 +213,12 @@ if (result.pokemon) {
                     <table class="-ml-1 w-[calc(100%+(--spacing(1)))] min-w-200 table-fixed border-separate border-spacing-1 text-center sm:min-w-0">
                         <thead>
                             <tr>
-                                <td class="sticky left-0 z-10 w-20 bg-paper md:w-26"></td>
+                                <th
+                                    scope="col"
+                                    class="sticky left-0 z-10 w-20 bg-paper pr-3 pb-1 align-bottom text-xs font-normal text-ink-muted md:w-26 md:text-sm"
+                                >
+                                    Attacking
+                                </th>
                                 {names.map((defender) => (
                                     <th
                                         scope="col"
