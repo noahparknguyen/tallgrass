@@ -10,7 +10,7 @@ Tallgrass compares two Pokémon side by side. It shows the exact difference in e
 
 The compare page is the home page, at `/`. There is no separate intro page, so visitors start on a comparison.
 
-The page has three parts, from top to bottom.
+From top to bottom, the page has the game selector, the two Pokémon with their stats, and the stat rankings.
 
 ### Game selector
 

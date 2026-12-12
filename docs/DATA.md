@@ -71,7 +71,7 @@ These files are generated. They are not edited or formatted by hand, since the s
 - `name`: the display name, from PokéAPI. Forms have full names, such as "Mega Blastoise".
 - `dex`: the National Pokédex number.
 - `types`: lowercase type IDs, such as `water`.
-- `abilities`: display names, with whether each is a hidden ability. Empty in games without abilities.
+- `abilities`: display names, with whether each is a hidden ability. Empty in games without abilities, and for a Pokémon with none listed in PokéAPI.
 - `stats`: the base stats that exist in that game, in display order. Generation I uses `spc` in place of `spa` and `spd`. The total is not stored.
 - `forms`: every form of the Pokémon in that game, including itself, in the same order on each. A form is included only if its stats, types, or abilities differ from every other form included, so Minior's seven identical cores appear once.
 
