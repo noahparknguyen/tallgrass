@@ -15,8 +15,6 @@ import {
     statNames,
 } from "../lib/pokemon.js";
 
-export const prerender = false;
-
 const saved = Astro.cookies.get("team")?.value ?? "";
 
 // A cookie can be edited, so only an address on this page is followed.

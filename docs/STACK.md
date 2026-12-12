@@ -6,9 +6,9 @@ The tools Tallgrass is built with, and why each was chosen.
 
 The site is built with [Astro](https://astro.build/). Each `.astro` component keeps its markup, styles, and any script in one file, so it is clear where code lives.
 
-Most pages are built ahead of time as static files. The comparison page, which is the home page, is an exception: with over a thousand Pokémon, there are too many pairs to build ahead of time. It is rendered on the server for each request, from the two Pokémon named in the URL. The type chart is another, since the URL names its game and Pokémon, such as `/types?game=firered-leafgreen&pokemon=magneton`. The team page is the last, since the URL names its game and team, such as `/team?game=firered-leafgreen&team=jolteon_lapras`. A page opts in to this with `export const prerender = false` ([on-demand rendering](https://docs.astro.build/en/guides/on-demand-rendering/)).
+Every page is rendered on the server for each request, with `output: "server"` ([on-demand rendering](https://docs.astro.build/en/guides/on-demand-rendering/)). The header shows the visitor's team, so no page is the same for everyone. Most pages also depend on their URL, such as `/types?game=firered-leafgreen&pokemon=magneton`, and there are too many combinations to build ahead of time.
 
-Built pages are saved as files, such as `credits.html`, with `build.format: "file"`. Cloudflare serves a file at the address without a trailing slash, such as `/credits`, so links to it are not redirected ([HTML handling](https://developers.cloudflare.com/workers/static-assets/routing/advanced/html-handling/)). `trailingSlash: "never"` matches this, as Astro's [configuration reference](https://docs.astro.build/en/reference/configuration-reference/#trailingslash) recommends for this format.
+Addresses have no trailing slash. With [`trailingSlash: "never"`](https://docs.astro.build/en/reference/configuration-reference/#trailingslash), an address such as `/credits/` redirects to `/credits`.
 
 The game selector and search boxes are plain HTML forms. Submitting one updates the URL, so comparisons can be shared without any client-side JavaScript.
 
@@ -18,7 +18,7 @@ The search box is a plain search input. The server matches the name, and if seve
 
 The bare home page, `/`, redirects to the last matchup. Each time the server renders two Pokémon, it saves their URL in a cookie named `comparison` ([Astro cookies](https://docs.astro.build/en/guides/on-demand-rendering/#cookies)). Without the cookie, or if it holds anything else, `/` redirects to Jolteon and Magneton in FireRed and LeafGreen. The cookie has no expiry date, so the browser deletes it when it closes ([session cookies](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Set-Cookie#expiresdate)). It holds nothing else, and nothing else uses it.
 
-The team page works the same way, with a cookie named `team`. It is saved only when the team changes, not each time a team is opened. A change is named in the URL: `add`, `remove`, `clear`, or `save` for a new game. The server saves the result and redirects to the URL without the change, such as `/team?game=firered-leafgreen&team=jolteon_lapras`.
+The team page works the same way, with a cookie named `team`. It is saved only when the team changes, not each time a team is opened. A change is named in the URL: `add`, `remove`, `clear`, or `save` for a new game. The server saves the result and redirects to the URL without the change, such as `/team?game=firered-leafgreen&team=jolteon_lapras`. The header reads the same cookie on every page to draw the team.
 
 The random button is a plain link to `/?game=<game>&random`. The server picks two Pokémon from that game and redirects to their URL. The link also carries the chosen stat. `public/robots.txt` asks crawlers not to open it, since each visit leads to a new pair.
 
@@ -32,7 +32,7 @@ Fonts are set up with [Astro's Fonts API](https://docs.astro.build/en/guides/fon
 
 ## Cloudflare Workers
 
-The site is deployed to [Cloudflare Workers](https://developers.cloudflare.com/workers/) at `tallgrass.noahpn.dev`, through the [Astro Cloudflare adapter](https://docs.astro.build/en/guides/integrations-guide/cloudflare/). Static files are served as Workers static assets. The comparison, type chart, and team pages run in the Worker. `wrangler.jsonc` sets the Worker's name, custom domain, and compatibility date.
+The site is deployed to [Cloudflare Workers](https://developers.cloudflare.com/workers/) at `tallgrass.noahpn.dev`, through the [Astro Cloudflare adapter](https://docs.astro.build/en/guides/integrations-guide/cloudflare/). Static files are served as Workers static assets. The pages run in the Worker. `wrangler.jsonc` sets the Worker's name, custom domain, and compatibility date.
 
 Every response carries three security headers. They are set in two places, with the same values, since Cloudflare applies `public/_headers` [only to static files](https://developers.cloudflare.com/workers/static-assets/headers/). `src/middleware.js` adds them to the pages rendered in the Worker.
 

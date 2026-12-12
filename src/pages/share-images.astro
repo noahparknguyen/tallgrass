@@ -2,8 +2,6 @@
 import { Font } from "astro:assets";
 import "../styles/global.css";
 
-export const prerender = false;
-
 // Only for making the share images in development. Each image is screenshotted at its exact size.
 if (import.meta.env.PROD) {
     return new Response(null, { status: 404 });

@@ -13,15 +13,10 @@ interface Props {
 const { title, description } = Astro.props;
 
 // Null leaves the canonical out, for the 404 page, which has no address of its own.
-// Built pages have ".html" in Astro.url, such as "/credits.html".
 const canonical =
     Astro.props.canonical === null
         ? null
-        : new URL(
-              Astro.props.canonical ??
-                  Astro.url.pathname.replace(/\.html$/, ""),
-              Astro.site,
-          );
+        : new URL(Astro.props.canonical ?? Astro.url.pathname, Astro.site);
 ---
 
 <html lang="en-CA">

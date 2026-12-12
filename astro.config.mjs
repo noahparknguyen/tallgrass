@@ -7,12 +7,10 @@ import tailwindcss from "@tailwindcss/vite";
 // https://astro.build/config
 export default defineConfig({
     site: "https://tallgrass.noahpn.dev",
+    output: "server",
     adapter: cloudflare({ imageService: "compile" }),
     session: false,
     trailingSlash: "never",
-    build: {
-        format: "file",
-    },
     vite: {
         plugins: [tailwindcss()],
     },

@@ -14,8 +14,6 @@ import {
     searchNote,
 } from "../lib/pokemon.js";
 
-export const prerender = false;
-
 const params = Astro.url.searchParams;
 const game = games.find((g) => g.id === params.get("game")) ?? games[0];
 
