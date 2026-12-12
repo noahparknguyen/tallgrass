@@ -7,6 +7,7 @@ import games from "../data/games.json";
 import {
     defences,
     loadGame,
+    percentBeaten,
     randomPair,
     search,
     superEffective,
@@ -149,14 +150,27 @@ function total(p: Pokemon | null) {
 const bstA = total(a.pokemon);
 const bstB = total(b.pokemon);
 
+function beaten(p: Pokemon | null, key: string) {
+    return p ? percentBeaten(pokemon, key, p.stats[key]) : null;
+}
+
 const rows = [
     ...Object.keys(Object.values(pokemon)[0].stats).map((key) => ({
         label: labels[key],
         a: a.pokemon?.stats[key] ?? null,
         b: b.pokemon?.stats[key] ?? null,
+        beatenByA: beaten(a.pokemon, key),
+        beatenByB: beaten(b.pokemon, key),
         bar: true,
     })),
-    { label: "Total", a: bstA, b: bstB, bar: false },
+    {
+        label: "Total",
+        a: bstA,
+        b: bstB,
+        beatenByA: null,
+        beatenByB: null,
+        bar: false,
+    },
 ];
 
 function compare(a: number | null, b: number | null) {
@@ -516,6 +530,11 @@ const canonical = comparison(
                                                     (+{diff})
                                                 </span>
                                             )}
+                                            {row.beatenByA !== null && (
+                                                <span class="block text-xs font-normal text-ink-muted">
+                                                    {row.beatenByA}%
+                                                </span>
+                                            )}
                                         </td>
                                         <td class="pl-2">
                                             {row.bar && (
@@ -607,12 +626,20 @@ const canonical = comparison(
                                                     (+{diff})
                                                 </span>
                                             )}
+                                            {row.beatenByB !== null && (
+                                                <span class="block text-xs font-normal text-ink-muted">
+                                                    {row.beatenByB}%
+                                                </span>
+                                            )}
                                         </td>
                                     </tr>
                                 );
                             })}
                         </tbody>
                     </table>
+                    <p class="mt-2 text-center text-sm text-balance text-ink-muted">
+                        Percentages show how many Pokémon each stat beats.
+                    </p>
                 </section>
                 <p class="min-h-lh text-center font-serif text-xl text-balance italic">
                     {speed.faster && speed.slower && (

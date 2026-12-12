@@ -41,6 +41,12 @@ export function search(pokemon, query) {
     return exact.length > 0 ? exact : matches;
 }
 
+export function percentBeaten(pokemon, stat, value) {
+    const values = Object.values(pokemon).map((p) => p.stats[stat]);
+    const beaten = values.filter((other) => other < value);
+    return Math.floor((beaten.length / values.length) * 100);
+}
+
 export function defences(game, types) {
     const chart = charts[game];
     const multipliers = {};
