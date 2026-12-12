@@ -43,7 +43,7 @@ The game selector and the random button share one row. Each search box sits abov
 
 1. **Pokémon.** Each side shows the Pokémon's artwork, name, Pokédex number, types, and abilities. The hidden ability is marked. Games without abilities leave them out. An empty side shows a blank card of the same size. If several Pokémon match a search, such as Rotom's forms, they are listed inside the blank card.
 2. **Base stat total.** The two totals in large type, such as 540 > 535, so the overall comparison comes first. The sign points to the higher total, in that Pokémon's colour, with the difference above it. On a wide screen, it sits between the two search boxes. Otherwise, it sits above the stat comparison.
-3. **Stat comparison.** One row per base stat, with the label in the middle. Each Pokémon's bar grows from the middle toward its own side, in its own colour. Both sides share one scale, up to 255, the highest base stat. The higher value is bold. The difference sits under the label, with an arrow toward the higher value. Equal values show a muted =. Under each value is the percentage of Pokémon in the chosen game that it beats, rounded down. Ties do not count as beaten. The base stat total follows, with the same rules but no percentage. Labels are short: HP, Atk, Def, SpA, SpD, and Spe, in Fraunces italic. Numbers are in Figtree with tabular figures, since Fraunces' digits vary in width.
+3. **Stat comparison.** One row per base stat, with the label in the middle. Each Pokémon's bar grows from the middle toward its own side, in its own colour. Both sides share one scale, up to 255, the highest base stat. The higher value is bold. The difference sits under the label, with an arrow toward the higher value. Equal values show a muted =. The base stat total follows, with the same rules. Labels are short: HP, Atk, Def, SpA, SpD, and Spe, in Fraunces italic. Numbers are in Figtree with tabular figures, since Fraunces' digits vary in width.
 4. **Speed.** A sentence below the stat comparison says which Pokémon is faster, and by how much, such as "Gyarados is faster than Lapras, by 21." Each name is in its Pokémon's colour. Equal Speed reads "Speed tie at 65."
 
 ### Random pair
@@ -53,13 +53,16 @@ The game selector and the random button share one row. Each search box sits abov
 - A side is never filled at random otherwise.
 - A random pair is kept in the URL like any other comparison, so it can be shared.
 
-### Extras
+### Stat rankings
 
-Optional detail below the main view. Each extra is added one at a time.
+Below the main view, each Pokémon has a box that shows where one of its stats ranks in the chosen game.
 
-- **Defensive coverage.** Each Pokémon's weaknesses, resistances, and immunities. There is one row per multiplier, from 4× to 0×, with the multiplier in the middle. The attacking types sit on each Pokémon's side, as type badges. They follow the chosen game's type chart, since the chart changed between generations. Abilities that change them, such as Levitate, are not counted, and a note says so.
-- **STAB coverage.** Each of a Pokémon's own types, with the types it hits for 2×. Grouping by type shows which STAB covers what, which matters for a Pokémon with two types.
-- Each extra has its own box, with a short title and a one-line description. On a wide screen, the two sit side by side.
+- A menu above the boxes chooses the stat, for both Pokémon at once. The default is Speed, since it often decides who moves first. Games without the chosen stat show Speed instead.
+- The chosen stat is kept in the URL, and when a Pokémon or the game changes.
+- A line says what percentage of Pokémon have a lower value, rounded down. Ties do not count as lower.
+- The list has ten Pokémon: the chosen one, highlighted, and the nine above it. If fewer than nine are above it, lower ones fill the rest.
+- Pokémon with the same value share a rank. The chosen Pokémon is listed first among its ties.
+- On a phone, the two boxes stack.
 
 ## The type chart page
 
@@ -72,7 +75,7 @@ The type chart is at `/types`. It shows every attacking type against every defen
 ## Site-wide
 
 - **Navigation.** Links to each page sit below the header, with the current page underlined.
-- **Shareable link.** The game and both Pokémon are kept in the URL, so a comparison can be shared, bookmarked, or refreshed.
+- **Shareable link.** The game, both Pokémon, and the ranked stat are kept in the URL, so a comparison can be shared, bookmarked, or refreshed.
 - **Credits page.** Every source is credited, with a note that this is a non-commercial fan project.
 - **Not found page.** An address that does not exist shows a short message and a link back to the compare page, with a 404 status.
 
@@ -87,6 +90,7 @@ Not decided yet. Tallgrass may grow from a compare tool into a small team-buildi
 - **Compare.** The home page. Picks between two Pokémon.
 - **Team builder.** Pick up to six Pokémon. The team shows in the header on every page until it is reset.
 - **Team coverage.** A chart below the team builder, with one row per type and one column per team member. The defensive view shows what each type does to each member. The attacking view shows what each member's types do to each type.
+- **Defensive coverage.** Each weakness, resistance, and immunity of a chosen Pokémon, on the type chart page. It was on the compare page, which now focuses on stats.
 - **Pokédex.** Every Pokémon in one table, with sorting and filtering.
 - **Games.** Two quick games that test knowledge of types and stats.
     - **Type game.** Guess how effective an attacking type is against a defender. Easy: one defending type. Medium: two defending types. Hard: a Pokémon, without its types shown.
@@ -100,4 +104,5 @@ These are left out to keep the site small. Each may be reconsidered later.
 - Movesets.
 - Where to catch each Pokémon in each game.
 - Evolution details.
+- STAB coverage. Each of a Pokémon's types is already a row in the type chart.
 - A second stat layout, with labels on the left and one bar per Pokémon. It repeats the stat comparison.

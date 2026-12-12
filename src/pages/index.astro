@@ -5,12 +5,11 @@ import PokemonSearch from "../components/PokemonSearch.astro";
 import TypeBadge from "../components/TypeBadge.astro";
 import games from "../data/games.json";
 import {
-    defences,
     loadGame,
     percentBeaten,
     randomPair,
+    ranking,
     search,
-    superEffective,
 } from "../lib/pokemon.js";
 
 export const prerender = false;
@@ -28,6 +27,9 @@ interface Pokemon {
 
 const pokemon: Record<string, Pokemon> = await loadGame(game.id);
 
+const stats = Object.keys(Object.values(pokemon)[0].stats);
+const stat = stats.find((key) => key === params.get("stat")) ?? "spe";
+
 function comparison(a: string | null, b: string | null) {
     const url = new URL("/", Astro.url);
     if (game.id !== "latest") {
@@ -38,6 +40,9 @@ function comparison(a: string | null, b: string | null) {
     }
     if (b) {
         url.searchParams.set("b", b);
+    }
+    if (stat !== "spe") {
+        url.searchParams.set("stat", stat);
     }
     return url.pathname + url.search;
 }
@@ -76,6 +81,12 @@ function link(side: string, id: string) {
     const url = new URL(Astro.url);
     url.searchParams.set(side, id);
     return `${url.pathname}${url.search}#side-${side}`;
+}
+
+function statLink(key: string) {
+    const url = new URL(Astro.url);
+    url.searchParams.set("stat", key);
+    return `${url.pathname}${url.search}#ranking`;
 }
 
 function matches(side: string, ids: string[]) {
@@ -131,14 +142,14 @@ const sides = [
     },
 ];
 
-const labels: Record<string, string> = {
-    hp: "HP",
-    atk: "Atk",
-    def: "Def",
-    spa: "SpA",
-    spd: "SpD",
-    spc: "Spc",
-    spe: "Spe",
+const labels: Record<string, { short: string; full: string }> = {
+    hp: { short: "HP", full: "HP" },
+    atk: { short: "Atk", full: "Attack" },
+    def: { short: "Def", full: "Defense" },
+    spa: { short: "SpA", full: "Special Attack" },
+    spd: { short: "SpD", full: "Special Defense" },
+    spc: { short: "Spc", full: "Special" },
+    spe: { short: "Spe", full: "Speed" },
 };
 
 function total(p: Pokemon | null) {
@@ -150,27 +161,14 @@ function total(p: Pokemon | null) {
 const bstA = total(a.pokemon);
 const bstB = total(b.pokemon);
 
-function beaten(p: Pokemon | null, key: string) {
-    return p ? percentBeaten(pokemon, key, p.stats[key]) : null;
-}
-
 const rows = [
-    ...Object.keys(Object.values(pokemon)[0].stats).map((key) => ({
-        label: labels[key],
+    ...stats.map((key) => ({
+        label: labels[key].short,
         a: a.pokemon?.stats[key] ?? null,
         b: b.pokemon?.stats[key] ?? null,
-        beatenByA: beaten(a.pokemon, key),
-        beatenByB: beaten(b.pokemon, key),
         bar: true,
     })),
-    {
-        label: "Total",
-        a: bstA,
-        b: bstB,
-        beatenByA: null,
-        beatenByB: null,
-        bar: false,
-    },
+    { label: "Total", a: bstA, b: bstB, bar: false },
 ];
 
 function compare(a: number | null, b: number | null) {
@@ -232,27 +230,7 @@ function width(value: number | null) {
     return `width: ${((value ?? 0) / 255) * 100}%`;
 }
 
-const damage = [
-    { label: "4×", multiplier: 4 },
-    { label: "2×", multiplier: 2 },
-    { label: "½×", multiplier: 0.5 },
-    { label: "¼×", multiplier: 0.25 },
-    { label: "0×", multiplier: 0 },
-];
-
-function taking(p: Pokemon | null, multiplier: number) {
-    if (!p) {
-        return [];
-    }
-    return Object.entries(defences(game.id, p.types))
-        .filter(([, taken]) => taken === multiplier)
-        .map(([type]) => type);
-}
-
-const random =
-    game.id === "latest"
-        ? "/?random#controls"
-        : `/?game=${game.id}&random#controls`;
+const random = `/?game=${game.id}&stat=${stat}&random#controls`;
 const names = [...new Set(Object.keys(pokemon).map((id) => pokemon[id].name))];
 
 const heading =
@@ -281,7 +259,11 @@ const canonical = comparison(
         >
             <GameSelector
                 game={game.id}
-                keep={{ a: params.get("a"), b: params.get("b") }}
+                keep={{
+                    a: params.get("a"),
+                    b: params.get("b"),
+                    stat: params.get("stat"),
+                }}
                 action="#controls"
             />
             <a
@@ -318,6 +300,7 @@ const canonical = comparison(
                             keep={{
                                 game: params.get("game"),
                                 [other]: params.get(other),
+                                stat: params.get("stat"),
                             }}
                             describedby={
                                 note(result) ? `${id}-note` : undefined
@@ -530,11 +513,6 @@ const canonical = comparison(
                                                     (+{diff})
                                                 </span>
                                             )}
-                                            {row.beatenByA !== null && (
-                                                <span class="block text-xs font-normal text-ink-muted">
-                                                    {row.beatenByA}%
-                                                </span>
-                                            )}
                                         </td>
                                         <td class="pl-2">
                                             {row.bar && (
@@ -626,20 +604,12 @@ const canonical = comparison(
                                                     (+{diff})
                                                 </span>
                                             )}
-                                            {row.beatenByB !== null && (
-                                                <span class="block text-xs font-normal text-ink-muted">
-                                                    {row.beatenByB}%
-                                                </span>
-                                            )}
                                         </td>
                                     </tr>
                                 );
                             })}
                         </tbody>
                     </table>
-                    <p class="mt-2 text-center text-sm text-balance text-ink-muted">
-                        Percentages show how many Pokémon each stat beats.
-                    </p>
                 </section>
                 <p class="min-h-lh text-center font-serif text-xl text-balance italic">
                     {speed.faster && speed.slower && (
@@ -657,160 +627,87 @@ const canonical = comparison(
                     {speed.tie !== null && `Speed tie at ${speed.tie}.`}
                 </p>
             </div>
-            <div class="grid gap-4 sm:col-span-2 lg:col-span-3 lg:grid-cols-2">
-                <section
-                    aria-labelledby="defences-title"
-                    class="rounded-3xl border-6 border-ink-muted p-4"
-                >
-                    <h2
-                        id="defences-title"
-                        class="text-center font-serif text-lg italic"
+            <div
+                id="ranking"
+                class="grid scroll-mt-4 gap-4 sm:col-span-2 sm:grid-cols-2 lg:col-span-3"
+            >
+                <ul class="mx-auto flex gap-1 rounded-full border-6 border-ink-muted p-1 sm:col-span-2">
+                    {stats.map((key) => (
+                        <li>
+                            <a
+                                href={statLink(key)}
+                                aria-current={key === stat ? "true" : undefined}
+                                class="block rounded-full px-1.5 py-1 text-sm font-semibold aria-[current=true]:bg-ink-muted aria-[current=true]:text-paper sm:px-4 sm:text-base"
+                            >
+                                {labels[key].short}
+                            </a>
+                        </li>
+                    ))}
+                </ul>
+                {sides.map(({ id, result, border, fill }) => (
+                    <section
+                        aria-labelledby={`ranking-${id}`}
+                        class:list={[
+                            "rounded-3xl border-6 px-2 py-4 md:px-4",
+                            border,
+                        ]}
                     >
-                        Defensive coverage
-                    </h2>
-                    <p class="mb-3 text-center text-sm text-balance text-ink-muted">
-                        How hard each attacking type hits each Pokémon.
-                    </p>
-                    <table class="w-full table-fixed">
-                        <colgroup>
-                            <col />
-                            <col class="w-16" />
-                            <col />
-                        </colgroup>
-                        <thead>
-                            <tr>
-                                <th
-                                    scope="col"
-                                    class="pb-2 text-right align-bottom text-balance"
-                                >
-                                    {a.pokemon?.name ?? "Empty"}
-                                </th>
-                                <td></td>
-                                <th
-                                    scope="col"
-                                    class="pb-2 text-left align-bottom text-balance"
-                                >
-                                    {b.pokemon?.name ?? "Empty"}
-                                </th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            {damage.map((row) => {
-                                const typesA = taking(
-                                    a.pokemon,
-                                    row.multiplier,
-                                );
-                                const typesB = taking(
-                                    b.pokemon,
-                                    row.multiplier,
-                                );
-                                return (
-                                    <tr>
-                                        <td class="py-1.5">
-                                            {typesA.length > 0 ? (
-                                                <div class="flex flex-wrap justify-end gap-1.5">
-                                                    {typesA.map((type) => (
-                                                        <TypeBadge
-                                                            type={type}
-                                                        />
-                                                    ))}
-                                                </div>
-                                            ) : (
-                                                <p class="text-right text-ink-muted">
-                                                    —
-                                                </p>
-                                            )}
-                                        </td>
-                                        <th
-                                            scope="row"
-                                            class="text-center font-serif font-normal italic"
-                                        >
-                                            {row.label}
-                                        </th>
-                                        <td class="py-1.5">
-                                            {typesB.length > 0 ? (
-                                                <div class="flex flex-wrap gap-1.5">
-                                                    {typesB.map((type) => (
-                                                        <TypeBadge
-                                                            type={type}
-                                                        />
-                                                    ))}
-                                                </div>
-                                            ) : (
-                                                <p class="text-ink-muted">—</p>
-                                            )}
-                                        </td>
-                                    </tr>
-                                );
-                            })}
-                        </tbody>
-                    </table>
-                </section>
-                <section
-                    aria-labelledby="stab-title"
-                    class="rounded-3xl border-6 border-ink-muted p-4"
-                >
-                    <h2
-                        id="stab-title"
-                        class="text-center font-serif text-lg italic"
-                    >
-                        STAB coverage
-                    </h2>
-                    <p class="mb-3 text-center text-sm text-balance text-ink-muted">
-                        Which types each Pokémon's STAB hits for 2×.
-                    </p>
-                    <div class="flex flex-col gap-4">
-                        {sides.map(({ result }) => (
-                            <div class="flex flex-col items-center gap-2">
-                                <p class="pb-2 font-semibold text-balance">
-                                    {result.pokemon?.name ?? "Empty"}
-                                </p>
-                                {result.pokemon ? (
-                                    <ul class="flex flex-col items-center gap-2">
-                                        {result.pokemon.types.map((type) => {
-                                            const targets = superEffective(
-                                                game.id,
-                                                type,
-                                            );
-                                            return (
-                                                <li class="flex items-start gap-1.5">
-                                                    <TypeBadge type={type} />
-                                                    <span class="px-1 font-serif leading-7 italic">
-                                                        2×
-                                                    </span>
-                                                    <div class="flex flex-wrap gap-1.5">
-                                                        {targets.length > 0 ? (
-                                                            targets.map(
-                                                                (target) => (
-                                                                    <TypeBadge
-                                                                        type={
-                                                                            target
-                                                                        }
-                                                                    />
-                                                                ),
-                                                            )
-                                                        ) : (
-                                                            <span class="leading-7 text-ink-muted">
-                                                                —
-                                                            </span>
-                                                        )}
-                                                    </div>
-                                                </li>
-                                            );
-                                        })}
-                                    </ul>
-                                ) : (
-                                    <p class="text-ink-muted">—</p>
-                                )}
-                            </div>
-                        ))}
-                    </div>
-                </section>
-                {game.abilities && (
-                    <p class="text-center text-sm text-balance text-ink-muted lg:col-span-2">
-                        Abilities such as Levitate are not currently counted.
-                    </p>
-                )}
+                        <h2
+                            id={`ranking-${id}`}
+                            class="text-center font-serif text-lg text-balance italic"
+                        >
+                            {result.pokemon
+                                ? `${result.pokemon.name}'s ${labels[stat].full}`
+                                : labels[stat].full}
+                        </h2>
+                        <p class="mb-3 text-center text-sm text-balance text-ink-muted">
+                            {result.pokemon
+                                ? `Higher than ${percentBeaten(pokemon, stat, result.pokemon.stats[stat])}% of Pokémon${inGame}.`
+                                : "—"}
+                        </p>
+                        <div class="mx-auto h-138 max-w-95 max-md:text-sm">
+                            {result.pokemon && (
+                                <ol class="flex flex-col gap-2 tabular-nums">
+                                    {ranking(pokemon, stat, result.query).map(
+                                        (listed) => (
+                                            <li
+                                                aria-current={
+                                                    listed.id === result.query
+                                                        ? "true"
+                                                        : undefined
+                                                }
+                                                class:list={[
+                                                    "flex h-12 items-center gap-2 rounded-full pr-4 pl-1",
+                                                    listed.id ===
+                                                        result.query && [
+                                                        fill,
+                                                        "font-semibold text-paper",
+                                                    ],
+                                                ]}
+                                            >
+                                                <span class="w-[4ch] shrink-0 text-right">
+                                                    {listed.rank}
+                                                </span>
+                                                <img
+                                                    src={`/sprites/${listed.id}.webp`}
+                                                    alt=""
+                                                    width="48"
+                                                    height="48"
+                                                    loading="lazy"
+                                                    class="shrink-0"
+                                                />
+                                                <span class="grow leading-tight">
+                                                    {listed.name}
+                                                </span>
+                                                <span>{listed.value}</span>
+                                            </li>
+                                        ),
+                                    )}
+                                </ol>
+                            )}
+                        </div>
+                    </section>
+                ))}
             </div>
         </div>
     </section>

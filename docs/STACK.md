@@ -12,13 +12,13 @@ Built pages are saved as files, such as `credits.html`, with `build.format: "fil
 
 The game selector and search boxes are plain HTML forms. Submitting one updates the URL, so comparisons can be shared without any client-side JavaScript.
 
-A comparison's URL names the game and both Pokémon, such as `/?game=firered-leafgreen&a=electrode&b=jolteon`. The game may be left out for the latest data. A side with no Pokémon in the URL is empty.
+A comparison's URL names the game and both Pokémon, such as `/?game=firered-leafgreen&a=electrode&b=jolteon`. The game may be left out for the latest data. A side with no Pokémon in the URL is empty. The stat menu is a row of links that add `stat`, such as `&stat=atk`. Without it, the rankings show Speed.
 
 The search box is a plain search input. The server matches the name, and if several Pokémon match, the page lists them as links. A `<datalist>` adds suggestions in browsers that support it. Firefox for Android does not show them yet ([bug 1535985](https://bugzilla.mozilla.org/show_bug.cgi?id=1535985)), so the search must work without them.
 
-The bare home page, `/`, gets a random pair. The server picks two Pokémon and redirects to their URL. The random button is a plain link to `/?game=<game>&random`, which does the same within that game.
+The bare home page, `/`, gets a random pair. The server picks two Pokémon and redirects to their URL. The random button is a plain link to `/?game=<game>&random`, which does the same within that game. It also carries the chosen stat.
 
-Links and forms that change part of a comparison end in an anchor, such as `#side-a` or `#controls`. The new page then opens at the part that changed, instead of at the top.
+Links and forms that change part of a comparison end in an anchor, such as `#side-a`, `#controls`, or `#ranking`. The new page then opens at the part that changed, instead of at the top.
 
 ## Tailwind CSS
 

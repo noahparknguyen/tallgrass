@@ -47,6 +47,20 @@ export function percentBeaten(pokemon, stat, value) {
     return Math.floor((beaten.length / values.length) * 100);
 }
 
+export function ranking(pokemon, stat, id) {
+    const value = (name) => pokemon[name].stats[stat];
+    // Sorting keeps ties in order, so the Pokémon goes first to lead its ties.
+    const ids = [id, ...Object.keys(pokemon).filter((other) => other !== id)];
+    ids.sort((x, y) => value(y) - value(x));
+    const start = Math.max(0, ids.indexOf(id) - 9);
+    return ids.slice(start, start + 10).map((listed) => ({
+        id: listed,
+        name: pokemon[listed].name,
+        value: value(listed),
+        rank: ids.findIndex((other) => value(other) === value(listed)) + 1,
+    }));
+}
+
 export function defences(game, types) {
     const chart = charts[game];
     const multipliers = {};
@@ -57,9 +71,4 @@ export function defences(game, types) {
         );
     }
     return multipliers;
-}
-
-export function superEffective(game, type) {
-    const chart = charts[game];
-    return Object.keys(chart).filter((defender) => chart[type][defender] === 2);
 }
