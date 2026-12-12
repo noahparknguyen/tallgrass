@@ -90,6 +90,10 @@ The team page is at `/team`. It holds a team of up to six Pokémon, for one game
     - The last column counts the Pokémon that are weak to each type.
     - A line above the grid lists the types that more of the team is weak to than resists. An immunity counts as resisting.
     - Abilities are not counted, and a note says so.
+- **STAB coverage.** A second grid, the same shape, shows how hard the team's own types hit each type. STAB is the same-type attack bonus. Moves are not considered. For a Pokémon with two types, the better one counts. Here, green is a strong hit and rust is a weak one.
+    - The last column counts the Pokémon that hit each type hard.
+    - A line above the grid lists the types that nobody on the team hits hard.
+- **Layout of the grids.** They sit side by side on a wide screen, with their rows level, and stack on smaller screens.
 - **Shareable.** The game and the team are kept in the URL.
 - **Sizes.** The slots are in one row on a wide screen, three to a row on a tablet, and two to a row on a phone.
 
@@ -110,7 +114,6 @@ Not decided yet. Tallgrass may grow from a compare tool into a small team-buildi
 
 - **Compare.** The home page. Picks between two Pokémon.
 - **Team banner.** The sprites of the team stand in the header on every page, until the team is cleared.
-- **STAB coverage.** A second grid on the team page, which shows how hard the team's own types hit each type.
 - **Pokédex.** Every Pokémon in one table, with sorting and filtering.
 - **Games.** Two quick games that test knowledge of types and stats.
     - **Type game.** Guess how effective an attacking type is against a defender. Easy: one defending type. Medium: two defending types. Hard: a Pokémon, without its types shown.
@@ -124,5 +127,5 @@ These are left out to keep the site small. Each may be reconsidered later.
 - Movesets.
 - Where to catch each Pokémon in each game.
 - Evolution details.
-- STAB coverage. Each of a Pokémon's types is already a row in the type chart.
+- STAB coverage for one Pokémon on the type chart page. Each of its types is already a row in the chart.
 - A second stat layout, with labels on the left and one bar per Pokémon. It repeats the stat comparison.
