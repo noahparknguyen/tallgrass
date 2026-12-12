@@ -296,7 +296,7 @@ const canonical = comparison(
                                         alt=""
                                         width="475"
                                         height="475"
-                                        class="row-span-3 aspect-square w-24 sm:w-full sm:max-w-56"
+                                        class="row-span-4 aspect-square w-24 sm:w-full sm:max-w-56"
                                     />
                                     <div>
                                         <p class="text-ink-muted tabular-nums">
@@ -328,6 +328,15 @@ const canonical = comparison(
                                             )}
                                         </ul>
                                     )}
+                                    <a
+                                        href={`/types?game=${game.id}&pokemon=${result.query}#side-pokemon`}
+                                        class="justify-self-start text-sm font-semibold underline underline-offset-3"
+                                    >
+                                        Type matchups{" "}
+                                        <span class="sr-only">
+                                            of {result.pokemon.name}
+                                        </span>
+                                    </a>
                                     {result.pokemon.forms.length > 1 && (
                                         <ul class="col-span-2 flex flex-wrap gap-2 sm:mt-auto sm:justify-center">
                                             {result.pokemon.forms.map(
