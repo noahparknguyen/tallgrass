@@ -52,4 +52,5 @@ Pokémon and Pokémon character names are trademarks of Nintendo. This is a non-
 - **[Adding a link at the top of each page that goes directly to the main content area](https://www.w3.org/WAI/WCAG22/Techniques/general/G1)** from the W3C. The "Skip to content" link.
 - **[Content Security Policy](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CSP)** on MDN, and **[Headers](https://developers.cloudflare.com/workers/static-assets/headers/)** from Cloudflare. The security headers.
 - **[Qualify your outbound links to Google](https://developers.google.com/search/docs/crawling-indexing/qualify-outbound-links)** from Google. Keeping crawlers off the random button with `robots.txt`.
+- **[Optimize Cumulative Layout Shift](https://web.dev/articles/optimize-cls)** on web.dev. Loading the fonts without moving the page.
 - **[Customizing your repository's social media preview](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/customizing-your-repositorys-social-media-preview)** from GitHub. The size of the GitHub preview.

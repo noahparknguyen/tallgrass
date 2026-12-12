@@ -24,6 +24,7 @@ export default defineConfig({
             weights: ["400 700"],
             styles: ["normal", "italic"],
             subsets: ["latin"],
+            display: "optional",
             fallbacks: ["serif"],
         },
         {
@@ -33,6 +34,7 @@ export default defineConfig({
             weights: ["400 600"],
             styles: ["normal"],
             subsets: ["latin"],
+            display: "optional",
             fallbacks: ["sans-serif"],
         },
     ],
