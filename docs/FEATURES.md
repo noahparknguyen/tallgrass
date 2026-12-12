@@ -4,7 +4,7 @@ The plan for what Tallgrass does, and what it leaves out.
 
 ## Goal
 
-Tallgrass compares two Pokémon side by side. It shows the exact difference in every stat, so a player can choose between two Pokémon that fill the same role on their team.
+Tallgrass is a small set of tools for Pokémon playthroughs. The main one compares two Pokémon side by side. It shows the exact difference in every stat, so a player can choose between two Pokémon that fill the same role on their team.
 
 ## The compare page
 
@@ -35,7 +35,7 @@ A form is listed only if its stats, types, or abilities differ from every other 
 
 The answer, as high on the page as possible. On a wide screen, it fits without scrolling. Never more than two Pokémon: more adds clutter without helping the decision.
 
-The game selector and the random button share one row. Each search box sits above its Pokémon.
+Each search box sits above its Pokémon.
 
 - **Wide screen:** the stat comparison sits between the two Pokémon.
 - **Tablet:** the Pokémon sit side by side, with the stat comparison below.
@@ -54,7 +54,7 @@ The game selector and the random button share one row. Each search box sits abov
 
 ### Random pair
 
-- A random button shows a new random pair in the same game.
+- The random button shows a new random pair in the same game.
 - A side is never filled at random otherwise.
 - A random pair is kept in the URL like any other comparison, so it can be shared.
 
@@ -75,6 +75,7 @@ The type chart is at `/types`. It shows every attacking type against every defen
 
 - **Game selector.** The same one as on the compare page, since the chart changed between generations. Only the types in the chosen game are shown. The game and the chosen Pokémon are kept in the URL.
 - **Defensive coverage.** The weaknesses, resistances, and immunities of one Pokémon, above the chart. A search box, the same as on the compare page, chooses it. There is one row per multiplier, from 4× to 0×. Before a Pokémon is chosen, the card is blank and each row shows a dash. Abilities that change matchups, such as Levitate, are not counted, and a note says so.
+- **Random.** The random button chooses a Pokémon in the same game.
 - **Chart.** Attacking types run down the side, and defending types run across the top. Each cell shows 2, ½, or 0 on a filled colour. Normal damage is left blank, so the cells that matter stand out. A rounded frame surrounds the grid and the defending types. The attacking types sit outside it.
 - **Phone.** The chart scrolls sideways, with the attacking types fixed on the left. The scrollbar is hidden on touch screens, where swiping replaces it. On wider screens, the whole chart fits.
 
@@ -85,7 +86,8 @@ The team page is at `/team`. It holds a team of up to six Pokémon, for one game
 - **Game selector.** The same one as on the compare page. Pokémon that are not in the new game are left out, and a note in the next empty slot names them. Switching back brings them back, as long as the team has not changed.
 - **Slots.** There are six. Each chosen Pokémon has a small card with its artwork, name, types, and stats, and a button to remove it. The same Pokémon can be added more than once.
 - **Adding.** The next empty slot has a search box, so the team fills in order. If several Pokémon match, they are listed inside the slot.
-- **Clear team.** Empties every slot and keeps the game.
+- **Random.** The random button fills the six slots with different Pokémon in the same game. It replaces the saved team.
+- **Clear team.** A link below the slots empties every slot and keeps the game. It is hidden when the team is empty.
 - **Defensive coverage.** Below the slots, a grid shows how hard each attacking type hits the team. It has one row per type and one column per slot. Weaknesses are rust, and resistances are green. Normal damage is left blank, the same as on the type chart.
     - The last column counts the Pokémon that are weak to each type.
     - A line above the grid lists the types that more of the team is weak to than resists. An immunity counts as resisting.
@@ -96,17 +98,23 @@ The team page is at `/team`. It holds a team of up to six Pokémon, for one game
 - **Layout of the grids.** They sit side by side on a wide screen, with their rows level, and stack on smaller screens.
 - **Shareable.** The game and the team are kept in the URL.
 - **Saved team.** The Team link opens the last team, with its game. It is forgotten when the browser closes, the same as the last matchup. A bookmark keeps a team for longer.
-    - A team is saved when it changes: adding, removing, clearing, or switching its game.
+    - A team is saved when it changes: adding, removing, clearing, switching its game, or picking a random one.
     - Opening a shared link does not replace the saved team. Adding to a shared team, or removing from it, makes it the saved one.
 - **Sizes.** The slots are in one row on a wide screen, three to a row on a tablet, and two to a row on a phone.
 
 ## Site-wide
 
+- **Top row.** Every tool has the same row at the top: the game selector, Go, and a random button.
+- **Border colours.** Each colour has one meaning, so a new page follows the same rule.
+    - Pokémon take turns: green first, then rust. A box about one Pokémon uses that Pokémon's colour, and so does its search box.
+    - The game selector is green, and buttons are rust.
+    - Gray is for a box that is not about one Pokémon, such as the stat comparison, the team's grids, and the type chart.
+    - The empty team slots after the next one are pale.
 - **Team banner.** The sprites of the saved team stand on the grass in the header, on every page. They fill up as the team does, and a click opens the team page. They are at double size, or at their own size on a phone, where they overlap.
 - **Navigation.** Links to each page sit below the header, with the current page underlined. A "Skip to content" link appears when reached with the keyboard.
 - **Shareable link.** The game, both Pokémon, and the ranked stat are kept in the URL, so a comparison can be shared, bookmarked, or refreshed.
 - **Credits page.** Every source is credited, with a note that this is a non-commercial fan project.
-- **Not found page.** An address that does not exist shows a short message and a link back to the compare page, with a 404 status.
+- **Not found page.** An address that does not exist shows a heading and a link back to the compare page, with a 404 status.
 
 ## Data
 
@@ -114,9 +122,8 @@ A script downloads the data and images from [PokéAPI](https://pokeapi.co/) ahea
 
 ## Ideas under discussion
 
-Not decided yet. Tallgrass may grow from a compare tool into a small team-building kit. The team is the thread that connects the pages.
+Not decided yet.
 
-- **Compare.** The home page. Picks between two Pokémon.
 - **Pokédex.** Every Pokémon in one table, with sorting and filtering.
 - **Games.** Two quick games that test knowledge of types and stats.
     - **Type game.** Guess how effective an attacking type is against a defender. Easy: one defending type. Medium: two defending types. Hard: a Pokémon, without its types shown.

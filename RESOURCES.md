@@ -45,6 +45,7 @@ Pokémon and Pokémon character names are trademarks of Nintendo. This is a non-
 - **[Under-Engineered Responsive Tables](https://adrianroselli.com/2020/11/under-engineered-responsive-tables.html)** and **[Fixed Table Headers](https://adrianroselli.com/2020/01/fixed-table-headers.html)** by Adrian Roselli. The type chart's sideways scrolling, and its fixed column of attacking types.
 - **[Building a media scroller component](https://web.dev/articles/building/a-media-scroller-component)** on web.dev. The type chart scrolling right to the edge of its frame.
 - **[scrollbar-width](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/scrollbar-width)** on MDN. Hiding the type chart's scrollbar only on touch screens.
+- **[Subgrid](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Grid_layout/Subgrid)** on MDN. Keeping the rows of the team page's two grids level.
 - **[sharp](https://github.com/lovell/sharp)** by Lovell Fuller ([Apache-2.0](https://github.com/lovell/sharp/blob/main/LICENSE)). Converts the images to WebP, and renders the favicon's PNG and ICO files.
 - **[How to Favicon in 2026](https://evilmartians.com/chronicles/how-to-favicon-in-2021-six-files-that-fit-most-needs)** by Andrey Sitnik at Evil Martians. The three favicon files and their link tags.
 - **[fontTools](https://github.com/fonttools/fonttools)** by Just van Rossum and the fontTools contributors ([MIT](https://github.com/fonttools/fonttools/blob/main/LICENSE)). Turned Fraunces' T into the favicon's path.

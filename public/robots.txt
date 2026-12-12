@@ -1,3 +1,3 @@
-# Each visit to the random button opens a new pair, so a crawler could follow it forever.
+# Each visit to the random button leads somewhere new, so a crawler could follow it forever.
 User-agent: *
 Disallow: /*random

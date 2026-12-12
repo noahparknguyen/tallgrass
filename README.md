@@ -1,8 +1,8 @@
 # Tallgrass
 
-A site to compare two Pokémon's stats against each other. Try it at **[tallgrass.noahpn.dev](https://tallgrass.noahpn.dev)**.
+A small set of tools for Pokémon playthroughs. Try it at **[tallgrass.noahpn.dev](https://tallgrass.noahpn.dev)**.
 
-![Jolteon and Magneton compared in FireRed and LeafGreen, with the base stat totals and each stat side by side.](.github/screenshot.png)
+![Jolteon and Magneton compared in FireRed and LeafGreen, with the base stat totals and each stat side by side. A team of six stands in the header.](.github/screenshot.png)
 
 I was replaying the mainline Pokémon games in order, and I'd encounter the same problem over and over again: deciding between Pokémon that played similar roles on my team. In FireRed, it was Jolteon or Magneton. A lot of the other comparison tools out there have strange UIs that are hard to parse, or are packed with features I just don't need.
 
@@ -14,7 +14,7 @@ I was replaying the mainline Pokémon games in order, and I'd encounter the same
 - **Forms:** switch between a Pokémon's forms, such as Mega Evolutions and regional forms.
 - **Type chart:** every type against every type in the chosen game, and the defensive coverage of any Pokémon.
 - **Team:** up to six Pokémon, with the types they are weak to and the types they do not cover. Their sprites stand in the header on every page.
-- **Random:** a random pair, for browsing.
+- **Random:** a random pair, Pokémon, or team.
 - **Shareable links:** every comparison, type chart, and team has its own address.
 
 ## How it works
