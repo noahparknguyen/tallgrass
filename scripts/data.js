@@ -335,6 +335,7 @@ for (const folder of ["public/artwork", "public/sprites"]) {
     await mkdir(folder, { recursive: true });
 }
 
+const gaps = {};
 console.log(`Images: ${kept.length * 2}`);
 for (const p of kept) {
     const artwork = await download(
@@ -354,7 +355,18 @@ for (const p of kept) {
         await sharp(sprite)
             .webp({ lossless: true })
             .toFile(`public/sprites/${p.name}.webp`);
+
+        // The empty rows below the Pokémon, so the header can stand it on the grass.
+        const { data, info } = await sharp(sprite)
+            .ensureAlpha()
+            .raw()
+            .toBuffer({ resolveWithObject: true });
+        const last = data.findLastIndex((value, i) => i % 4 === 3 && value > 0);
+        const row = Math.floor(last / 4 / info.width);
+        gaps[p.name] = info.height - 1 - row;
     }
 }
+
+await writeFile("src/data/sprites.json", JSON.stringify(gaps, null, 4) + "\n");
 
 console.log("Done.");

@@ -102,6 +102,7 @@ The team page is at `/team`. It holds a team of up to six Pokémon, for one game
 
 ## Site-wide
 
+- **Team banner.** The sprites of the saved team stand on the grass in the header, on every page. They fill up as the team does, and a click opens the team page. They are at double size, or at their own size on a phone, where they overlap.
 - **Navigation.** Links to each page sit below the header, with the current page underlined. A "Skip to content" link appears when reached with the keyboard.
 - **Shareable link.** The game, both Pokémon, and the ranked stat are kept in the URL, so a comparison can be shared, bookmarked, or refreshed.
 - **Credits page.** Every source is credited, with a note that this is a non-commercial fan project.
@@ -116,7 +117,6 @@ A script downloads the data and images from [PokéAPI](https://pokeapi.co/) ahea
 Not decided yet. Tallgrass may grow from a compare tool into a small team-building kit. The team is the thread that connects the pages.
 
 - **Compare.** The home page. Picks between two Pokémon.
-- **Team banner.** The sprites of the team stand in the header on every page, until the team is cleared.
 - **Pokédex.** Every Pokémon in one table, with sorting and filtering.
 - **Games.** Two quick games that test knowledge of types and stats.
     - **Type game.** Guess how effective an attacking type is against a defender. Easy: one defending type. Medium: two defending types. Hard: a Pokémon, without its types shown.

@@ -17,6 +17,7 @@ src/data/
     games.json              hand-written: the list of games
     pokemon/latest.json     generated: one file per game
     types.json              generated: the type chart for each game
+    sprites.json            generated: the empty space below each sprite
     pokemon/red-blue.json
 public/
     artwork/blastoise-mega.webp
@@ -111,6 +112,8 @@ Each Pokémon and form has two images, shared by every game:
 
 - **Artwork:** PokéAPI's official artwork, converted to WebP at its original size.
 - **Sprite:** PokéAPI's default sprite, converted to lossless WebP. The site displays it with `image-rendering: pixelated`, so it stays sharp when scaled up.
+
+Sprites have different amounts of empty space below the Pokémon. `src/data/sprites.json` holds the number of empty pixel rows for each one, so the header can stand every Pokémon on the grass.
 
 Images are downloaded from PokéAPI's [sprites repository](https://github.com/PokeAPI/sprites) on GitHub, using the URLs in each Pokémon's data. They are converted with [sharp](https://sharp.pixelplumbing.com/): artwork at sharp's default WebP quality, sprites lossless.
 
