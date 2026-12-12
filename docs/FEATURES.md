@@ -76,7 +76,7 @@ The type chart is at `/types`. It shows every attacking type against every defen
 - **Game selector.** The same one as on the compare page, since the chart changed between generations. Only the types in the chosen game are shown. The game and the chosen Pokémon are kept in the URL.
 - **Defensive coverage.** The weaknesses, resistances, and immunities of one Pokémon, above the chart. A search box, the same as on the compare page, chooses it. There is one row per multiplier, from 4× to 0×. Before a Pokémon is chosen, the card is blank and each row shows a dash. Abilities that change matchups, such as Levitate, are not counted, and a note says so.
 - **Chart.** Attacking types run down the side, and defending types run across the top. Each cell shows 2, ½, or 0 on a filled colour. Normal damage is left blank, so the cells that matter stand out. A rounded frame surrounds the grid and the defending types. The attacking types sit outside it.
-- **Phone.** The chart scrolls sideways, with the attacking types fixed on the left.
+- **Phone.** The chart scrolls sideways, with the attacking types fixed on the left. The scrollbar is hidden on touch screens, where swiping replaces it. On wider screens, the whole chart fits.
 
 ## Site-wide
 
