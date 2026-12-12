@@ -161,14 +161,10 @@ if (result.pokemon) {
             >
                 <h2
                     id="coverage-title"
-                    class="text-center font-serif text-lg italic"
+                    class="mb-3 text-center font-serif text-lg italic"
                 >
                     Defensive coverage
                 </h2>
-                <p class="mb-3 text-center text-sm text-balance text-ink-muted">
-                    How hard each attacking type hits{" "}
-                    {result.pokemon?.name ?? "a Pokémon"}.
-                </p>
                 <table class="w-full table-fixed">
                     <tbody>
                         {damage.map((row) => (
