@@ -6,8 +6,8 @@ import PokemonSearch from "../components/PokemonSearch.astro";
 import SearchPrompt from "../components/SearchPrompt.astro";
 import TypeBadge from "../components/TypeBadge.astro";
 import games from "../data/games.json";
-import types from "../data/types.json";
 import {
+    charts,
     defences,
     findPokemon,
     listMatches,
@@ -19,24 +19,14 @@ import {
 const params = Astro.url.searchParams;
 const game = games.find((g) => g.id === params.get("game")) ?? games[0];
 
-interface Pokemon {
-    name: string;
-    types: string[];
-}
+const pokemon = await loadGame(game.id);
 
-interface Result {
-    query: string;
-    pokemon: Pokemon | null;
-    ids: string[];
-}
-
-const pokemon: Record<string, Pokemon> = await loadGame(game.id);
 if (params.has("random")) {
     const [id] = pickRandom(pokemon, 1);
     return Astro.redirect(`/types?game=${game.id}&pokemon=${id}`);
 }
 
-const result: Result = findPokemon(pokemon, params.get("pokemon"));
+const result = findPokemon(pokemon, params.get("pokemon"));
 
 function link(id: string) {
     const url = new URL(Astro.url);
@@ -48,7 +38,6 @@ if (result.ids.length === 1) {
     return Astro.redirect(link(result.ids[0]));
 }
 
-const charts: Record<string, Record<string, Record<string, number>>> = types;
 const chart = charts[game.id];
 const names = Object.keys(chart);
 

@@ -15,20 +15,13 @@ import {
     ranking,
     searchNote,
     statNames,
+    type Pokemon,
 } from "../lib/pokemon.js";
 
 const params = Astro.url.searchParams;
 const game = games.find((g) => g.id === params.get("game")) ?? games[0];
-interface Pokemon {
-    name: string;
-    dex: number;
-    types: string[];
-    abilities: { name: string; hidden: boolean }[];
-    stats: Record<string, number>;
-    forms: string[];
-}
 
-const pokemon: Record<string, Pokemon> = await loadGame(game.id);
+const pokemon = await loadGame(game.id);
 
 const stats = Object.keys(Object.values(pokemon)[0].stats);
 const stat = stats.find((key) => key === params.get("stat")) ?? "spe";
@@ -64,14 +57,8 @@ if (params.has("random")) {
     return Astro.redirect(comparison(randomA, randomB));
 }
 
-interface Result {
-    query: string;
-    pokemon: Pokemon | null;
-    ids: string[];
-}
-
-const a: Result = findPokemon(pokemon, params.get("a"));
-const b: Result = findPokemon(pokemon, params.get("b"));
+const a = findPokemon(pokemon, params.get("a"));
+const b = findPokemon(pokemon, params.get("b"));
 
 if (a.ids.length === 1 || b.ids.length === 1) {
     const url = new URL(Astro.url);

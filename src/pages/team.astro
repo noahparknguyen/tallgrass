@@ -6,8 +6,8 @@ import PokemonSearch from "../components/PokemonSearch.astro";
 import SearchPrompt from "../components/SearchPrompt.astro";
 import TypeBadge from "../components/TypeBadge.astro";
 import games from "../data/games.json";
-import types from "../data/types.json";
 import {
+    charts,
     defences,
     findPokemon,
     listMatches,
@@ -28,19 +28,7 @@ const params = Astro.url.searchParams;
 const game = games.find((g) => g.id === params.get("game")) ?? games[0];
 const inGame = game.id === "latest" ? "" : ` in ${game.name}`;
 
-interface Pokemon {
-    name: string;
-    types: string[];
-    stats: Record<string, number>;
-}
-
-interface Result {
-    query: string;
-    pokemon: Pokemon | null;
-    ids: string[];
-}
-
-const pokemon: Record<string, Pokemon> = await loadGame(game.id);
+const pokemon = await loadGame(game.id);
 
 const slots = 6;
 const listed = (params.get("team") ?? "").split("_").slice(0, slots);
@@ -70,7 +58,7 @@ function change(ids: string[]) {
     return Astro.redirect(`${address(ids)}#next`);
 }
 
-const result: Result = findPokemon(pokemon, params.get("add"));
+const result = findPokemon(pokemon, params.get("add"));
 const found = result.pokemon ? [result.query] : result.ids;
 
 if (found.length === 1 && team.length < slots) {
@@ -78,8 +66,8 @@ if (found.length === 1 && team.length < slots) {
 }
 
 if (params.has("remove")) {
-    const removed = Number(params.get("remove"));
-    return change(team.filter((_, index) => index !== removed));
+    const removed = params.get("remove");
+    return change(team.filter((_, index) => String(index) !== removed));
 }
 
 if (params.has("random")) {
@@ -98,20 +86,21 @@ if (params.has("save")) {
 }
 
 async function missingNote() {
+    const missing = listed.filter((id) => id !== "" && !team.includes(id));
+    if (missing.length === 0) {
+        return null;
+    }
     // The latest data has every Pokémon, so it can name the ones this game lacks.
-    const all: Record<string, Pokemon> = await loadGame("latest");
-    const names = listed
-        .filter((id) => !team.includes(id) && Object.hasOwn(all, id))
+    const all = await loadGame("latest");
+    const names = missing
+        .filter((id) => Object.hasOwn(all, id))
         .map((id) => all[id].name);
     return names.length > 0 ? `Not${inGame}: ${names.join(", ")}.` : null;
 }
 
 const note =
-    result.query === ""
-        ? await missingNote()
-        : (searchNote(result, inGame) as string | null);
+    result.query === "" ? await missingNote() : searchNote(result, inGame);
 
-const charts: Record<string, Record<string, Record<string, number>>> = types;
 const chart = charts[game.id];
 const typeNames = Object.keys(chart);
 

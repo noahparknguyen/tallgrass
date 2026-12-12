@@ -1,4 +1,17 @@
-import charts from "../data/types.json";
+import types from "../data/types.json";
+
+/**
+ * @typedef {object} Pokemon
+ * @property {string} name
+ * @property {number} dex
+ * @property {string[]} types
+ * @property {{ name: string, hidden: boolean }[]} abilities
+ * @property {Record<string, number>} stats
+ * @property {string[]} forms
+ */
+
+/** @type {Record<string, Record<string, Record<string, number>>>} */
+export const charts = types;
 
 /** @type {Record<string, { short: string, full: string }>} */
 export const statNames = {
@@ -13,6 +26,7 @@ export const statNames = {
 
 const files = import.meta.glob("../data/pokemon/*.json");
 
+/** @returns {Promise<Record<string, Pokemon>>} */
 export async function loadGame(id) {
     const load = files[`../data/pokemon/${id}.json`];
     return (await load()).default;
@@ -48,6 +62,7 @@ function search(pokemon, query) {
     return exact.length > 0 ? exact : matches;
 }
 
+/** @returns {{ query: string, pokemon: Pokemon | null, ids: string[] }} */
 export function findPokemon(pokemon, text) {
     const query = text?.trim() ?? "";
     if (Object.hasOwn(pokemon, query)) {
