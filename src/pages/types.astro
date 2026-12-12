@@ -77,6 +77,10 @@ const heading = result.pokemon
     ? `${result.pokemon.name} type matchups${inGame}`
     : title;
 
+const description = result.pokemon
+    ? `How hard each attacking type hits ${result.pokemon.name}${inGame}.`
+    : "How effective each attacking type is against each defending type.";
+
 const canonical = new URL("/types", Astro.url);
 if (game.id !== "latest") {
     canonical.searchParams.set("game", game.id);
@@ -88,7 +92,7 @@ if (result.pokemon) {
 
 <Layout
     title={`${heading} · Tallgrass`}
-    description="How effective each attacking type is against each defending type."
+    description={description}
     canonical={canonical.pathname + canonical.search}
 >
     <h1 class="sr-only">{heading}</h1>
