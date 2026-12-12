@@ -427,7 +427,7 @@ const canonical = comparison(
                             summary.colour,
                         ]}
                     >
-                        <span class="-mb-1.5 h-4 text-xs font-semibold">
+                        <span class="relative -mb-1.5 h-4 text-xs font-semibold">
                             {bst.winner && bst.diff}
                         </span>
                         <span class="leading-none font-semibold">
@@ -506,7 +506,7 @@ const canonical = comparison(
                                             {row.bar && (
                                                 <div
                                                     aria-hidden="true"
-                                                    class="flex h-3 justify-end rounded-full bg-paper-deep"
+                                                    class="flex h-3 justify-end rounded-full bg-paper-deep forced-color-adjust-none"
                                                 >
                                                     {row.a !== null && (
                                                         <div
@@ -566,7 +566,7 @@ const canonical = comparison(
                                             {row.bar && (
                                                 <div
                                                     aria-hidden="true"
-                                                    class="flex h-3 rounded-full bg-paper-deep"
+                                                    class="flex h-3 rounded-full bg-paper-deep forced-color-adjust-none"
                                                 >
                                                     {row.b !== null && (
                                                         <div
