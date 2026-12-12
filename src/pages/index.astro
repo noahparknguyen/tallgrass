@@ -327,6 +327,15 @@ const canonical = comparison(
                                             <TypeBadge type={type} />
                                         ))}
                                     </div>
+                                    <a
+                                        href={`/types?game=${game.id}&pokemon=${result.query}#side-pokemon`}
+                                        class="justify-self-start text-sm font-semibold underline underline-offset-3"
+                                    >
+                                        Type matchups{" "}
+                                        <span class="sr-only">
+                                            of {result.pokemon.name}
+                                        </span>
+                                    </a>
                                     {result.pokemon.abilities.length > 0 && (
                                         <ul class="flex flex-wrap gap-x-3 text-sm sm:flex-col sm:justify-center lg:flex-row">
                                             {result.pokemon.abilities.map(
@@ -344,15 +353,6 @@ const canonical = comparison(
                                             )}
                                         </ul>
                                     )}
-                                    <a
-                                        href={`/types?game=${game.id}&pokemon=${result.query}#side-pokemon`}
-                                        class="justify-self-start text-sm font-semibold underline underline-offset-3"
-                                    >
-                                        Type matchups{" "}
-                                        <span class="sr-only">
-                                            of {result.pokemon.name}
-                                        </span>
-                                    </a>
                                     {result.pokemon.forms.length > 1 && (
                                         <ul class="col-span-2 flex flex-wrap gap-2 sm:mt-auto sm:justify-center">
                                             {result.pokemon.forms.map(
