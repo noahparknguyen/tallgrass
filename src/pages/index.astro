@@ -5,11 +5,13 @@ import PokemonSearch from "../components/PokemonSearch.astro";
 import TypeBadge from "../components/TypeBadge.astro";
 import games from "../data/games.json";
 import {
+    findPokemon,
+    listMatches,
     loadGame,
     percentBeaten,
     randomPair,
     ranking,
-    search,
+    searchNote,
 } from "../lib/pokemon.js";
 
 export const prerender = false;
@@ -52,16 +54,14 @@ if (Astro.url.search === "" || params.has("random")) {
     return Astro.redirect(comparison(randomA, randomB));
 }
 
-function resolve(side: string) {
-    const query = params.get(side)?.trim() ?? "";
-    if (Object.hasOwn(pokemon, query)) {
-        return { query, pokemon: pokemon[query], ids: [] };
-    }
-    return { query, pokemon: null, ids: search(pokemon, query) };
+interface Result {
+    query: string;
+    pokemon: Pokemon | null;
+    ids: string[];
 }
 
-const a = resolve("a");
-const b = resolve("b");
+const a: Result = findPokemon(pokemon, params.get("a"));
+const b: Result = findPokemon(pokemon, params.get("b"));
 
 if (a.ids.length === 1 || b.ids.length === 1) {
     const url = new URL(Astro.url);
@@ -75,7 +75,6 @@ if (a.ids.length === 1 || b.ids.length === 1) {
 }
 
 const inGame = game.id === "latest" ? "" : ` in ${game.name}`;
-const limit = 10;
 
 function link(side: string, id: string) {
     const url = new URL(Astro.url);
@@ -87,33 +86,6 @@ function statLink(key: string) {
     const url = new URL(Astro.url);
     url.searchParams.set("stat", key);
     return `${url.pathname}${url.search}#ranking`;
-}
-
-function matches(side: string, ids: string[]) {
-    const names = ids.map((id) => pokemon[id].name);
-    return ids.slice(0, limit).map((id) => {
-        const name = pokemon[id].name;
-        return {
-            name:
-                names.indexOf(name) === names.lastIndexOf(name)
-                    ? name
-                    : `${name} (${id})`,
-            href: link(side, id),
-        };
-    });
-}
-
-function note(result: typeof a) {
-    if (result.pokemon || result.query === "") {
-        return null;
-    }
-    if (result.ids.length === 0) {
-        return `No match for “${result.query}”${inGame}.`;
-    }
-    if (result.ids.length > limit) {
-        return `${result.ids.length} matches. Type more to narrow them down.`;
-    }
-    return null;
 }
 
 const sides = [
@@ -303,7 +275,9 @@ const canonical = comparison(
                                 stat: params.get("stat"),
                             }}
                             describedby={
-                                note(result) ? `${id}-note` : undefined
+                                searchNote(result, inGame)
+                                    ? `${id}-note`
+                                    : undefined
                             }
                             colour={colour}
                             class={searchPlace}
@@ -392,18 +366,18 @@ const canonical = comparison(
                                 <div class="col-span-2 flex min-h-40 w-full grow flex-col items-center justify-center gap-2 text-center">
                                     <h2 class="sr-only">{label}</h2>
                                     <p id={`${id}-note`} class="text-ink-muted">
-                                        {note(result) ??
+                                        {searchNote(result, inGame) ??
                                             (result.ids.length > 0
                                                 ? "Pick one:"
                                                 : "Search for a Pokémon.")}
                                     </p>
                                     {result.ids.length > 0 && (
                                         <ul class="flex flex-wrap justify-center gap-x-4 gap-y-1">
-                                            {matches(id, result.ids).map(
-                                                (match) => (
+                                            {listMatches(pokemon, result.ids).map(
+                                                (match: { id: string; name: string }) => (
                                                     <li>
                                                         <a
-                                                            href={match.href}
+                                                            href={link(id, match.id)}
                                                             class="font-semibold underline underline-offset-3"
                                                         >
                                                             {match.name}

@@ -28,7 +28,7 @@ function simplify(text) {
         .toLowerCase();
 }
 
-export function search(pokemon, query) {
+function search(pokemon, query) {
     const wanted = simplify(query);
     if (wanted === "") {
         return [];
@@ -39,6 +39,38 @@ export function search(pokemon, query) {
     );
     const exact = matches.filter((id) => keys(id).includes(wanted));
     return exact.length > 0 ? exact : matches;
+}
+
+export function findPokemon(pokemon, text) {
+    const query = text?.trim() ?? "";
+    if (Object.hasOwn(pokemon, query)) {
+        return { query, pokemon: pokemon[query], ids: [] };
+    }
+    return { query, pokemon: null, ids: search(pokemon, query) };
+}
+
+const matchLimit = 10;
+
+export function listMatches(pokemon, ids) {
+    const names = ids.map((id) => pokemon[id].name);
+    return ids.slice(0, matchLimit).map((id) => {
+        const name = pokemon[id].name;
+        const unique = names.indexOf(name) === names.lastIndexOf(name);
+        return { id, name: unique ? name : `${name} (${id})` };
+    });
+}
+
+export function searchNote(result, inGame) {
+    if (result.pokemon || result.query === "") {
+        return null;
+    }
+    if (result.ids.length === 0) {
+        return `No match for “${result.query}”${inGame}.`;
+    }
+    if (result.ids.length > matchLimit) {
+        return `${result.ids.length} matches. Type more to narrow them down.`;
+    }
+    return null;
 }
 
 export function percentBeaten(pokemon, stat, value) {
