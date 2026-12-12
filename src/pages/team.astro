@@ -1,0 +1,199 @@
+---
+import Layout from "../layouts/Layout.astro";
+import GameSelector from "../components/GameSelector.astro";
+import PokemonSearch from "../components/PokemonSearch.astro";
+import SearchPrompt from "../components/SearchPrompt.astro";
+import TypeBadge from "../components/TypeBadge.astro";
+import games from "../data/games.json";
+import {
+    findPokemon,
+    listMatches,
+    loadGame,
+    searchNote,
+    statNames,
+} from "../lib/pokemon.js";
+
+export const prerender = false;
+
+const params = Astro.url.searchParams;
+const game = games.find((g) => g.id === params.get("game")) ?? games[0];
+const inGame = game.id === "latest" ? "" : ` in ${game.name}`;
+
+interface Pokemon {
+    name: string;
+    types: string[];
+    stats: Record<string, number>;
+}
+
+interface Result {
+    query: string;
+    pokemon: Pokemon | null;
+    ids: string[];
+}
+
+const pokemon: Record<string, Pokemon> = await loadGame(game.id);
+
+const slots = 6;
+const listed = (params.get("team") ?? "").split("_").slice(0, slots);
+const team = listed.filter((id) => Object.hasOwn(pokemon, id));
+
+function link(ids: string[]) {
+    const url = new URL("/team", Astro.url);
+    url.searchParams.set("game", game.id);
+    if (ids.length > 0) {
+        url.searchParams.set("team", ids.join("_"));
+    }
+    return `${url.pathname}${url.search}#next`;
+}
+
+const result: Result = findPokemon(pokemon, params.get("add"));
+const found = result.pokemon ? [result.query] : result.ids;
+
+if (found.length === 1 && team.length < slots) {
+    return Astro.redirect(link([...team, found[0]]));
+}
+
+async function missingNote() {
+    // The latest data has every Pokémon, so it can name the ones this game lacks.
+    const all: Record<string, Pokemon> = await loadGame("latest");
+    const names = listed
+        .filter((id) => !team.includes(id) && Object.hasOwn(all, id))
+        .map((id) => all[id].name);
+    return names.length > 0 ? `Not${inGame}: ${names.join(", ")}.` : null;
+}
+
+const note =
+    result.query === ""
+        ? await missingNote()
+        : (searchNote(result, inGame) as string | null);
+
+const heading = `Team${inGame}`;
+---
+
+<Layout
+    title={`${heading} · Tallgrass`}
+    description="Pick up to six Pokémon for a team, and see their types and stats."
+    canonical="/team"
+>
+    <h1 class="sr-only">{heading}</h1>
+    <div class="mx-auto mt-1 flex w-full max-w-7xl flex-col gap-6 px-4">
+        <div
+            id="controls"
+            class="flex scroll-mt-4 flex-wrap items-center justify-center gap-3"
+        >
+            <GameSelector
+                game={game.id}
+                keep={{ team: params.get("team") }}
+                action="#controls"
+            />
+            <a
+                href={link([])}
+                class="rounded-full border-6 border-ink-muted bg-paper px-4.5 py-1.5 font-semibold"
+            >
+                Clear team
+            </a>
+        </div>
+        <datalist id="pokemon-names">
+            {[...new Set(Object.values(pokemon).map((p) => p.name))].map(
+                (name) => (
+                    <option value={name} />
+                ),
+            )}
+        </datalist>
+        <ul class="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-6">
+            {team.map((id, index) => (
+                <li
+                    class:list={[
+                        "relative flex min-h-70 flex-col items-center rounded-3xl border-6 p-3 text-center",
+                        index % 2 === 0 ? "border-primary" : "border-secondary",
+                    ]}
+                >
+                    <img
+                        src={`/artwork/${id}.webp`}
+                        alt=""
+                        width="475"
+                        height="475"
+                        class="size-24"
+                    />
+                    <h2 class="mt-1 font-semibold text-balance">
+                        {pokemon[id].name}
+                    </h2>
+                    <div class="mt-1.5 flex flex-wrap justify-center gap-1 [&>span]:px-2 [&>span]:py-0.5 [&>span]:text-xs">
+                        {pokemon[id].types.map((type) => (
+                            <TypeBadge type={type} />
+                        ))}
+                    </div>
+                    <dl class="mt-auto grid w-full grid-cols-3 gap-y-1.5 pt-3 tabular-nums">
+                        {Object.entries(pokemon[id].stats).map(
+                            ([stat, value]) => (
+                                <div class="flex flex-col-reverse">
+                                    <dt class="text-xs text-ink-muted">
+                                        {statNames[stat].short}
+                                    </dt>
+                                    <dd class="leading-5 font-semibold">
+                                        {value}
+                                    </dd>
+                                </div>
+                            ),
+                        )}
+                    </dl>
+                    <a
+                        href={link(team.filter((_, other) => other !== index))}
+                        class="absolute top-1 right-1 grid size-8 place-items-center rounded-full"
+                    >
+                        <svg
+                            aria-hidden="true"
+                            viewBox="0 0 16 16"
+                            class="size-3.5"
+                        >
+                            <path
+                                d="M2 2l12 12M14 2L2 14"
+                                stroke="currentColor"
+                                stroke-width="2.5"
+                            ></path>
+                        </svg>
+                        <span class="sr-only">Remove {pokemon[id].name}</span>
+                    </a>
+                </li>
+            ))}
+            {team.length < slots && (
+                <li
+                    id="next"
+                    class="flex min-h-70 scroll-mt-76 flex-col items-center justify-center gap-3 rounded-3xl border-6 border-ink-muted p-2 sm:scroll-mt-112"
+                >
+                    <PokemonSearch
+                        name="add"
+                        label="Add a Pokémon"
+                        value={result.query}
+                        list="pokemon-names"
+                        keep={{
+                            game: params.get("game"),
+                            team: params.get("team"),
+                        }}
+                        describedby={note ? "add-note" : undefined}
+                        small
+                    />
+                    <SearchPrompt
+                        name="add"
+                        label="Add a Pokémon"
+                        note={
+                            note ??
+                            (result.query === "" ? "Add a Pokémon." : null)
+                        }
+                        matches={listMatches(
+                            pokemon,
+                            result.ids,
+                            (id: string) => link([...team, id]),
+                        )}
+                        class="text-sm"
+                    />
+                </li>
+            )}
+            {Array.from({ length: slots - team.length - 1 }, () => (
+                <li class="grid min-h-70 place-items-center rounded-3xl border-6 border-paper-deep text-sm text-ink-muted">
+                    Empty
+                </li>
+            ))}
+        </ul>
+    </div>
+</Layout>

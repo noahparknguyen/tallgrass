@@ -78,6 +78,17 @@ The type chart is at `/types`. It shows every attacking type against every defen
 - **Chart.** Attacking types run down the side, and defending types run across the top. Each cell shows 2, ½, or 0 on a filled colour. Normal damage is left blank, so the cells that matter stand out. A rounded frame surrounds the grid and the defending types. The attacking types sit outside it.
 - **Phone.** The chart scrolls sideways, with the attacking types fixed on the left. The scrollbar is hidden on touch screens, where swiping replaces it. On wider screens, the whole chart fits.
 
+## The team page
+
+The team page is at `/team`. It holds a team of up to six Pokémon, for one game.
+
+- **Game selector.** The same one as on the compare page. Pokémon that are not in the new game are left out, and a note in the next empty slot names them. Switching back brings them back, as long as the team has not changed.
+- **Slots.** There are six. Each chosen Pokémon has a small card with its artwork, name, types, and stats, and a button to remove it. The same Pokémon can be added more than once.
+- **Adding.** The next empty slot has a search box, so the team fills in order. If several Pokémon match, they are listed inside the slot.
+- **Clear team.** Empties every slot and keeps the game.
+- **Shareable.** The game and the team are kept in the URL.
+- **Sizes.** The slots are in one row on a wide screen, three to a row on a tablet, and two to a row on a phone.
+
 ## Site-wide
 
 - **Navigation.** Links to each page sit below the header, with the current page underlined. A "Skip to content" link appears when reached with the keyboard.
@@ -94,8 +105,8 @@ A script downloads the data and images from [PokéAPI](https://pokeapi.co/) ahea
 Not decided yet. Tallgrass may grow from a compare tool into a small team-building kit. The team is the thread that connects the pages.
 
 - **Compare.** The home page. Picks between two Pokémon.
-- **Team builder.** Pick up to six Pokémon. The team shows in the header on every page until it is reset.
-- **Team coverage.** A chart below the team builder, with one row per type and one column per team member. The defensive view shows what each type does to each member. The attacking view shows what each member's types do to each type.
+- **Team banner.** The sprites of the team stand in the header on every page, until the team is cleared.
+- **Team coverage.** Two charts below the team, with one row per type and one column per Pokémon. The defensive chart shows how hard each type hits the team. The STAB chart shows how hard the team's own types hit each type.
 - **Pokédex.** Every Pokémon in one table, with sorting and filtering.
 - **Games.** Two quick games that test knowledge of types and stats.
     - **Type game.** Guess how effective an attacking type is against a defender. Easy: one defending type. Medium: two defending types. Hard: a Pokémon, without its types shown.
