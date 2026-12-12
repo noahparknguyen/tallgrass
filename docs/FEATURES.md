@@ -80,7 +80,7 @@ The type chart is at `/types`. It shows every attacking type against every defen
 
 ## Site-wide
 
-- **Navigation.** Links to each page sit below the header, with the current page underlined.
+- **Navigation.** Links to each page sit below the header, with the current page underlined. A "Skip to content" link appears when reached with the keyboard.
 - **Shareable link.** The game, both Pokémon, and the ranked stat are kept in the URL, so a comparison can be shared, bookmarked, or refreshed.
 - **Credits page.** Every source is credited, with a note that this is a non-commercial fan project.
 - **Not found page.** An address that does not exist shows a short message and a link back to the compare page, with a 404 status.
