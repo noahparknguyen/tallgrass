@@ -17,6 +17,13 @@ import {
 
 export const prerender = false;
 
+const saved = Astro.cookies.get("team")?.value ?? "";
+
+// A cookie can be edited, so only an address on this page is followed.
+if (Astro.url.search === "" && /^\/team\?[\w=&-]+$/.test(saved)) {
+    return Astro.redirect(saved);
+}
+
 const params = Astro.url.searchParams;
 const game = games.find((g) => g.id === params.get("game")) ?? games[0];
 const inGame = game.id === "latest" ? "" : ` in ${game.name}`;
@@ -39,20 +46,51 @@ const slots = 6;
 const listed = (params.get("team") ?? "").split("_").slice(0, slots);
 const team = listed.filter((id) => Object.hasOwn(pokemon, id));
 
-function link(ids: string[]) {
+function address(ids: string[]) {
     const url = new URL("/team", Astro.url);
     url.searchParams.set("game", game.id);
     if (ids.length > 0) {
         url.searchParams.set("team", ids.join("_"));
     }
-    return `${url.pathname}${url.search}#next`;
+    return url.pathname + url.search;
+}
+
+// Only a change saves the team, so opening a shared link does not replace it.
+function save(ids: string[]) {
+    Astro.cookies.set("team", address(ids), {
+        path: "/",
+        httpOnly: true,
+        sameSite: "lax",
+        secure: true,
+    });
+}
+
+function change(ids: string[]) {
+    save(ids);
+    return Astro.redirect(`${address(ids)}#next`);
 }
 
 const result: Result = findPokemon(pokemon, params.get("add"));
 const found = result.pokemon ? [result.query] : result.ids;
 
 if (found.length === 1 && team.length < slots) {
-    return Astro.redirect(link([...team, found[0]]));
+    return change([...team, found[0]]);
+}
+
+if (params.has("remove")) {
+    const removed = Number(params.get("remove"));
+    return change(team.filter((_, index) => index !== removed));
+}
+
+if (params.has("clear")) {
+    return change([]);
+}
+
+if (params.has("save")) {
+    save(team);
+    const url = new URL(Astro.url);
+    url.searchParams.delete("save");
+    return Astro.redirect(`${url.pathname}${url.search}#controls`);
 }
 
 async function missingNote() {
@@ -136,11 +174,14 @@ const heading = `Team${inGame}`;
         >
             <GameSelector
                 game={game.id}
-                keep={{ team: params.get("team") }}
+                keep={{
+                    team: params.get("team"),
+                    save: saved === address(team) ? "yes" : null,
+                }}
                 action="#controls"
             />
             <a
-                href={link([])}
+                href={`${address([])}&clear`}
                 class="rounded-full border-6 border-ink-muted bg-paper px-4.5 py-1.5 font-semibold"
             >
                 Clear team
@@ -191,7 +232,7 @@ const heading = `Team${inGame}`;
                         )}
                     </dl>
                     <a
-                        href={link(team.filter((_, other) => other !== index))}
+                        href={`${address(team)}&remove=${index}`}
                         class="absolute top-1 right-1 grid size-8 place-items-center rounded-full"
                     >
                         <svg
@@ -236,7 +277,7 @@ const heading = `Team${inGame}`;
                         matches={listMatches(
                             pokemon,
                             result.ids,
-                            (id: string) => link([...team, id]),
+                            (id: string) => `${address(team)}&add=${id}`,
                         )}
                         class="text-sm"
                     />

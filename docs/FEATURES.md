@@ -95,6 +95,9 @@ The team page is at `/team`. It holds a team of up to six Pokémon, for one game
     - A line above the grid lists the types that nobody on the team hits hard.
 - **Layout of the grids.** They sit side by side on a wide screen, with their rows level, and stack on smaller screens.
 - **Shareable.** The game and the team are kept in the URL.
+- **Saved team.** The Team link opens the last team, with its game. It is forgotten when the browser closes, the same as the last matchup. A bookmark keeps a team for longer.
+    - A team is saved when it changes: adding, removing, clearing, or switching its game.
+    - Opening a shared link does not replace the saved team. Adding to a shared team, or removing from it, makes it the saved one.
 - **Sizes.** The slots are in one row on a wide screen, three to a row on a tablet, and two to a row on a phone.
 
 ## Site-wide

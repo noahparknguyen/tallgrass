@@ -50,7 +50,7 @@ Test the built site, with `pnpm build` and `pnpm preview`. Stop the dev server f
 
 - [ ] **Pages:** every page loads, with its fonts and images.
 - [ ] **Not found:** an unknown address and `/share-images` return a 404.
-- [ ] **Last matchup:** the logo reopens it.
+- [ ] **Last matchup and team:** the logo reopens the matchup, and the Team link reopens the team.
 - [ ] **Headers:** `public/_headers` and `src/middleware.js` send the same ones, and the browser console shows no errors.
 - [ ] **Speed:** page sizes and response times have not jumped.
 - [ ] **Sharing:** each page has the right title, description, canonical link, and share image.
