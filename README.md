@@ -9,15 +9,16 @@ I was replaying the mainline Pokémon games in order, and I'd encounter the same
 ## Features
 
 - **Compare:** two Pokémon side by side, with every base stat, the base stat total, and which is faster.
+- **Stat rankings:** where each Pokémon ranks in the chosen game, for any stat.
 - **Games:** every mainline game, from Red and Blue to Legends: Z-A, with the Pokémon, stats, types, and abilities of that game.
 - **Forms:** switch between a Pokémon's forms, such as Mega Evolutions and regional forms.
-- **Type matchups:** defensive coverage and STAB coverage, using the chosen game's type chart.
+- **Type chart:** every type against every type in the chosen game, and the defensive coverage of any Pokémon.
 - **Random:** a random pair, for browsing.
-- **Shareable links:** every comparison has its own address.
+- **Shareable links:** every comparison and type chart has its own address.
 
 ## How it works
 
-The site is built with Astro and Tailwind CSS, and deployed on Cloudflare Workers. A script downloads the Pokémon data and images from PokéAPI ahead of time, so the site never calls PokéAPI. Each comparison is rendered on the server, with no client-side JavaScript. The details are in [docs/STACK.md](docs/STACK.md) and [docs/DATA.md](docs/DATA.md).
+The site is built with Astro and Tailwind CSS, and deployed on Cloudflare Workers. A script downloads the Pokémon data and images from PokéAPI ahead of time, so the site never calls PokéAPI. The compare and type chart pages are rendered on the server, with no client-side JavaScript. The details are in [docs/STACK.md](docs/STACK.md) and [docs/DATA.md](docs/DATA.md).
 
 ## Building
 
