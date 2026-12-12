@@ -1,6 +1,7 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import GameSelector from "../components/GameSelector.astro";
+import PokemonNames from "../components/PokemonNames.astro";
 import PokemonSearch from "../components/PokemonSearch.astro";
 import SearchPrompt from "../components/SearchPrompt.astro";
 import TypeBadge from "../components/TypeBadge.astro";
@@ -11,6 +12,7 @@ import {
     findPokemon,
     listMatches,
     loadGame,
+    pickRandom,
     searchNote,
     statNames,
 } from "../lib/pokemon.js";
@@ -78,6 +80,10 @@ if (found.length === 1 && team.length < slots) {
 if (params.has("remove")) {
     const removed = Number(params.get("remove"));
     return change(team.filter((_, index) => index !== removed));
+}
+
+if (params.has("random")) {
+    return change(pickRandom(pokemon, slots));
 }
 
 if (params.has("clear")) {
@@ -166,32 +172,15 @@ const heading = `Team${inGame}`;
 >
     <h1 class="sr-only">{heading}</h1>
     <div class="mx-auto mt-1 flex w-full max-w-7xl flex-col gap-6 px-4">
-        <div
-            id="controls"
-            class="flex scroll-mt-4 flex-wrap items-center justify-center gap-3"
-        >
-            <GameSelector
-                game={game.id}
-                keep={{
-                    team: params.get("team"),
-                    save: saved === address(team) ? "yes" : null,
-                }}
-                action="#controls"
-            />
-            <a
-                href={`${address([])}&clear`}
-                class="rounded-full border-6 border-ink-muted bg-paper px-4.5 py-1.5 font-semibold"
-            >
-                Clear team
-            </a>
-        </div>
-        <datalist id="pokemon-names">
-            {[...new Set(Object.values(pokemon).map((p) => p.name))].map(
-                (name) => (
-                    <option value={name} />
-                ),
-            )}
-        </datalist>
+        <GameSelector
+            game={game.id}
+            keep={{
+                team: params.get("team"),
+                save: saved === address(team) ? "yes" : null,
+            }}
+            random={`${address([])}&random`}
+        />
+        <PokemonNames pokemon={pokemon} />
         <ul class="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-6">
             {team.map((id, index) => (
                 <li
@@ -257,7 +246,6 @@ const heading = `Team${inGame}`;
                         name="add"
                         label="Add a Pokémon"
                         value={result.query}
-                        list="pokemon-names"
                         keep={{
                             game: params.get("game"),
                             team: params.get("team"),
@@ -285,6 +273,15 @@ const heading = `Team${inGame}`;
                 />
             ))}
         </ul>
+        <a
+            href={`${address([])}&clear`}
+            class:list={[
+                "-my-2 self-center py-0.5 text-sm font-semibold underline underline-offset-3",
+                team.length === 0 && "invisible",
+            ]}
+        >
+            Clear team
+        </a>
         <div class="grid gap-6 lg:grid-cols-2 lg:gap-x-4">
             {panels.map((panel) => (
                 <section

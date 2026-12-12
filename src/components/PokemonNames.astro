@@ -1,0 +1,12 @@
+---
+interface Props {
+    pokemon: Record<string, { name: string }>;
+}
+
+const { pokemon } = Astro.props;
+const names = new Set(Object.values(pokemon).map((p) => p.name));
+---
+
+<datalist id="pokemon-names">
+    {[...names].map((name) => <option value={name} />)}
+</datalist>

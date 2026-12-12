@@ -3,7 +3,6 @@ interface Props {
     name: string;
     label: string;
     value: string;
-    list: string;
     keep?: Record<string, string | null>;
     describedby?: string;
     colour?: "primary" | "secondary";
@@ -15,7 +14,6 @@ const {
     name,
     label,
     value,
-    list,
     keep = {},
     describedby,
     colour = "primary",
@@ -43,7 +41,7 @@ const id = `search-${name}`;
         type="search"
         name={name}
         value={value}
-        list={list}
+        list="pokemon-names"
         placeholder={small ? "Search" : "Search Pokémon"}
         autocomplete="off"
         spellcheck="false"

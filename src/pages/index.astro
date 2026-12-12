@@ -1,6 +1,7 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import GameSelector from "../components/GameSelector.astro";
+import PokemonNames from "../components/PokemonNames.astro";
 import PokemonSearch from "../components/PokemonSearch.astro";
 import SearchPrompt from "../components/SearchPrompt.astro";
 import TypeBadge from "../components/TypeBadge.astro";
@@ -10,7 +11,7 @@ import {
     listMatches,
     loadGame,
     percentBeaten,
-    randomPair,
+    pickRandom,
     ranking,
     searchNote,
     statNames,
@@ -59,7 +60,7 @@ if (Astro.url.search === "") {
 }
 
 if (params.has("random")) {
-    const [randomA, randomB] = randomPair(pokemon);
+    const [randomA, randomB] = pickRandom(pokemon, 2);
     return Astro.redirect(comparison(randomA, randomB));
 }
 
@@ -210,9 +211,6 @@ function width(value: number | null) {
     return `width: ${((value ?? 0) / 255) * 100}%`;
 }
 
-const random = `/?game=${game.id}&stat=${stat}&random#controls`;
-const names = [...new Set(Object.keys(pokemon).map((id) => pokemon[id].name))];
-
 const heading =
     a.pokemon && b.pokemon
         ? `${a.pokemon.name} vs ${b.pokemon.name}${inGame}`
@@ -233,31 +231,16 @@ const canonical = comparison(
         aria-label="Comparison"
         class="mx-auto mt-1 flex w-full max-w-7xl flex-col items-center gap-6 px-4"
     >
-        <div
-            id="controls"
-            class="flex w-full scroll-mt-4 flex-wrap items-center justify-center gap-3"
-        >
-            <GameSelector
-                game={game.id}
-                keep={{
-                    a: params.get("a"),
-                    b: params.get("b"),
-                    stat: params.get("stat"),
-                }}
-                action="#controls"
-            />
-            <a
-                href={random}
-                class="rounded-full border-6 border-secondary bg-paper px-4.5 py-1.5 font-semibold"
-            >
-                Random
-            </a>
-        </div>
-        <datalist id="pokemon-names">
-            {names.map((name) => (
-                <option value={name} />
-            ))}
-        </datalist>
+        <GameSelector
+            game={game.id}
+            keep={{
+                a: params.get("a"),
+                b: params.get("b"),
+                stat: params.get("stat"),
+            }}
+            random={`/?game=${game.id}&stat=${stat}&random#controls`}
+        />
+        <PokemonNames pokemon={pokemon} />
         <div class="grid w-full gap-4 sm:grid-cols-2 lg:grid-cols-[1fr_1.25fr_1fr] lg:gap-x-8">
             {sides.map(
                 ({
@@ -276,7 +259,6 @@ const canonical = comparison(
                             name={id}
                             label={label}
                             value={result.pokemon?.name ?? result.query}
-                            list="pokemon-names"
                             keep={{
                                 game: params.get("game"),
                                 [other]: params.get(other),

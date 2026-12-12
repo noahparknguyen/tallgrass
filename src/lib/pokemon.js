@@ -18,18 +18,14 @@ export async function loadGame(id) {
     return (await load()).default;
 }
 
-function randomName(names) {
-    return names[Math.floor(Math.random() * names.length)];
-}
-
-export function randomPair(pokemon) {
-    const names = Object.keys(pokemon);
-    const a = randomName(names);
-    let b = randomName(names);
-    while (b === a) {
-        b = randomName(names);
+export function pickRandom(pokemon, count) {
+    const ids = Object.keys(pokemon);
+    // A set ignores repeats, so no Pokémon is picked twice.
+    const picked = new Set();
+    while (picked.size < count) {
+        picked.add(ids[Math.floor(Math.random() * ids.length)]);
     }
-    return [a, b];
+    return [...picked];
 }
 
 function simplify(text) {

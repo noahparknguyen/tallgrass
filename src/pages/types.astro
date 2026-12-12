@@ -1,6 +1,7 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import GameSelector from "../components/GameSelector.astro";
+import PokemonNames from "../components/PokemonNames.astro";
 import PokemonSearch from "../components/PokemonSearch.astro";
 import SearchPrompt from "../components/SearchPrompt.astro";
 import TypeBadge from "../components/TypeBadge.astro";
@@ -11,6 +12,7 @@ import {
     findPokemon,
     listMatches,
     loadGame,
+    pickRandom,
     searchNote,
 } from "../lib/pokemon.js";
 
@@ -29,6 +31,11 @@ interface Result {
 }
 
 const pokemon: Record<string, Pokemon> = await loadGame(game.id);
+if (params.has("random")) {
+    const [id] = pickRandom(pokemon, 1);
+    return Astro.redirect(`/types?game=${game.id}&pokemon=${id}`);
+}
+
 const result: Result = findPokemon(pokemon, params.get("pokemon"));
 
 function link(id: string) {
@@ -94,30 +101,18 @@ if (result.pokemon) {
 >
     <h1 class="sr-only">{heading}</h1>
     <div class="mx-auto mt-1 flex w-full max-w-7xl flex-col gap-6 px-4">
-        <div
-            id="controls"
-            class="flex scroll-mt-4 flex-wrap items-center justify-center gap-3"
-        >
-            <GameSelector
-                game={game.id}
-                keep={{ pokemon: params.get("pokemon") }}
-                action="#controls"
-            />
-        </div>
-        <datalist id="pokemon-names">
-            {[...new Set(Object.values(pokemon).map((p) => p.name))].map(
-                (name) => (
-                    <option value={name} />
-                ),
-            )}
-        </datalist>
+        <GameSelector
+            game={game.id}
+            keep={{ pokemon: params.get("pokemon") }}
+            random={`/types?game=${game.id}&random#controls`}
+        />
+        <PokemonNames pokemon={pokemon} />
         <div class="grid gap-4 md:grid-cols-[1fr_2fr]">
             <div class="flex flex-col gap-4">
                 <PokemonSearch
                     name="pokemon"
                     label="Pokémon"
                     value={result.pokemon?.name ?? result.query}
-                    list="pokemon-names"
                     keep={{ game: params.get("game") }}
                     describedby={note ? "pokemon-note" : undefined}
                 />
