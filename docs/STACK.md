@@ -22,7 +22,7 @@ The team page works the same way, with a cookie named `team`. It is saved only w
 
 The random button is a plain link that adds `random` to the page's URL, such as `/types?game=<game>&random`. The server picks two Pokémon, one, or six from that game, and redirects to their URL. On the compare page, the link also carries the chosen stat. `public/robots.txt` asks crawlers not to open these links, since each visit leads somewhere new.
 
-Links and forms that change part of a comparison end in an anchor, such as `#side-a`, `#controls`, or `#ranking`. The new page then opens at the part that changed, instead of at the top.
+Links and forms that change one part of a page end in an anchor, such as `#side-a` or `#ranking`. The new page then opens at the part that changed. The game selector and the random button change the whole page, so it opens at the top.
 
 ## Tailwind CSS
 

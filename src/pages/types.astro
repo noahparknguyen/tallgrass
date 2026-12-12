@@ -93,7 +93,7 @@ if (result.pokemon) {
         <GameSelector
             game={game.id}
             keep={{ pokemon: params.get("pokemon") }}
-            random={`/types?game=${game.id}&random#controls`}
+            random={`/types?game=${game.id}&random`}
         />
         <PokemonNames pokemon={pokemon} />
         <div class="grid gap-4 md:grid-cols-[1fr_2fr]">

@@ -82,7 +82,7 @@ if (params.has("save")) {
     save(team);
     const url = new URL(Astro.url);
     url.searchParams.delete("save");
-    return Astro.redirect(`${url.pathname}${url.search}#controls`);
+    return Astro.redirect(url.pathname + url.search);
 }
 
 async function missingNote() {

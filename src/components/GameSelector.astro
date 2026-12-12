@@ -10,13 +10,10 @@ interface Props {
 const { game, keep, random } = Astro.props;
 ---
 
-<div
-    id="controls"
-    class="flex w-full scroll-mt-4 flex-wrap items-center justify-center gap-3"
->
+<div class="flex w-full flex-wrap items-center justify-center gap-3">
     <form
         method="get"
-        action="#controls"
+        action={Astro.url.pathname}
         class="contents sm:flex sm:items-center sm:gap-3"
     >
         <label for="game" class="sr-only">
