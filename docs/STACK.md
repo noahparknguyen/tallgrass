@@ -20,9 +20,11 @@ The bare home page, `/`, redirects to the last matchup. Each time the server ren
 
 The team page works the same way, with a cookie named `team`. It is saved only when the team changes, not each time a team is opened. A change is named in the URL: `add`, `remove`, `clear`, `random`, or `save` for a new game. The server saves the result and redirects to the URL without the change, such as `/team?game=firered-leafgreen&team=jolteon_lapras`. The header reads the same cookie on every page to draw the team.
 
-The random button is a plain link that adds `random` to the page's URL, such as `/types?game=<game>&random`. The server picks two Pokémon, one, or six from that game, and redirects to their URL. On the compare page, the link also carries the chosen stat. `public/robots.txt` asks crawlers not to open these links, since each visit leads somewhere new.
+The quiz keeps each round in its URL, such as `/quiz?game=emerald&level=hard&attack=electric&defend=gyarados&streak=3&last=wccc`. `last` holds the last five answers, oldest first, with `c` for correct and `w` for wrong. Each answer is a link that adds `answer`, such as `&answer=4`, and the server compares it with the type chart. Without a question, the server picks one and redirects to its URL. Only the Next link carries the new streak and answers, so refreshing a page never counts a round twice. The quiz uses no cookie.
 
-Links and forms that change one part of a page end in an anchor, such as `#side-a` or `#ranking`. The new page then opens at the part that changed. The game selector and the random button change the whole page, so it opens at the top.
+The random button is a plain link that adds `random` to the page's URL, such as `/types?game=<game>&random`. The server picks two Pokémon, one, six, or a quiz question from that game, and redirects to the new URL. On the compare page, the link also carries the chosen stat. `public/robots.txt` asks crawlers not to open these links, since each visit leads somewhere new.
+
+Links and forms that change one part of a page end in an anchor, such as `#side-a`, `#ranking`, or `#question`. The new page then opens at the part that changed. The game selector and the random button change the whole page, so it opens at the top.
 
 ## Tailwind CSS
 

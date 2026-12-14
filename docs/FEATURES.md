@@ -41,7 +41,7 @@ Each search box sits above its Pokémon.
 - **Tablet:** the Pokémon sit side by side, with the stat comparison below.
 - **Phone:** the two sides stack, with the stat comparison below. Each card shows its artwork beside the name.
 
-1. **Pokémon.** Each side shows the Pokémon's artwork, name, Pokédex number, types, and abilities. The hidden ability is marked. Games without abilities leave them out. A link opens its matchups on the type chart page, in the same game. An empty side shows a blank card of the same size. If several Pokémon match a search, such as Rotom's forms, they are listed inside the blank card.
+1. **Pokémon.** Each side shows the Pokémon's artwork, name, Pokédex number, types, and abilities. The artwork stands in front of rings in the colours of its types: the first type on the outside, and the second on the inside. The hidden ability is marked. Games without abilities leave them out. A link opens its matchups on the type chart page, in the same game. An empty side shows a blank card of the same size. If several Pokémon match a search, such as Rotom's forms, they are listed inside the blank card.
 2. **Base stat total.** The two totals in large type, such as 540 > 535, so the overall comparison comes first. The sign points to the higher total, in that Pokémon's colour, with the difference above it. On a wide screen, it sits between the two search boxes. Otherwise, it sits above the stat comparison.
 3. **Stat comparison.** One row per base stat, with the label in the middle. Each Pokémon's bar grows from the middle toward its own side, in its own colour. Both sides share one scale, up to 255, the highest base stat. The higher value is bold. The difference sits under the label, with an arrow toward the higher value. Equal values show a muted =. The base stat total follows, with the same rules. Labels are short: HP, Atk, Def, SpA, SpD, and Spe, in Fraunces italic. Numbers are in Figtree with tabular figures, since Fraunces' digits vary in width.
 4. **Speed.** A sentence below the stat comparison says which Pokémon is faster, and by how much, such as "Gyarados is faster than Lapras, by 21." Each name is in its Pokémon's colour. Equal Speed reads "Speed tie at 65."
@@ -74,7 +74,7 @@ Below the main view, each Pokémon has a box that shows where one of its stats r
 The type chart is at `/types`. It shows every attacking type against every defending type, and the matchups of one chosen Pokémon.
 
 - **Game selector.** The same one as on the compare page, since the chart changed between generations. Only the types in the chosen game are shown. The game and the chosen Pokémon are kept in the URL.
-- **Defensive coverage.** The weaknesses, resistances, and immunities of one Pokémon, above the chart. A search box, the same as on the compare page, chooses it. There is one row per multiplier, from 4× to 0×. Before a Pokémon is chosen, the card is blank and each row shows a dash. Abilities that change matchups, such as Levitate, are not counted, and a note says so.
+- **Defensive coverage.** The weaknesses, resistances, and immunities of one Pokémon, above the chart. A search box, the same as on the compare page, chooses it. Its card has the same artwork and rings. There is one row per multiplier, from 4× to 0×, with the multiplier in large type. Before a Pokémon is chosen, the card is blank and each row shows a dash. Abilities that change matchups, such as Levitate, are not counted, and a note says so.
 - **Random.** The random button chooses a Pokémon in the same game.
 - **Chart.** Attacking types run down the side, and defending types run across the top. Each cell shows 2, ½, or 0 on a filled colour. Normal damage is left blank, so the cells that matter stand out. A rounded frame surrounds the grid and the defending types. The attacking types sit outside it.
 - **Phone.** The chart scrolls sideways, with the attacking types fixed on the left. The scrollbar is hidden on touch screens, where swiping replaces it. On wider screens, the whole chart fits.
@@ -90,17 +90,36 @@ The team page is at `/team`. It holds a team of up to six Pokémon, for one game
 - **Clear team.** A link below the slots empties every slot and keeps the game. It is hidden when the team is empty.
 - **Defensive coverage.** Below the slots, a grid shows how hard each attacking type hits the team. It has one row per type and one column per slot. Weaknesses are rust, and resistances are green. Normal damage is left blank, the same as on the type chart.
     - The last column counts the Pokémon that are weak to each type.
-    - A line above the grid lists the types that more of the team is weak to than resists. An immunity counts as resisting.
+    - A line above the grid lists the types that more of the team is weak to than resists, as type badges. An immunity counts as resisting.
     - Abilities are not counted, and a note says so.
 - **STAB coverage.** A second grid, the same shape, shows how hard the team's own types hit each type. STAB is the same-type attack bonus. Moves are not considered. For a Pokémon with two types, the better one counts. Here, green is a strong hit and rust is a weak one.
     - The last column counts the Pokémon that hit each type hard.
-    - A line above the grid lists the types that nobody on the team hits hard.
+    - A line above the grid lists the types that nobody on the team hits hard, as type badges.
 - **Layout of the grids.** They sit side by side on a wide screen, with their rows level, and stack on smaller screens.
 - **Shareable.** The game and the team are kept in the URL.
 - **Saved team.** The Team link opens the last team, with its game. It is forgotten when the browser closes, the same as the last matchup. A bookmark keeps a team for longer.
     - A team is saved when it changes: adding, removing, clearing, switching its game, or picking a random one.
     - Opening a shared link does not replace the saved team. Adding to a shared team, or removing from it, makes it the saved one.
 - **Sizes.** The slots are in one row on a wide screen, three to a row on a tablet, and two to a row on a phone.
+
+## The quiz page
+
+The quiz is at `/quiz`. It asks how much damage an attacking type does to a Pokémon.
+
+- **Game selector.** The same one as on the compare page. The type chart and the Pokémon come from the chosen game.
+- **Levels.** A row of links chooses one of three.
+    - **Easy:** a Pokémon with one type. The answers are 0×, ½×, 1×, and 2×. In some games, no Pokémon has only a certain type, such as Flying in Emerald, so that type never defends.
+    - **Medium:** a Pokémon with two types. The answers add ¼× and 4×.
+    - **Hard:** any Pokémon. Its types are hidden until the question is answered. The answers are the same as on Medium.
+- **Scene.** The question names the attacking type on a badge in its colour. The Pokémon stands in front of rings in the attacking type's colour. Its name and types are in the top corner. A large "?" in the bottom corner turns into the multiplier.
+- **Questions.** The multiplier is picked first, then a matchup that fits it, so each answer is equally likely. Otherwise, over half of the answers would be 1×.
+- **Answering.** The correct answer turns green, and a wrong choice turns rust. A message describes the hit in the games' own words, such as "It's super effective!" The games have no message for 1×, so it reads "It does normal damage." It starts with "Correct." or "Wrong."
+- **Streak.** A large number counts correct answers, such as "4 in a row". It is green, or gray at 0. A wrong answer, a new game, a new level, or the random button starts it over.
+- **Last five answers.** A row of five balls beside the streak, oldest first. A correct answer is a green tick, and a wrong one is a rust cross. Whatever starts the streak over also clears the row, except a wrong answer.
+- **Matchups.** After an answer, a link opens the Pokémon's matchups on the type chart page, in the same game.
+- **Random.** The random button shows a new question in the same game and level.
+- **Abilities.** They are not counted, and a note says so.
+- **Shareable.** The game, the level, the question, the streak, and the last five answers are kept in the URL.
 
 ## Site-wide
 
@@ -125,9 +144,7 @@ A script downloads the data and images from [PokéAPI](https://pokeapi.co/) ahea
 Not decided yet.
 
 - **Pokédex.** Every Pokémon in one table, with sorting and filtering.
-- **Games.** Two quick games that test knowledge of types and stats.
-    - **Type game.** Guess how effective an attacking type is against a defender. Easy: one defending type. Medium: two defending types. Hard: a Pokémon, without its types shown.
-    - **Stat game.** Guess which Pokémon has the higher stat. Easy: two Pokémon, base stat total. Medium: two Pokémon, any stat. Hard: four Pokémon, any stat.
+- **Stat quiz.** A second quiz on the quiz page. Guess which Pokémon has the higher stat. Easy: two Pokémon, base stat total. Medium: two Pokémon, any stat. Hard: four Pokémon, any stat.
 
 ## Left out
 
