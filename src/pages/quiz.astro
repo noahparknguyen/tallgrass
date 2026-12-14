@@ -1,0 +1,341 @@
+---
+import Layout from "../layouts/Layout.astro";
+import GameSelector from "../components/GameSelector.astro";
+import TypeBadge from "../components/TypeBadge.astro";
+import games from "../data/games.json";
+import { charts, defences, loadGame, pickMatchup } from "../lib/pokemon.js";
+
+const params = Astro.url.searchParams;
+const game = games.find((g) => g.id === params.get("game")) ?? games[0];
+
+const pokemon = await loadGame(game.id);
+
+const levels = [
+    {
+        id: "easy",
+        name: "Easy",
+        typeCount: 1,
+        multipliers: [0, 0.5, 1, 2],
+    },
+    {
+        id: "medium",
+        name: "Medium",
+        typeCount: 2,
+        multipliers: [0, 0.25, 0.5, 1, 2, 4],
+    },
+    {
+        id: "hard",
+        name: "Hard",
+        typeCount: null,
+        multipliers: [0, 0.25, 0.5, 1, 2, 4],
+    },
+];
+const level = levels.find((l) => l.id === params.get("level")) ?? levels[0];
+
+const defenders: Record<string, string[]> = {};
+for (const [id, { types }] of Object.entries(pokemon)) {
+    if (level.typeCount === null || types.length === level.typeCount) {
+        defenders[id] = types;
+    }
+}
+
+function link(values: Record<string, string>) {
+    const query = new URLSearchParams({
+        game: game.id,
+        level: level.id,
+        ...values,
+    });
+    return `/quiz?${query}`;
+}
+
+const attack = params.get("attack") ?? "";
+const defend = params.get("defend") ?? "";
+const count = Number(params.get("streak"));
+const oldStreak = Number.isSafeInteger(count) && count > 0 ? count : 0;
+
+// The last five answers, oldest first, such as "ccwcw": c is correct, and w is wrong.
+const last = params.get("last") ?? "";
+const oldAnswers = /^[cw]{1,5}$/.test(last) ? last : "";
+
+if (
+    !Object.hasOwn(charts[game.id], attack) ||
+    !Object.hasOwn(defenders, defend)
+) {
+    const matchup = pickMatchup(game.id, defenders, level.multipliers);
+    return Astro.redirect(
+        link({ ...matchup, streak: String(oldStreak), last: oldAnswers }),
+    );
+}
+
+const defender = pokemon[defend];
+const correct = defences(game.id, defender.types)[attack];
+const answer = level.multipliers.find(
+    (multiplier) => String(multiplier) === params.get("answer"),
+);
+const answered = answer !== undefined;
+const isCorrect = answer === correct;
+
+let streak = oldStreak;
+let lastAnswers = oldAnswers;
+if (answered) {
+    streak = isCorrect ? oldStreak + 1 : 0;
+    lastAnswers = (oldAnswers + (isCorrect ? "c" : "w")).slice(-5);
+}
+
+const showTypes = answered || level.id !== "hard";
+
+function effect() {
+    if (correct === 0) {
+        return `It doesn't affect ${defender.name}…`;
+    }
+    if (correct === 1) {
+        return "It does normal damage.";
+    }
+    return correct > 1 ? "It's super effective!" : "It's not very effective…";
+}
+
+const rings = [350, 326, 270, 246, 190, 166, 136];
+
+const labels: Record<number, string> = {
+    0: "0×",
+    0.25: "¼×",
+    0.5: "½×",
+    1: "1×",
+    2: "2×",
+    4: "4×",
+};
+
+function colours(multiplier: number) {
+    if (!answered) {
+        return "border-secondary";
+    }
+    if (multiplier === correct) {
+        return "border-primary bg-primary text-paper";
+    }
+    if (multiplier === answer) {
+        return "border-secondary bg-secondary text-paper";
+    }
+    return "border-paper-deep text-ink-muted";
+}
+
+const Choice = answered ? "span" : "a";
+
+const inGame = game.id === "latest" ? "" : ` in ${game.name}`;
+const heading = `Type quiz${inGame}`;
+---
+
+<Layout
+    title={`${heading} · Tallgrass`}
+    description="Guess how hard an attacking type hits a Pokémon."
+    canonical="/quiz"
+>
+    <h1 class="sr-only">{heading}</h1>
+    <div class="mx-auto mt-1 flex w-full max-w-7xl flex-col items-center gap-6 px-4">
+        <GameSelector
+            game={game.id}
+            keep={{ level: params.get("level") }}
+            random={link({ random: "" })}
+        />
+        <ul
+            aria-label="Level"
+            class="flex gap-1 rounded-full border-6 border-ink-muted p-1"
+        >
+            {levels.map(({ id, name }) => (
+                <li>
+                    <a
+                        href={link({ level: id, random: "" })}
+                        aria-current={id === level.id ? "true" : undefined}
+                        class="block rounded-full px-4 py-1 text-sm font-semibold aria-current:bg-ink-muted aria-current:text-paper sm:text-base"
+                    >
+                        {name}
+                    </a>
+                </li>
+            ))}
+        </ul>
+        <section
+            id="question"
+            aria-label="Question"
+            class="w-full max-w-3xl scroll-mt-4 rounded-[36px] border-6 border-primary p-1.5"
+        >
+            <div
+                style={`--type: var(--color-type-${attack})`}
+                class="relative h-80 overflow-hidden rounded-3xl bg-(--type) md:h-88"
+            >
+                <svg
+                    aria-hidden="true"
+                    viewBox="-384 -384 768 768"
+                    class="absolute top-[60%] left-1/2 size-134 max-w-none -translate-1/2 md:top-1/2 md:size-192"
+                >
+                    {rings.map((radius, i) => (
+                        <circle
+                            r={radius}
+                            class={i % 2 === 0 ? "fill-paper" : "fill-(--type)"}
+                        />
+                    ))}
+                </svg>
+                <img
+                    src={`/artwork/${defend}.webp`}
+                    alt=""
+                    width="475"
+                    height="475"
+                    class="absolute top-[60%] left-1/2 size-40 -translate-1/2 md:top-1/2 md:size-60"
+                />
+                <div class="absolute top-3 left-3 flex max-w-[calc(100%-1.5rem)] flex-col gap-1.5 rounded-3xl border-6 border-primary bg-paper px-3 py-2 md:top-4 md:left-4 md:max-w-56">
+                    <h2 class="leading-tight font-semibold md:text-lg md:leading-tight">
+                        {defender.name}
+                    </h2>
+                    <div class="flex flex-wrap gap-1">
+                        {showTypes ? (
+                            defender.types.map((type) => (
+                                <TypeBadge type={type} />
+                            ))
+                        ) : (
+                            <span class="rounded-full bg-paper-deep px-5 py-1 text-sm font-semibold">
+                                ?
+                            </span>
+                        )}
+                    </div>
+                </div>
+                <p class="absolute right-3 bottom-3 grid size-18 place-items-center rounded-full border-6 border-secondary bg-paper font-serif text-3xl font-bold md:right-4 md:bottom-4 md:size-28 md:text-5xl">
+                    {answered ? labels[correct] : "?"}
+                </p>
+            </div>
+            <div class="flex flex-col gap-5 px-3 pt-4 pb-3 sm:px-6 sm:pt-5 sm:pb-4">
+                <div class="-mx-3 flex min-h-[2lh] items-center justify-center text-center font-serif text-lg font-semibold md:min-h-9 md:text-2xl">
+                    {answered ? (
+                        <p class="text-balance">
+                            <span
+                                class={
+                                    isCorrect
+                                        ? "text-primary"
+                                        : "text-secondary"
+                                }
+                            >
+                                {isCorrect ? "Correct." : "Wrong."}
+                            </span>{" "}
+                            {effect()}
+                        </p>
+                    ) : (
+                        <p class="[&>span]:relative [&>span]:-top-px [&>span]:font-sans md:[&>span]:-top-0.5 md:[&>span]:px-4.5 md:[&>span]:text-lg">
+                            How hard will <TypeBadge type={attack} /> hit?
+                        </p>
+                    )}
+                </div>
+                <ul
+                    aria-label="Answers"
+                    class="flex justify-center gap-1.5 sm:gap-3"
+                >
+                    {level.multipliers.map((multiplier) => (
+                        <li class="max-w-20 grow basis-0">
+                            <Choice
+                                href={
+                                    answered
+                                        ? undefined
+                                        : `${link({
+                                              attack,
+                                              defend,
+                                              streak: String(oldStreak),
+                                              last: oldAnswers,
+                                              answer: String(multiplier),
+                                          })}#question`
+                                }
+                                class:list={[
+                                    "block rounded-full border-6 py-1 text-center text-lg font-semibold",
+                                    colours(multiplier),
+                                ]}
+                            >
+                                {labels[multiplier]}
+                            </Choice>
+                        </li>
+                    ))}
+                </ul>
+                <div class="grid grid-cols-[1fr_auto] items-center gap-3 md:grid-cols-[1fr_auto_1fr]">
+                    <p class="flex items-baseline gap-1.5 font-serif whitespace-nowrap sm:gap-2">
+                        <span
+                            class:list={[
+                                "min-w-[1ch] text-center text-4xl font-bold",
+                                streak > 0 ? "text-primary" : "text-ink-muted",
+                            ]}
+                        >
+                            {streak}
+                        </span>
+                        <span class="italic sm:text-lg">in a row</span>
+                    </p>
+                    <ol
+                        aria-label="Last five answers"
+                        class="flex gap-1 max-[360px]:gap-0.5"
+                    >
+                        {[0, 1, 2, 3, 4].map((i) => {
+                            if (i >= lastAnswers.length) {
+                                return (
+                                    <li
+                                        aria-hidden="true"
+                                        class="size-5 rounded-full border-3 border-paper-deep max-[360px]:size-4 sm:size-6"
+                                    />
+                                );
+                            }
+                            const wasCorrect = lastAnswers[i] === "c";
+                            return (
+                                <li
+                                    class:list={[
+                                        "grid size-5 place-items-center rounded-full text-paper max-[360px]:size-4 sm:size-6",
+                                        wasCorrect
+                                            ? "bg-primary"
+                                            : "bg-secondary",
+                                    ]}
+                                >
+                                    <span class="sr-only">
+                                        {wasCorrect ? "Correct" : "Wrong"}
+                                    </span>
+                                    <svg
+                                        aria-hidden="true"
+                                        viewBox="0 0 12 12"
+                                        class="size-3"
+                                    >
+                                        <path
+                                            d={
+                                                wasCorrect
+                                                    ? "M1.5 6.5l3 3 6-7"
+                                                    : "M2 2l8 8M10 2l-8 8"
+                                            }
+                                            fill="none"
+                                            stroke="currentColor"
+                                            stroke-width="2"
+                                            stroke-linecap="round"
+                                            stroke-linejoin="round"
+                                        ></path>
+                                    </svg>
+                                </li>
+                            );
+                        })}
+                    </ol>
+                    <div
+                        class:list={[
+                            "flex items-center gap-4 text-center font-semibold max-md:col-span-2 max-md:[&>a]:flex-1 md:justify-self-end",
+                            !answered && "invisible",
+                        ]}
+                    >
+                        <a
+                            href={`/types?game=${game.id}&pokemon=${defend}#side-pokemon`}
+                            class="text-sm underline underline-offset-3"
+                        >
+                            Matchups{" "}
+                            <span class="sr-only">of {defender.name}</span>
+                        </a>
+                        <a
+                            href={`${link({ streak: String(streak), last: lastAnswers, random: "" })}#question`}
+                            class="rounded-full border-6 border-secondary bg-paper px-4.5 py-1.5"
+                        >
+                            Next
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        {game.abilities && (
+            <p class="-mt-3 text-center text-sm text-ink-muted">
+                Abilities are not counted.
+            </p>
+        )}
+    </div>
+</Layout>

@@ -127,3 +127,21 @@ export function defences(game, types) {
     }
     return multipliers;
 }
+
+/**
+ * @param {string} game
+ * @param {Record<string, string[]>} defenders
+ * @param {number[]} multipliers
+ */
+export function pickMatchup(game, defenders, multipliers) {
+    // Over half of all matchups are normal damage, so the multiplier is picked first.
+    const wanted = multipliers[Math.floor(Math.random() * multipliers.length)];
+    let defend, attackers;
+    do {
+        [defend] = pickRandom(defenders, 1);
+        const taken = defences(game, defenders[defend]);
+        attackers = Object.keys(taken).filter((type) => taken[type] === wanted);
+    } while (attackers.length === 0);
+    const attack = attackers[Math.floor(Math.random() * attackers.length)];
+    return { attack, defend };
+}
