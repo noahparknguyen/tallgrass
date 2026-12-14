@@ -1,5 +1,6 @@
 ---
 import { Font } from "astro:assets";
+import PokemonArtwork from "../components/PokemonArtwork.astro";
 import "../styles/global.css";
 
 // Only for making the share images in development. Each image is screenshotted at its exact size.
@@ -55,14 +56,12 @@ if (import.meta.env.PROD) {
             <p class="rounded-full border-12 border-secondary px-12 pt-1 pb-3 font-serif text-7xl font-bold">
                 Tallgrass
             </p>
-            <div class="grid w-full grid-cols-[1fr_auto_1fr] items-center gap-12">
-                <div class="flex flex-col items-center rounded-[48px] border-12 border-primary p-6">
-                    <img
-                        src="/artwork/jolteon.webp"
-                        alt=""
-                        width="475"
-                        height="475"
-                        class="size-56"
+            <div class="grid w-full grid-cols-[1fr_auto_1fr] items-center gap-8">
+                <div class="flex flex-col items-center rounded-[48px] border-12 border-primary p-3">
+                    <PokemonArtwork
+                        id="jolteon"
+                        types={["electric"]}
+                        class="h-58 w-full rounded-3xl"
                     />
                     <p class="mt-2 text-4xl font-semibold">Jolteon</p>
                 </div>
@@ -77,13 +76,11 @@ if (import.meta.env.PROD) {
                     </p>
                     <p class="font-serif text-3xl italic">Base stat total</p>
                 </div>
-                <div class="flex flex-col items-center rounded-[48px] border-12 border-secondary p-6">
-                    <img
-                        src="/artwork/magneton.webp"
-                        alt=""
-                        width="475"
-                        height="475"
-                        class="size-56"
+                <div class="flex flex-col items-center rounded-[48px] border-12 border-secondary p-3">
+                    <PokemonArtwork
+                        id="magneton"
+                        types={["electric", "steel"]}
+                        class="h-58 w-full rounded-3xl"
                     />
                     <p class="mt-2 text-4xl font-semibold">Magneton</p>
                 </div>
