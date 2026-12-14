@@ -104,22 +104,45 @@ The team page is at `/team`. It holds a team of up to six Pokémon, for one game
 
 ## The quiz page
 
-The quiz is at `/quiz`. It asks how much damage an attacking type does to a Pokémon.
+The quiz is at `/quiz`. It holds two quizzes: Types and Stats. Types asks how much damage an attacking type does to a Pokémon. Stats asks which Pokémon has the highest stat.
 
-- **Game selector.** The same one as on the compare page. The type chart and the Pokémon come from the chosen game.
-- **Levels.** A row of links chooses one of three.
+Both quizzes share these:
+
+- **Game selector.** The same one as on the compare page. The type chart, the Pokémon, and their stats come from the chosen game.
+- **Menus.** One row of links chooses the quiz, and another chooses the level. They sit side by side on a wide screen, and stack on a phone.
+- **Answering.** The correct answer turns green, and a wrong choice turns rust. The result starts with "Correct." or "Wrong."
+- **Streak.** A large number counts correct answers, such as "4 in a row". It is green, or gray at 0. A wrong answer, a new game, quiz, or level, or the random button starts it over.
+- **Last five answers.** A row of five balls beside the streak, oldest first. A correct answer is a green tick, and a wrong one is a rust cross. Whatever starts the streak over also clears the row, except a wrong answer.
+- **Random.** The random button shows a new question in the same game, quiz, and level.
+- **Shareable.** The game, the quiz, the level, the question, the streak, and the last five answers are kept in the URL.
+
+### Types
+
+- **Levels.** There are three.
     - **Easy:** a Pokémon with one type. The answers are 0×, ½×, 1×, and 2×. In some games, no Pokémon has only a certain type, such as Flying in Emerald, so that type never defends.
     - **Medium:** a Pokémon with two types. The answers add ¼× and 4×.
     - **Hard:** any Pokémon. Its types are hidden until the question is answered. The answers are the same as on Medium.
 - **Scene.** The question names the attacking type on a badge in its colour. The Pokémon stands in front of rings in the attacking type's colour. Its name and types are in the top corner. A large "?" in the bottom corner turns into the multiplier.
 - **Questions.** The multiplier is picked first, then a matchup that fits it, so each answer is equally likely. Otherwise, over half of the answers would be 1×.
-- **Answering.** The correct answer turns green, and a wrong choice turns rust. A message describes the hit in the games' own words, such as "It's super effective!" The games have no message for 1×, so it reads "It does normal damage." It starts with "Correct." or "Wrong."
-- **Streak.** A large number counts correct answers, such as "4 in a row". It is green, or gray at 0. A wrong answer, a new game, a new level, or the random button starts it over.
-- **Last five answers.** A row of five balls beside the streak, oldest first. A correct answer is a green tick, and a wrong one is a rust cross. Whatever starts the streak over also clears the row, except a wrong answer.
+- **Result.** A message describes the hit in the games' own words, such as "It's super effective!" The games have no message for 1×, so it reads "It does normal damage."
 - **Matchups.** After an answer, a link opens the Pokémon's matchups on the type chart page, in the same game.
-- **Random.** The random button shows a new question in the same game and level.
 - **Abilities.** They are not counted, and a note says so.
-- **Shareable.** The game, the level, the question, the streak, and the last five answers are kept in the URL.
+
+### Stats
+
+- **Levels.** There are four. The lead is how far the winner can be above each of the others.
+
+    | Level  | Pokémon | Compares        | Lead      |
+    | ------ | ------- | --------------- | --------- |
+    | Easy   | 2       | Base stat total | 40 to 120 |
+    | Medium | 2       | One stat        | 5 to 25   |
+    | Hard   | 4       | Base stat total | 30 to 120 |
+    | Expert | 4       | One stat        | 5 to 20   |
+
+- **Cards.** Each Pokémon is a card, with its artwork in front of rings in the colours of its types. The card itself is the answer. A "?" under each name turns into the number. Four cards sit in one row on a wide screen, and in two rows on a phone.
+- **Questions.** The winner is picked first, then the others from those slightly below it. Two random Pokémon are often too far apart to be a question. The winner is never tied, and two forms of one Pokémon never appear together. The cards are in alphabetical order.
+- **Result.** It names the winner and its lead over second place, such as "It's Umbreon, by 45."
+- **Compare.** After an answer, a link opens the winner on the compare page, in the same game. It stands beside the wrong choice, or beside second place if the answer was correct.
 
 ## Site-wide
 
@@ -144,7 +167,6 @@ A script downloads the data and images from [PokéAPI](https://pokeapi.co/) ahea
 Not decided yet.
 
 - **Pokédex.** Every Pokémon in one table, with sorting and filtering.
-- **Stat quiz.** A second quiz on the quiz page. Guess which Pokémon has the higher stat. Easy: two Pokémon, base stat total. Medium: two Pokémon, any stat. Hard: four Pokémon, any stat.
 
 ## Left out
 
