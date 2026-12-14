@@ -293,15 +293,14 @@ const heading = `Team${inGame}`;
                     >
                         {panel.title}
                     </h2>
-                    <p class="mt-1 mb-3 text-center font-semibold text-balance">
-                        {panel.summary}{" "}
-                        <span class="capitalize">
-                            {panel.rows
-                                .filter((row) => row.problem)
-                                .map((row) => row.type)
-                                .join(", ") || "—"}
-                        </span>
-                    </p>
+                    <div class="mt-1 mb-3 flex flex-wrap content-start items-center justify-center gap-1 font-semibold">
+                        <p class="mr-1">{panel.summary}</p>
+                        {panel.rows.some((row) => row.problem)
+                            ? panel.rows
+                                  .filter((row) => row.problem)
+                                  .map((row) => <TypeBadge type={row.type} />)
+                            : "—"}
+                    </div>
                     <table class="w-full table-fixed border-separate border-spacing-1 text-center">
                         <thead>
                             <tr>
