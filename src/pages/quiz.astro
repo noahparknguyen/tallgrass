@@ -94,7 +94,13 @@ function effect() {
     return correct > 1 ? "It's super effective!" : "It's not very effective…";
 }
 
-const rings = [350, 326, 270, 246, 190, 166, 136];
+// On phones, size-139 keeps the edges of the rings off the corners at common widths.
+const rings = [
+    { inner: 136, outer: 166 },
+    { inner: 190, outer: 246 },
+    { inner: 270, outer: 326 },
+    { inner: 350, outer: 600 },
+];
 
 const labels: Record<number, string> = {
     0: "0×",
@@ -159,17 +165,18 @@ const heading = `Type quiz${inGame}`;
         >
             <div
                 style={`--type: var(--color-type-${attack})`}
-                class="relative h-80 overflow-hidden rounded-3xl bg-(--type) md:h-88"
+                class="relative h-80 overflow-hidden rounded-3xl md:h-88"
             >
                 <svg
                     aria-hidden="true"
                     viewBox="-384 -384 768 768"
-                    class="absolute top-[60%] left-1/2 size-134 max-w-none -translate-1/2 md:top-1/2 md:size-192"
+                    class="absolute top-[60%] left-1/2 size-139 max-w-none -translate-1/2 overflow-visible md:top-1/2 md:size-192"
                 >
-                    {rings.map((radius, i) => (
+                    {rings.map(({ inner, outer }) => (
                         <circle
-                            r={radius}
-                            class={i % 2 === 0 ? "fill-paper" : "fill-(--type)"}
+                            r={(inner + outer) / 2}
+                            stroke-width={outer - inner}
+                            class="fill-none stroke-(--type)"
                         />
                     ))}
                 </svg>
