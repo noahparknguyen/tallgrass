@@ -5,15 +5,16 @@ interface Props {
     game: string;
     keep: Record<string, string | null>;
     random: string;
+    anchor?: string;
 }
 
-const { game, keep, random } = Astro.props;
+const { game, keep, random, anchor = "" } = Astro.props;
 ---
 
 <div class="flex w-full flex-wrap items-center justify-center gap-3">
     <form
         method="get"
-        action={Astro.url.pathname}
+        action={`${Astro.url.pathname}${anchor}`}
         class="contents sm:flex sm:items-center sm:gap-3"
     >
         <label for="game" class="sr-only">
@@ -54,7 +55,7 @@ const { game, keep, random } = Astro.props;
         </button>
     </form>
     <a
-        href={random}
+        href={`${random}${anchor}`}
         class="rounded-full border-6 border-secondary bg-paper px-4.5 py-1.5 font-semibold"
     >
         Random

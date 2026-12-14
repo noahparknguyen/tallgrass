@@ -16,7 +16,7 @@ import {
     ranking,
     searchNote,
     statNames,
-    type Pokemon,
+    statValue,
 } from "../lib/pokemon.js";
 
 const params = Astro.url.searchParams;
@@ -121,14 +121,8 @@ const sides = [
     },
 ];
 
-function total(p: Pokemon | null) {
-    return p
-        ? Object.values(p.stats).reduce((sum, value) => sum + value, 0)
-        : null;
-}
-
-const bstA = total(a.pokemon);
-const bstB = total(b.pokemon);
+const bstA = a.pokemon && statValue(a.pokemon, "total");
+const bstB = b.pokemon && statValue(b.pokemon, "total");
 
 const rows = [
     ...stats.map((key) => ({

@@ -32,12 +32,16 @@ export async function loadGame(id) {
     return (await load()).default;
 }
 
+function pickOne(list) {
+    return list[Math.floor(Math.random() * list.length)];
+}
+
 export function pickRandom(pokemon, count) {
     const ids = Object.keys(pokemon);
     // A set ignores repeats, so no Pokémon is picked twice.
     const picked = new Set();
     while (picked.size < count) {
-        picked.add(ids[Math.floor(Math.random() * ids.length)]);
+        picked.add(pickOne(ids));
     }
     return [...picked];
 }
@@ -95,6 +99,14 @@ export function searchNote(result, inGame) {
     return null;
 }
 
+/** @param {Pokemon} pokemon */
+export function statValue(pokemon, stat) {
+    if (stat === "total") {
+        return Object.values(pokemon.stats).reduce((sum, n) => sum + n, 0);
+    }
+    return pokemon.stats[stat];
+}
+
 export function percentBeaten(pokemon, stat, value) {
     const values = Object.values(pokemon).map((p) => p.stats[stat]);
     const beaten = values.filter((other) => other < value);
@@ -135,13 +147,46 @@ export function defences(game, types) {
  */
 export function pickMatchup(game, defenders, multipliers) {
     // Over half of all matchups are normal damage, so the multiplier is picked first.
-    const wanted = multipliers[Math.floor(Math.random() * multipliers.length)];
+    const wanted = pickOne(multipliers);
     let defend, attackers;
     do {
         [defend] = pickRandom(defenders, 1);
         const taken = defences(game, defenders[defend]);
         attackers = Object.keys(taken).filter((type) => taken[type] === wanted);
     } while (attackers.length === 0);
-    const attack = attackers[Math.floor(Math.random() * attackers.length)];
-    return { attack, defend };
+    return { attack: pickOne(attackers), defend };
+}
+
+/**
+ * @param {Record<string, Pokemon>} pokemon
+ * @param {string[]} stats
+ * @param {number} count
+ * @param {{ min: number, max: number }} lead
+ */
+export function pickStatRound(pokemon, stats, count, lead) {
+    let stat, picked;
+    do {
+        stat = pickOne(stats);
+        // The winner is picked first, then the others from those slightly below it.
+        const [winner] = pickRandom(pokemon, 1);
+        const best = statValue(pokemon[winner], stat);
+        const close = Object.keys(pokemon).filter((id) => {
+            const gap = best - statValue(pokemon[id], stat);
+            return gap >= lead.min && gap <= lead.max;
+        });
+        picked = [winner];
+        while (picked.length < count) {
+            // Forms of one Pokémon share a Pokédex number, and only one can appear.
+            const taken = picked.map((id) => pokemon[id].dex);
+            const rivals = close.filter(
+                (id) => !taken.includes(pokemon[id].dex),
+            );
+            if (rivals.length === 0) {
+                break;
+            }
+            picked.push(pickOne(rivals));
+        }
+    } while (picked.length < count);
+    // Alphabetical order, so the winner is not always first.
+    return { stat, ids: picked.sort() };
 }
