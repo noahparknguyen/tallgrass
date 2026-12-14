@@ -1,0 +1,38 @@
+---
+interface Props {
+    id: string;
+    types: string[];
+    class?: string;
+}
+
+const { id, types, class: className } = Astro.props;
+const [first, second = first] = types;
+
+const rings = [
+    { radius: 148, fill: "fill-paper" },
+    { radius: 130, fill: "fill-(--second)" },
+    { radius: 104, fill: "fill-paper" },
+];
+---
+
+<div
+    style={`--first: var(--color-type-${first}); --second: var(--color-type-${second})`}
+    class:list={["@container relative overflow-hidden bg-(--first)", className]}
+>
+    <svg
+        aria-hidden="true"
+        viewBox="-148 -148 296 296"
+        class="absolute top-1/2 left-1/2 size-37 max-w-none -translate-1/2 @3xs:size-74"
+    >
+        {rings.map(({ radius, fill }) => (
+            <circle r={radius} class={fill} />
+        ))}
+    </svg>
+    <img
+        src={`/artwork/${id}.webp`}
+        alt=""
+        width="475"
+        height="475"
+        class="absolute top-1/2 left-1/2 size-23 -translate-1/2 @3xs:size-46"
+    />
+</div>
