@@ -356,8 +356,11 @@ const heading = `Team${inGame}`;
                                                 ],
                                             ]}
                                         >
-                                            {value !== 1 &&
-                                                (fractions[value] ?? value)}
+                                            {value === 1 ? (
+                                                <span class="sr-only">1</span>
+                                            ) : (
+                                                (fractions[value] ?? value)
+                                            )}
                                         </td>
                                     ))}
                                     {Array.from(

@@ -192,7 +192,7 @@ if (result.pokemon) {
                     role="region"
                     aria-labelledby="chart-title"
                     tabindex="0"
-                    class="overflow-x-auto rounded-r-3xl py-2 pr-1.5 pointer-coarse:scrollbar-none"
+                    class="relative overflow-x-auto rounded-r-3xl py-2 pr-1.5 pointer-coarse:scrollbar-none"
                 >
                     <table class="-ml-1 w-[calc(100%+(--spacing(1)))] min-w-200 table-fixed border-separate border-spacing-1 text-center sm:min-w-0">
                         <thead>
@@ -233,7 +233,13 @@ if (result.pokemon) {
                                                         "bg-paper-deep",
                                                 ]}
                                             >
-                                                {cell?.text}
+                                                {cell ? (
+                                                    cell.text
+                                                ) : (
+                                                    <span class="sr-only">
+                                                        1
+                                                    </span>
+                                                )}
                                             </td>
                                         );
                                     })}
