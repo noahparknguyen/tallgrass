@@ -571,7 +571,10 @@ const canonical = comparison(
                 id="ranking"
                 class="mt-4 grid scroll-mt-4 gap-4 sm:col-span-2 sm:grid-cols-2 lg:col-span-3"
             >
-                <ul class="mx-auto flex gap-1 rounded-full border-6 border-ink-muted p-1 sm:col-span-2">
+                <ul
+                    aria-label="Stat"
+                    class="mx-auto flex gap-1 rounded-full border-6 border-ink-muted p-1 sm:col-span-2"
+                >
                     {stats.map((key) => (
                         <li>
                             <a
