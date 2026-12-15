@@ -6,8 +6,12 @@ const headers = {
     "X-Content-Type-Options": "nosniff",
 };
 
-export async function onRequest(_context, next) {
-    const response = await next();
+export async function onRequest(context, next) {
+    // A control character in an edited address, such as %00, would be copied into the page as invalid HTML.
+    const { pathname, search } = context.url;
+    const clean = search.replace(/%(?:[01][0-9a-f]|7f)/gi, "");
+    const response =
+        clean === search ? await next() : context.redirect(pathname + clean);
     // The development server needs scripts that this policy blocks.
     if (import.meta.env.PROD) {
         for (const [name, value] of Object.entries(headers)) {
