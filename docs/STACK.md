@@ -38,9 +38,15 @@ The site is deployed to [Cloudflare Workers](https://developers.cloudflare.com/w
 
 Every response carries three security headers. They are set in two places, with the same values, since Cloudflare applies `public/_headers` [only to static files](https://developers.cloudflare.com/workers/static-assets/headers/). `src/middleware.js` adds them to the pages rendered in the Worker.
 
-- `Content-Security-Policy` only allows files from the site itself. It allows inline styles, which set the width of each stat bar. No script may run inline, including the bot detection script that Cloudflare adds to pages.
+- `Content-Security-Policy` only allows files from the site itself. It allows inline styles, which set values worked out on the server: the width of each stat bar, the type colours behind each Pokémon, the header's landscape, and how far each sprite in the header is lowered to stand on the grass. No script may run inline, including the bot detection script that Cloudflare adds to pages.
 - `Strict-Transport-Security` makes browsers use HTTPS for a year after each visit.
 - `X-Content-Type-Options` stops browsers from guessing a file's type.
+
+The other headers that the [HTTP Observatory](https://developer.mozilla.org/en-US/observatory) checks are left out:
+
+- `Referrer-Policy` would repeat the [browser default](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Referrer-Policy), which only tells other sites the address of the site, not the page.
+- Subresource Integrity checks scripts from other sites, and Tallgrass loads none.
+- The `Cross-Origin-*` headers isolate a page from other sites. Only pages with private files or powerful browser features need them.
 
 The adapter's two default bindings are turned off in `astro.config.mjs`, since Tallgrass uses neither:
 

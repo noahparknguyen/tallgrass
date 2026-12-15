@@ -111,7 +111,7 @@ Both quizzes share these:
 - **Game selector.** The same one as on the compare page. The type chart, the Pokémon, and their stats come from the chosen game.
 - **Menus.** One row of links chooses the quiz, and another chooses the level. They sit side by side on a wide screen, and stack on a phone.
 - **Answering.** The correct answer turns green, and a wrong choice turns rust. The result starts with "Correct." or "Wrong."
-- **Streak.** A large number counts correct answers, such as "4 in a row". It is green, or gray at 0. A wrong answer, a new game, quiz, or level, or the random button starts it over.
+- **Streak.** A large number counts correct answers, such as "4 in a row". It is green, or grey at 0. A wrong answer, a new game, quiz, or level, or the random button starts it over.
 - **Last five answers.** A row of five balls beside the streak, oldest first. A correct answer is a green tick, and a wrong one is a rust cross. Whatever starts the streak over also clears the row, except a wrong answer.
 - **Random.** The random button shows a new question in the same game, quiz, and level.
 - **Shareable.** The game, the quiz, the level, the question, the streak, and the last five answers are kept in the URL.
@@ -150,7 +150,7 @@ Both quizzes share these:
 - **Border colours.** Each colour has one meaning, so a new page follows the same rule.
     - Pokémon take turns: green first, then rust. A box about one Pokémon uses that Pokémon's colour, and so does its search box.
     - The game selector is green, and buttons are rust.
-    - Gray is for a box that is not about one Pokémon, such as the stat comparison, the team's grids, and the type chart.
+    - Grey is for a box that is not about one Pokémon, such as the stat comparison, the team's grids, and the type chart.
     - The empty team slots after the next one are pale.
 - **Team banner.** The sprites of the saved team stand on the grass in the header, on every page. They fill up as the team does, and a click opens the team page. They are at double size, or at their own size on a phone, where they overlap.
 - **Navigation.** Links to each page sit below the header, with the current page underlined. A "Skip to content" link appears when reached with the keyboard.
@@ -162,12 +162,6 @@ Both quizzes share these:
 
 A script downloads the data and images from [PokéAPI](https://pokeapi.co/) ahead of time, so pages never call PokéAPI. The format and the script's rules are in [DATA.md](DATA.md).
 
-## Ideas under discussion
-
-Not decided yet.
-
-- **Pokédex.** Every Pokémon in one table, with sorting and filtering.
-
 ## Left out
 
 These are left out to keep the site small. Each may be reconsidered later.
@@ -178,3 +172,5 @@ These are left out to keep the site small. Each may be reconsidered later.
 - Evolution details.
 - STAB coverage for one Pokémon on the type chart page. Each of its types is already a row in the chart.
 - A second stat layout, with labels on the left and one bar per Pokémon. It repeats the stat comparison.
+- A Pokédex, with every Pokémon in one table. The stat rankings on the compare page already sort Pokémon by each stat.
+- A link on the compare page's cards that adds the Pokémon to the team.

@@ -36,7 +36,7 @@ Every resource used in the development of this project.
 
 ## Data
 
-- **[PokéAPI](https://github.com/PokeAPI/pokeapi)** by Paul Hallett and the PokéAPI contributors ([BSD-3-Clause](https://github.com/PokeAPI/pokeapi/blob/master/LICENSE.md)). The source of every Pokémon's stats, types, and abilities.
+- **[PokéAPI](https://github.com/PokeAPI/pokeapi)** by Paul Hallett and the PokéAPI contributors ([BSD-3-Clause](https://github.com/PokeAPI/pokeapi/blob/master/LICENSE.md)). The source of every Pokémon's stats, types, and abilities. The data was downloaded in December 2026.
 - **[PokéAPI sprites](https://github.com/PokeAPI/sprites)** by the PokéAPI contributors ([CC0](https://github.com/PokeAPI/sprites/blob/master/LICENCE.txt)). The source of the artwork and sprites. The images themselves are copyright The Pokémon Company.
 - **[PokéAPI documentation](https://github.com/PokeAPI/pokeapi.co/blob/master/src/content/docs/v2/index.mdx)** by the PokéAPI contributors. The fair use policy and request rules the data script follows.
 - **[Type chart](https://pokemondb.net/type)** on Pokémon Database. Its list of type chart changes, used to check the type chart for each game.

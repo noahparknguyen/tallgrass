@@ -25,7 +25,7 @@ Fix every finding before deploying, polish included. One that cannot be fixed is
 ## 2. Run the automated checks
 
 - [ ] **Types:** `pnpm astro check` reports nothing.
-- [ ] **Dependencies:** `pnpm audit` reports nothing that the site uses.
+- [ ] **Dependencies:** `pnpm audit` reports nothing that the site uses. The `css-what` warnings come from `svgo`, which Astro only runs when SVG optimization is turned on. Tallgrass does not turn it on.
 - [ ] **HTML:** every built page passes the [Nu HTML Checker](https://validator.w3.org/nu/). Pages from the dev server include local file paths.
 - [ ] **Links:** every link and anchor leads somewhere, including those in `RESOURCES.md`.
 - [ ] **Data:** every Pokémon in every game loads, and has its artwork and sprite.
