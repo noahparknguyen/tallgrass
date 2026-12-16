@@ -292,7 +292,7 @@ const canonical = comparison(
                                         </span>
                                     </a>
                                     {result.pokemon.abilities.length > 0 && (
-                                        <ul class="flex flex-wrap gap-x-3 text-sm max-sm:pr-2 max-sm:pb-2 sm:flex-col sm:justify-center sm:px-3 lg:flex-row">
+                                        <ul role="list" class="flex flex-wrap gap-x-3 text-sm max-sm:pr-2 max-sm:pb-2 sm:flex-col sm:justify-center sm:px-3 lg:flex-row">
                                             {result.pokemon.abilities.map(
                                                 (ability) => (
                                                     <li>
@@ -309,7 +309,7 @@ const canonical = comparison(
                                         </ul>
                                     )}
                                     {result.pokemon.forms.length > 1 && (
-                                        <ul class="col-span-2 flex flex-wrap gap-2 px-2 pb-2 sm:mt-auto sm:justify-center sm:pb-0">
+                                        <ul role="list" class="col-span-2 flex flex-wrap gap-2 px-2 pb-2 sm:mt-auto sm:justify-center sm:pb-0">
                                             {result.pokemon.forms.map(
                                                 (form) => (
                                                     <li>
@@ -572,6 +572,7 @@ const canonical = comparison(
                 class="mt-4 grid scroll-mt-4 gap-4 sm:col-span-2 sm:grid-cols-2 lg:col-span-3"
             >
                 <ul
+                    role="list"
                     aria-label="Stat"
                     class="mx-auto flex gap-1 rounded-full border-6 border-ink-muted p-1 sm:col-span-2"
                 >
@@ -610,7 +611,7 @@ const canonical = comparison(
                         </p>
                         <div class="mx-auto h-138 max-w-95 max-md:text-sm">
                             {result.pokemon && (
-                                <ol class="flex flex-col gap-2 tabular-nums">
+                                <ol role="list" class="flex flex-col gap-2 tabular-nums">
                                     {ranking(pokemon, stat, result.query).map(
                                         (listed) => (
                                             <li

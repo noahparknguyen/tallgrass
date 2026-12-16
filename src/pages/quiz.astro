@@ -293,6 +293,7 @@ const menus = [
         <div id="menus" class="flex scroll-mt-4 flex-wrap justify-center gap-3">
             {menus.map(({ label, current, items }) => (
                 <ul
+                    role="list"
                     aria-label={label}
                     class="flex gap-1 rounded-full border-6 border-ink-muted p-1"
                 >
@@ -381,6 +382,7 @@ const menus = [
                             )}
                         </div>
                         <ul
+                            role="list"
                             aria-label="Answers"
                             class="flex justify-center gap-1.5 sm:gap-3"
                         >
@@ -428,6 +430,7 @@ const menus = [
                         )}
                     </div>
                     <ul
+                        role="list"
                         aria-label="Answers"
                         class:list={[
                             "grid grid-cols-2 gap-1.5",
@@ -491,6 +494,7 @@ const menus = [
                     <span class="italic sm:text-lg">in a row</span>
                 </p>
                 <ol
+                    role="list"
                     aria-label="Last five answers"
                     class="flex gap-1 max-[360px]:gap-0.5"
                 >
