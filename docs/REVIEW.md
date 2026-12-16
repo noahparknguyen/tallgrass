@@ -36,7 +36,7 @@ Fix every finding before deploying, polish included. One that cannot be fixed is
 - [ ] **Layout shift:** nothing moves as a page loads.
 - [ ] **States:** first visit, blank side, no match, one match, many matches, ties, forms, and games without abilities.
 - [ ] **Bad input:** unknown games, stats, and Pokémon, unusual characters, a long search without spaces, and an edited cookie.
-- [ ] **Keyboard:** everything can be reached and used, in a sensible order, with a visible focus.
+- [ ] **Keyboard:** a skip link leads past the header, and everything can be reached and used, in a sensible order, with a visible focus.
 - [ ] **Screen readers:** headings, landmarks, labels, and link names make sense on their own.
 - [ ] **Vision:** contrast, 400% zoom, and forced colours.
 - [ ] **Touch:** targets are [at least 24 by 24 pixels](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html), or spaced apart.
@@ -59,7 +59,8 @@ Test the built site, with `pnpm build` and `pnpm preview`. Stop the dev server f
 Then run `pnpm run deploy`, and check the live site:
 
 - [ ] **Pages:** the same checks as above, on the live address.
-- [ ] **Headers:** the [HTTP Observatory](https://developer.mozilla.org/en-US/observatory) reports nothing new.
+- [ ] **Headers:** the [HTTP Observatory](https://developer.mozilla.org/en-US/observatory) grades the site A+.
 - [ ] **Console:** the only error is Cloudflare's bot detection script, which the security policy blocks.
+- [ ] **Profiles:** if the change is worth mentioning, every place in the portfolio's [update list](https://github.com/noahparknguyen/portfolio/blob/main/docs/UPDATING.md) is updated.
 
 If the live site is broken, `pnpm exec wrangler rollback` restores the version before it ([rollbacks](https://developers.cloudflare.com/workers/versions-and-deployments/rollbacks/)).
