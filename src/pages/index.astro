@@ -8,15 +8,15 @@ import SearchPrompt from "../components/SearchPrompt.astro";
 import TypeBadge from "../components/TypeBadge.astro";
 import games from "../data/games.json";
 import {
-    findPokemon,
-    listMatches,
-    loadGame,
-    percentBeaten,
-    pickRandom,
-    ranking,
-    searchNote,
-    statNames,
-    statValue,
+  findPokemon,
+  listMatches,
+  loadGame,
+  percentBeaten,
+  pickRandom,
+  ranking,
+  searchNote,
+  statNames,
+  statValue,
 } from "../lib/pokemon.js";
 
 const params = Astro.url.searchParams;
@@ -28,631 +28,570 @@ const stats = Object.keys(Object.values(pokemon)[0].stats);
 const stat = stats.find((key) => key === params.get("stat")) ?? "spe";
 
 function comparison(a: string | null, b: string | null) {
-    const url = new URL("/", Astro.url);
-    if (game.id !== "latest") {
-        url.searchParams.set("game", game.id);
-    }
-    if (a) {
-        url.searchParams.set("a", a);
-    }
-    if (b) {
-        url.searchParams.set("b", b);
-    }
-    if (stat !== "spe") {
-        url.searchParams.set("stat", stat);
-    }
-    return url.pathname + url.search;
+  const url = new URL("/", Astro.url);
+  if (game.id !== "latest") {
+    url.searchParams.set("game", game.id);
+  }
+  if (a) {
+    url.searchParams.set("a", a);
+  }
+  if (b) {
+    url.searchParams.set("b", b);
+  }
+  if (stat !== "spe") {
+    url.searchParams.set("stat", stat);
+  }
+  return url.pathname + url.search;
 }
 
 if (Astro.url.search === "") {
-    const last = Astro.cookies.get("comparison")?.value ?? "";
-    // A cookie can be edited, so only an address on this page is followed.
-    const valid = /^\/\?[\w=&-]+$/.test(last);
-    return Astro.redirect(
-        valid ? last : "/?game=firered-leafgreen&a=jolteon&b=magneton",
-    );
+  const last = Astro.cookies.get("comparison")?.value ?? "";
+  // A cookie can be edited, so only an address on this page is followed.
+  const valid = /^\/\?[\w=&-]+$/.test(last);
+  return Astro.redirect(
+    valid ? last : "/?game=firered-leafgreen&a=jolteon&b=magneton",
+  );
 }
 
 if (params.has("random")) {
-    const [randomA, randomB] = pickRandom(pokemon, 2);
-    return Astro.redirect(comparison(randomA, randomB));
+  const [randomA, randomB] = pickRandom(pokemon, 2);
+  return Astro.redirect(comparison(randomA, randomB));
 }
 
 const a = findPokemon(pokemon, params.get("a"));
 const b = findPokemon(pokemon, params.get("b"));
 
 if (a.ids.length === 1 || b.ids.length === 1) {
-    const url = new URL(Astro.url);
-    if (a.ids.length === 1) {
-        url.searchParams.set("a", a.ids[0]);
-    }
-    if (b.ids.length === 1) {
-        url.searchParams.set("b", b.ids[0]);
-    }
-    return Astro.redirect(url.pathname + url.search);
+  const url = new URL(Astro.url);
+  if (a.ids.length === 1) {
+    url.searchParams.set("a", a.ids[0]);
+  }
+  if (b.ids.length === 1) {
+    url.searchParams.set("b", b.ids[0]);
+  }
+  return Astro.redirect(url.pathname + url.search);
 }
 
 if (a.pokemon && b.pokemon) {
-    Astro.cookies.set("comparison", comparison(a.query, b.query), {
-        path: "/",
-        httpOnly: true,
-        sameSite: "lax",
-        secure: true,
-    });
+  Astro.cookies.set("comparison", comparison(a.query, b.query), {
+    path: "/",
+    httpOnly: true,
+    sameSite: "lax",
+    secure: true,
+  });
 }
 
 const inGame = game.id === "latest" ? "" : ` in ${game.name}`;
 
 function link(side: string, id: string) {
-    const url = new URL(Astro.url);
-    url.searchParams.set(side, id);
-    return `${url.pathname}${url.search}#side-${side}`;
+  const url = new URL(Astro.url);
+  url.searchParams.set(side, id);
+  return `${url.pathname}${url.search}#side-${side}`;
 }
 
 function statLink(key: string) {
-    const url = new URL(Astro.url);
-    url.searchParams.set("stat", key);
-    return `${url.pathname}${url.search}#ranking`;
+  const url = new URL(Astro.url);
+  url.searchParams.set("stat", key);
+  return `${url.pathname}${url.search}#ranking`;
 }
 
 const sides = [
-    {
-        id: "a",
-        other: "b",
-        label: "First Pokémon",
-        result: a,
-        colour: "primary" as const,
-        border: "border-primary",
-        fill: "bg-primary",
-        searchPlace:
-            "sm:col-start-1 sm:row-start-1 lg:scroll-mt-10 lg:self-end",
-        cardPlace: "sm:col-start-1 sm:row-start-2",
-    },
-    {
-        id: "b",
-        other: "a",
-        label: "Second Pokémon",
-        result: b,
-        colour: "secondary" as const,
-        border: "border-secondary",
-        fill: "bg-secondary",
-        searchPlace:
-            "mt-4 sm:col-start-2 sm:row-start-1 sm:mt-0 lg:col-start-3 lg:scroll-mt-10 lg:self-end",
-        cardPlace: "sm:col-start-2 sm:row-start-2 lg:col-start-3",
-    },
+  {
+    id: "a",
+    other: "b",
+    label: "First Pokémon",
+    result: a,
+    colour: "primary" as const,
+    border: "border-primary",
+    fill: "bg-primary",
+    searchPlace: "sm:col-start-1 sm:row-start-1 lg:scroll-mt-10 lg:self-end",
+    cardPlace: "sm:col-start-1 sm:row-start-2",
+  },
+  {
+    id: "b",
+    other: "a",
+    label: "Second Pokémon",
+    result: b,
+    colour: "secondary" as const,
+    border: "border-secondary",
+    fill: "bg-secondary",
+    searchPlace:
+      "mt-4 sm:col-start-2 sm:row-start-1 sm:mt-0 lg:col-start-3 lg:scroll-mt-10 lg:self-end",
+    cardPlace: "sm:col-start-2 sm:row-start-2 lg:col-start-3",
+  },
 ];
 
 const bstA = a.pokemon && statValue(a.pokemon, "total");
 const bstB = b.pokemon && statValue(b.pokemon, "total");
 
 const rows = [
-    ...stats.map((key) => ({
-        label: statNames[key].short,
-        a: a.pokemon?.stats[key] ?? null,
-        b: b.pokemon?.stats[key] ?? null,
-        bar: true,
-    })),
-    { label: "Total", a: bstA, b: bstB, bar: false },
+  ...stats.map((key) => ({
+    label: statNames[key].short,
+    a: a.pokemon?.stats[key] ?? null,
+    b: b.pokemon?.stats[key] ?? null,
+    bar: true,
+  })),
+  { label: "Total", a: bstA, b: bstB, bar: false },
 ];
 
 function compare(a: number | null, b: number | null) {
-    if (a === null || b === null || a === b) {
-        return { winner: null, diff: 0 };
-    }
-    return a > b ? { winner: "a", diff: a - b } : { winner: "b", diff: b - a };
+  if (a === null || b === null || a === b) {
+    return { winner: null, diff: 0 };
+  }
+  return a > b ? { winner: "a", diff: a - b } : { winner: "b", diff: b - a };
 }
 
 const bst = compare(bstA, bstB);
 
 function bstSummary() {
-    if (!a.pokemon || !b.pokemon) {
-        return { sign: "", colour: "", sentence: null };
-    }
-    if (bst.winner === "a") {
-        return {
-            sign: ">",
-            colour: "text-primary",
-            sentence: `${a.pokemon.name} has the higher base stat total, by ${bst.diff}.`,
-        };
-    }
-    if (bst.winner === "b") {
-        return {
-            sign: "<",
-            colour: "text-secondary",
-            sentence: `${b.pokemon.name} has the higher base stat total, by ${bst.diff}.`,
-        };
-    }
+  if (!a.pokemon || !b.pokemon) {
+    return { sign: "", colour: "", sentence: null };
+  }
+  if (bst.winner === "a") {
     return {
-        sign: "=",
-        colour: "text-ink-muted",
-        sentence: `Both have a base stat total of ${bstA}.`,
+      sign: ">",
+      colour: "text-primary",
+      sentence: `${a.pokemon.name} has the higher base stat total, by ${bst.diff}.`,
     };
+  }
+  if (bst.winner === "b") {
+    return {
+      sign: "<",
+      colour: "text-secondary",
+      sentence: `${b.pokemon.name} has the higher base stat total, by ${bst.diff}.`,
+    };
+  }
+  return {
+    sign: "=",
+    colour: "text-ink-muted",
+    sentence: `Both have a base stat total of ${bstA}.`,
+  };
 }
 
 const summary = bstSummary();
 
 function speedSummary() {
-    if (!a.pokemon || !b.pokemon) {
-        return { faster: null, slower: null, diff: 0, tie: null };
-    }
-    const { winner, diff } = compare(a.pokemon.stats.spe, b.pokemon.stats.spe);
-    const sideA = { name: a.pokemon.name, colour: "text-primary" };
-    const sideB = { name: b.pokemon.name, colour: "text-secondary" };
-    if (winner === "a") {
-        return { faster: sideA, slower: sideB, diff, tie: null };
-    }
-    if (winner === "b") {
-        return { faster: sideB, slower: sideA, diff, tie: null };
-    }
-    return { faster: null, slower: null, diff: 0, tie: a.pokemon.stats.spe };
+  if (!a.pokemon || !b.pokemon) {
+    return { faster: null, slower: null, diff: 0, tie: null };
+  }
+  const { winner, diff } = compare(a.pokemon.stats.spe, b.pokemon.stats.spe);
+  const sideA = { name: a.pokemon.name, colour: "text-primary" };
+  const sideB = { name: b.pokemon.name, colour: "text-secondary" };
+  if (winner === "a") {
+    return { faster: sideA, slower: sideB, diff, tie: null };
+  }
+  if (winner === "b") {
+    return { faster: sideB, slower: sideA, diff, tie: null };
+  }
+  return { faster: null, slower: null, diff: 0, tie: a.pokemon.stats.spe };
 }
 
 const speed = speedSummary();
 
 // A full bar is 255, the highest a base stat can be.
 function width(value: number | null) {
-    return `width: ${((value ?? 0) / 255) * 100}%`;
+  return `width: ${((value ?? 0) / 255) * 100}%`;
 }
 
 const heading =
-    a.pokemon && b.pokemon
-        ? `${a.pokemon.name} vs ${b.pokemon.name}${inGame}`
-        : "Compare Pokémon";
+  a.pokemon && b.pokemon
+    ? `${a.pokemon.name} vs ${b.pokemon.name}${inGame}`
+    : "Compare Pokémon";
 const canonical = comparison(
-    a.pokemon ? a.query : null,
-    b.pokemon ? b.query : null,
+  a.pokemon ? a.query : null,
+  b.pokemon ? b.query : null,
 );
 ---
 
 <Layout
-    title={`${heading} · Tallgrass`}
-    description="Select two Pokémon, compare their stats, and pick the best fit for your team."
-    canonical={canonical}
+  title={`${heading} · Tallgrass`}
+  description="Select two Pokémon, compare their stats, and pick the best fit for your team."
+  canonical={canonical}
 >
-    <h1 class="sr-only">{heading}</h1>
-    <section
-        aria-label="Comparison"
-        class="mx-auto mt-1 flex w-full max-w-7xl flex-col items-center gap-6 px-4"
-    >
-        <GameSelector
-            game={game.id}
-            keep={{
-                a: params.get("a"),
-                b: params.get("b"),
+  <h1 class="sr-only">{heading}</h1>
+  <section
+    aria-label="Comparison"
+    class="mx-auto mt-1 flex w-full max-w-7xl flex-col items-center gap-6 px-4"
+  >
+    <GameSelector
+      game={game.id}
+      keep={{
+        a: params.get("a"),
+        b: params.get("b"),
+        stat: params.get("stat"),
+      }}
+      random={`/?game=${game.id}&stat=${stat}&random`}
+    />
+    <PokemonNames pokemon={pokemon} />
+    <div class="grid w-full gap-4 sm:grid-cols-2 lg:grid-cols-[1fr_1.25fr_1fr] lg:gap-x-8">
+      {sides.map(
+        ({
+          id,
+          other,
+          label,
+          result,
+          colour,
+          border,
+          fill,
+          searchPlace,
+          cardPlace,
+        }) => (
+          <>
+            <PokemonSearch
+              name={id}
+              label={label}
+              value={result.pokemon?.name ?? result.query}
+              keep={{
+                game: params.get("game"),
+                [other]: params.get(other),
                 stat: params.get("stat"),
-            }}
-            random={`/?game=${game.id}&stat=${stat}&random`}
-        />
-        <PokemonNames pokemon={pokemon} />
-        <div class="grid w-full gap-4 sm:grid-cols-2 lg:grid-cols-[1fr_1.25fr_1fr] lg:gap-x-8">
-            {sides.map(
-                ({
-                    id,
-                    other,
-                    label,
-                    result,
-                    colour,
-                    border,
-                    fill,
-                    searchPlace,
-                    cardPlace,
-                }) => (
-                    <>
-                        <PokemonSearch
-                            name={id}
-                            label={label}
-                            value={result.pokemon?.name ?? result.query}
-                            keep={{
-                                game: params.get("game"),
-                                [other]: params.get(other),
-                                stat: params.get("stat"),
-                            }}
-                            describedby={
-                                searchNote(result, inGame)
-                                    ? `${id}-note`
-                                    : undefined
-                            }
-                            colour={colour}
-                            class={searchPlace}
-                        />
-                        <article
-                            class:list={[
-                                "grid grid-cols-[7.5rem_1fr] content-center items-center gap-x-4 gap-y-2 rounded-[36px] border-6 p-1.5 sm:flex sm:flex-col sm:gap-3 sm:pb-4 sm:text-center",
-                                border,
-                                cardPlace,
-                            ]}
-                        >
-                            {result.pokemon ? (
-                                <>
-                                    <PokemonArtwork
-                                        id={result.query}
-                                        types={result.pokemon.types}
-                                        class="row-span-4 min-h-38 self-stretch rounded-3xl sm:h-58"
-                                    />
-                                    <div class="max-sm:pt-2 sm:px-3">
-                                        <p class="text-ink-muted tabular-nums">
-                                            #{result.pokemon.dex}
-                                        </p>
-                                        <h2 class="text-xl font-semibold text-balance sm:text-2xl">
-                                            {result.pokemon.name}
-                                        </h2>
-                                    </div>
-                                    <div class="flex flex-wrap gap-1.5 sm:justify-center">
-                                        {result.pokemon.types.map((type) => (
-                                            <TypeBadge type={type} />
-                                        ))}
-                                    </div>
-                                    <a
-                                        href={`/types?game=${game.id}&pokemon=${result.query}#side-pokemon`}
-                                        class="justify-self-start text-sm font-semibold underline underline-offset-3"
-                                    >
-                                        Matchups{" "}
-                                        <span class="sr-only">
-                                            of {result.pokemon.name}
-                                        </span>
-                                    </a>
-                                    {result.pokemon.abilities.length > 0 && (
-                                        <ul role="list" class="flex flex-wrap gap-x-3 text-sm max-sm:pr-2 max-sm:pb-2 sm:flex-col sm:justify-center sm:px-3 lg:flex-row">
-                                            {result.pokemon.abilities.map(
-                                                (ability) => (
-                                                    <li>
-                                                        {ability.name}
-                                                        {ability.hidden && (
-                                                            <span class="text-ink-muted">
-                                                                {" "}
-                                                                (hidden)
-                                                            </span>
-                                                        )}
-                                                    </li>
-                                                ),
-                                            )}
-                                        </ul>
-                                    )}
-                                    {result.pokemon.forms.length > 1 && (
-                                        <ul role="list" class="col-span-2 flex flex-wrap gap-2 px-2 pb-2 sm:mt-auto sm:justify-center sm:pb-0">
-                                            {result.pokemon.forms.map(
-                                                (form) => (
-                                                    <li>
-                                                        <a
-                                                            href={link(
-                                                                id,
-                                                                form,
-                                                            )}
-                                                            aria-current={
-                                                                form ===
-                                                                result.query
-                                                                    ? "true"
-                                                                    : undefined
-                                                            }
-                                                            class:list={[
-                                                                "block rounded-full border-3 px-3 py-0.5 text-sm font-semibold",
-                                                                border,
-                                                                form ===
-                                                                    result.query && [
-                                                                    fill,
-                                                                    "text-paper",
-                                                                ],
-                                                            ]}
-                                                        >
-                                                            {pokemon[form].name}
-                                                        </a>
-                                                    </li>
-                                                ),
-                                            )}
-                                        </ul>
-                                    )}
-                                </>
-                            ) : (
-                                <SearchPrompt
-                                    name={id}
-                                    label={label}
-                                    note={searchNote(result, inGame)}
-                                    matches={listMatches(
-                                        pokemon,
-                                        result.ids,
-                                        (match: string) => link(id, match),
-                                    )}
-                                    class="col-span-2 min-h-40 grow items-center justify-center px-3"
-                                />
-                            )}
-                        </article>
-                    </>
-                ),
-            )}
-            <div class="flex flex-col items-center sm:col-span-2 lg:col-span-1 lg:col-start-2 lg:row-start-1">
-                <p
-                    aria-hidden="true"
-                    class="grid w-full grid-cols-[1fr_auto_1fr] items-end gap-x-4 text-4xl tabular-nums"
-                >
-                    <span
-                        class:list={[
-                            "text-right",
-                            bst.winner === "a" && "font-semibold",
-                            bstA === null && "text-ink-muted",
-                        ]}
-                    >
-                        {bstA ?? "—"}
-                    </span>
-                    <span
-                        class:list={[
-                            "flex min-w-[1ch] flex-col items-center",
-                            summary.colour,
-                        ]}
-                    >
-                        <span class="relative -mb-1.5 h-4 text-xs font-semibold">
-                            {bst.winner && bst.diff}
-                        </span>
-                        <span class="leading-none font-semibold">
-                            {summary.sign}
-                        </span>
-                    </span>
-                    <span
-                        class:list={[
-                            bst.winner === "b" && "font-semibold",
-                            bstB === null && "text-ink-muted",
-                        ]}
-                    >
-                        {bstB ?? "—"}
-                    </span>
-                </p>
-                <p aria-hidden="true" class="font-serif italic">
-                    Base stat total
-                </p>
-                {summary.sentence && <p class="sr-only">{summary.sentence}</p>}
-            </div>
-            <div class="flex flex-col gap-3 self-start sm:col-span-2 lg:col-span-1 lg:col-start-2 lg:row-start-2">
-                <section
-                    aria-label="Stats"
-                    class="rounded-3xl border-6 border-ink-muted p-4"
-                >
-                    <table class="w-full table-fixed">
-                        <colgroup>
-                            <col class="w-[5ch]" />
-                            <col />
-                            <col class="w-16" />
-                            <col />
-                            <col class="w-[5ch]" />
-                        </colgroup>
-                        <thead>
-                            <tr>
-                                <th
-                                    scope="col"
-                                    colspan="2"
-                                    class="h-[2lh] pb-2 text-right align-bottom text-balance"
-                                >
-                                    {a.pokemon?.name ?? "Empty"}
-                                </th>
-                                <td></td>
-                                <th
-                                    scope="col"
-                                    colspan="2"
-                                    class="h-[2lh] pb-2 text-left align-bottom text-balance"
-                                >
-                                    {b.pokemon?.name ?? "Empty"}
-                                </th>
-                            </tr>
-                        </thead>
-                        <tbody class="tabular-nums">
-                            {rows.map((row) => {
-                                const { winner, diff } = compare(row.a, row.b);
-                                return (
-                                    <tr>
-                                        <td
-                                            class:list={[
-                                                "text-right",
-                                                winner === "a" &&
-                                                    "font-semibold",
-                                                row.a === null &&
-                                                    "text-ink-muted",
-                                            ]}
-                                        >
-                                            {row.a ?? "—"}
-                                            {winner === "a" && (
-                                                <span class="sr-only">
-                                                    {" "}
-                                                    (+{diff})
-                                                </span>
-                                            )}
-                                        </td>
-                                        <td class="pl-2">
-                                            {row.bar && (
-                                                <div
-                                                    aria-hidden="true"
-                                                    class="flex h-3 justify-end rounded-full bg-paper-deep forced-color-adjust-none"
-                                                >
-                                                    {row.a !== null && (
-                                                        <div
-                                                            class="min-w-3 rounded-full bg-primary"
-                                                            style={width(row.a)}
-                                                        />
-                                                    )}
-                                                </div>
-                                            )}
-                                        </td>
-                                        <th
-                                            scope="row"
-                                            class="py-0.5 text-center font-serif font-normal italic"
-                                        >
-                                            {row.label}
-                                            <span
-                                                aria-hidden="true"
-                                                class:list={[
-                                                    "flex h-4 items-center justify-center gap-1 font-sans text-xs font-semibold not-italic",
-                                                    winner === "a" &&
-                                                        "text-primary",
-                                                    winner === "b" &&
-                                                        "text-secondary",
-                                                    winner === null &&
-                                                        "text-ink-muted",
-                                                ]}
-                                            >
-                                                {winner === "a" && (
-                                                    <svg
-                                                        viewBox="0 0 6 8"
-                                                        class="h-2"
-                                                    >
-                                                        <path
-                                                            d="M6 0v8L0 4z"
-                                                            fill="currentColor"
-                                                        ></path>
-                                                    </svg>
-                                                )}
-                                                {winner && diff}
-                                                {row.a !== null &&
-                                                    row.a === row.b &&
-                                                    "="}
-                                                {winner === "b" && (
-                                                    <svg
-                                                        viewBox="0 0 6 8"
-                                                        class="h-2"
-                                                    >
-                                                        <path
-                                                            d="M0 0v8l6-4z"
-                                                            fill="currentColor"
-                                                        ></path>
-                                                    </svg>
-                                                )}
-                                            </span>
-                                        </th>
-                                        <td class="pr-2">
-                                            {row.bar && (
-                                                <div
-                                                    aria-hidden="true"
-                                                    class="flex h-3 rounded-full bg-paper-deep forced-color-adjust-none"
-                                                >
-                                                    {row.b !== null && (
-                                                        <div
-                                                            class="min-w-3 rounded-full bg-secondary"
-                                                            style={width(row.b)}
-                                                        />
-                                                    )}
-                                                </div>
-                                            )}
-                                        </td>
-                                        <td
-                                            class:list={[
-                                                winner === "b" &&
-                                                    "font-semibold",
-                                                row.b === null &&
-                                                    "text-ink-muted",
-                                            ]}
-                                        >
-                                            {row.b ?? "—"}
-                                            {winner === "b" && (
-                                                <span class="sr-only">
-                                                    {" "}
-                                                    (+{diff})
-                                                </span>
-                                            )}
-                                        </td>
-                                    </tr>
-                                );
-                            })}
-                        </tbody>
-                    </table>
-                </section>
-                <p class="min-h-lh text-center font-serif text-xl text-balance italic">
-                    {speed.faster && speed.slower && (
-                        <>
-                            <span class={speed.faster.colour}>
-                                {speed.faster.name}
-                            </span>{" "}
-                            is faster than{" "}
-                            <span class={speed.slower.colour}>
-                                {speed.slower.name}
-                            </span>
-                            , by {speed.diff}.
-                        </>
-                    )}
-                    {speed.tie !== null && `Speed tie at ${speed.tie}.`}
-                </p>
-            </div>
-            <div
-                id="ranking"
-                class="mt-4 grid scroll-mt-4 gap-4 sm:col-span-2 sm:grid-cols-2 lg:col-span-3"
+              }}
+              describedby={
+                searchNote(result, inGame) ? `${id}-note` : undefined
+              }
+              colour={colour}
+              class={searchPlace}
+            />
+            <article
+              class:list={[
+                "grid grid-cols-[7.5rem_1fr] content-center items-center gap-x-4 gap-y-2 rounded-[36px] border-6 p-1.5 sm:flex sm:flex-col sm:gap-3 sm:pb-4 sm:text-center",
+                border,
+                cardPlace,
+              ]}
             >
-                <ul
-                    role="list"
-                    aria-label="Stat"
-                    class="mx-auto flex gap-1 rounded-full border-6 border-ink-muted p-1 sm:col-span-2"
-                >
-                    {stats.map((key) => (
-                        <li>
-                            <a
-                                href={statLink(key)}
-                                aria-current={key === stat ? "true" : undefined}
-                                class="block rounded-full px-1.5 py-1 text-sm font-semibold aria-current:bg-ink-muted aria-current:text-paper sm:px-4 sm:text-base"
-                            >
-                                {statNames[key].short}
-                            </a>
-                        </li>
+              {result.pokemon ? (
+                <>
+                  <PokemonArtwork
+                    id={result.query}
+                    types={result.pokemon.types}
+                    class="row-span-4 min-h-38 self-stretch rounded-3xl sm:h-58"
+                  />
+                  <div class="max-sm:pt-2 sm:px-3">
+                    <p class="text-ink-muted tabular-nums">
+                      #{result.pokemon.dex}
+                    </p>
+                    <h2 class="text-xl font-semibold text-balance sm:text-2xl">
+                      {result.pokemon.name}
+                    </h2>
+                  </div>
+                  <div class="flex flex-wrap gap-1.5 sm:justify-center">
+                    {result.pokemon.types.map((type) => (
+                      <TypeBadge type={type} />
                     ))}
-                </ul>
-                {sides.map(({ id, result, border, fill }) => (
-                    <section
-                        aria-labelledby={`ranking-${id}`}
-                        class:list={[
-                            "rounded-3xl border-6 px-2 py-4 md:px-4",
-                            border,
-                        ]}
+                  </div>
+                  <a
+                    href={`/types?game=${game.id}&pokemon=${result.query}#side-pokemon`}
+                    class="justify-self-start text-sm font-semibold underline underline-offset-3"
+                  >
+                    Matchups{" "}
+                    <span class="sr-only">of {result.pokemon.name}</span>
+                  </a>
+                  {result.pokemon.abilities.length > 0 && (
+                    <ul
+                      role="list"
+                      class="flex flex-wrap gap-x-3 text-sm max-sm:pr-2 max-sm:pb-2 sm:flex-col sm:justify-center sm:px-3 lg:flex-row"
                     >
-                        <h2
-                            id={`ranking-${id}`}
-                            class="text-center font-serif text-lg text-balance italic"
+                      {result.pokemon.abilities.map((ability) => (
+                        <li>
+                          {ability.name}
+                          {ability.hidden && (
+                            <span class="text-ink-muted"> (hidden)</span>
+                          )}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                  {result.pokemon.forms.length > 1 && (
+                    <ul
+                      role="list"
+                      class="col-span-2 flex flex-wrap gap-2 px-2 pb-2 sm:mt-auto sm:justify-center sm:pb-0"
+                    >
+                      {result.pokemon.forms.map((form) => (
+                        <li>
+                          <a
+                            href={link(id, form)}
+                            aria-current={
+                              form === result.query ? "true" : undefined
+                            }
+                            class:list={[
+                              "block rounded-full border-3 px-3 py-0.5 text-sm font-semibold",
+                              border,
+                              form === result.query && [fill, "text-paper"],
+                            ]}
+                          >
+                            {pokemon[form].name}
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </>
+              ) : (
+                <SearchPrompt
+                  name={id}
+                  label={label}
+                  note={searchNote(result, inGame)}
+                  matches={listMatches(pokemon, result.ids, (match: string) =>
+                    link(id, match),
+                  )}
+                  class="col-span-2 min-h-40 grow items-center justify-center px-3"
+                />
+              )}
+            </article>
+          </>
+        ),
+      )}
+      <div class="flex flex-col items-center sm:col-span-2 lg:col-span-1 lg:col-start-2 lg:row-start-1">
+        <p
+          aria-hidden="true"
+          class="grid w-full grid-cols-[1fr_auto_1fr] items-end gap-x-4 text-4xl tabular-nums"
+        >
+          <span
+            class:list={[
+              "text-right",
+              bst.winner === "a" && "font-semibold",
+              bstA === null && "text-ink-muted",
+            ]}
+          >
+            {bstA ?? "—"}
+          </span>
+          <span
+            class:list={[
+              "flex min-w-[1ch] flex-col items-center",
+              summary.colour,
+            ]}
+          >
+            <span class="relative -mb-1.5 h-4 text-xs font-semibold">
+              {bst.winner && bst.diff}
+            </span>
+            <span class="leading-none font-semibold">{summary.sign}</span>
+          </span>
+          <span
+            class:list={[
+              bst.winner === "b" && "font-semibold",
+              bstB === null && "text-ink-muted",
+            ]}
+          >
+            {bstB ?? "—"}
+          </span>
+        </p>
+        <p aria-hidden="true" class="font-serif italic">
+          Base stat total
+        </p>
+        {summary.sentence && <p class="sr-only">{summary.sentence}</p>}
+      </div>
+      <div class="flex flex-col gap-3 self-start sm:col-span-2 lg:col-span-1 lg:col-start-2 lg:row-start-2">
+        <section
+          aria-label="Stats"
+          class="rounded-3xl border-6 border-ink-muted p-4"
+        >
+          <table class="w-full table-fixed">
+            <colgroup>
+              <col class="w-[5ch]" />
+              <col />
+              <col class="w-16" />
+              <col />
+              <col class="w-[5ch]" />
+            </colgroup>
+            <thead>
+              <tr>
+                <th
+                  scope="col"
+                  colspan="2"
+                  class="h-[2lh] pb-2 text-right align-bottom text-balance"
+                >
+                  {a.pokemon?.name ?? "Empty"}
+                </th>
+                <td></td>
+                <th
+                  scope="col"
+                  colspan="2"
+                  class="h-[2lh] pb-2 text-left align-bottom text-balance"
+                >
+                  {b.pokemon?.name ?? "Empty"}
+                </th>
+              </tr>
+            </thead>
+            <tbody class="tabular-nums">
+              {rows.map((row) => {
+                const { winner, diff } = compare(row.a, row.b);
+                return (
+                  <tr>
+                    <td
+                      class:list={[
+                        "text-right",
+                        winner === "a" && "font-semibold",
+                        row.a === null && "text-ink-muted",
+                      ]}
+                    >
+                      {row.a ?? "—"}
+                      {winner === "a" && (
+                        <span class="sr-only"> (+{diff})</span>
+                      )}
+                    </td>
+                    <td class="pl-2">
+                      {row.bar && (
+                        <div
+                          aria-hidden="true"
+                          class="flex h-3 justify-end rounded-full bg-paper-deep forced-color-adjust-none"
                         >
-                            {result.pokemon
-                                ? `${result.pokemon.name}'s ${statNames[stat].full}`
-                                : statNames[stat].full}
-                        </h2>
-                        <p class="mb-3 text-center text-sm text-balance text-ink-muted">
-                            {result.pokemon
-                                ? `Higher than ${percentBeaten(pokemon, stat, result.pokemon.stats[stat])}% of Pokémon.`
-                                : "—"}
-                        </p>
-                        <div class="mx-auto h-138 max-w-95 max-md:text-sm">
-                            {result.pokemon && (
-                                <ol role="list" class="flex flex-col gap-2 tabular-nums">
-                                    {ranking(pokemon, stat, result.query).map(
-                                        (listed) => (
-                                            <li
-                                                aria-current={
-                                                    listed.id === result.query
-                                                        ? "true"
-                                                        : undefined
-                                                }
-                                                class:list={[
-                                                    "flex h-12 items-center gap-2 rounded-full pr-4 pl-1",
-                                                    listed.id ===
-                                                        result.query && [
-                                                        fill,
-                                                        "font-semibold text-paper",
-                                                    ],
-                                                ]}
-                                            >
-                                                <span class="w-[4ch] shrink-0 text-right">
-                                                    {listed.rank}
-                                                </span>
-                                                <img
-                                                    src={`/sprites/${listed.id}.webp`}
-                                                    alt=""
-                                                    width="48"
-                                                    height="48"
-                                                    loading="lazy"
-                                                    class="shrink-0"
-                                                />
-                                                <span class="grow leading-tight">
-                                                    {listed.name}
-                                                </span>
-                                                <span>{listed.value}</span>
-                                            </li>
-                                        ),
-                                    )}
-                                </ol>
-                            )}
+                          {row.a !== null && (
+                            <div
+                              class="min-w-3 rounded-full bg-primary"
+                              style={width(row.a)}
+                            />
+                          )}
                         </div>
-                    </section>
-                ))}
+                      )}
+                    </td>
+                    <th
+                      scope="row"
+                      class="py-0.5 text-center font-serif font-normal italic"
+                    >
+                      {row.label}
+                      <span
+                        aria-hidden="true"
+                        class:list={[
+                          "flex h-4 items-center justify-center gap-1 font-sans text-xs font-semibold not-italic",
+                          winner === "a" && "text-primary",
+                          winner === "b" && "text-secondary",
+                          winner === null && "text-ink-muted",
+                        ]}
+                      >
+                        {winner === "a" && (
+                          <svg viewBox="0 0 6 8" class="h-2">
+                            <path d="M6 0v8L0 4z" fill="currentColor"></path>
+                          </svg>
+                        )}
+                        {winner && diff}
+                        {row.a !== null && row.a === row.b && "="}
+                        {winner === "b" && (
+                          <svg viewBox="0 0 6 8" class="h-2">
+                            <path d="M0 0v8l6-4z" fill="currentColor"></path>
+                          </svg>
+                        )}
+                      </span>
+                    </th>
+                    <td class="pr-2">
+                      {row.bar && (
+                        <div
+                          aria-hidden="true"
+                          class="flex h-3 rounded-full bg-paper-deep forced-color-adjust-none"
+                        >
+                          {row.b !== null && (
+                            <div
+                              class="min-w-3 rounded-full bg-secondary"
+                              style={width(row.b)}
+                            />
+                          )}
+                        </div>
+                      )}
+                    </td>
+                    <td
+                      class:list={[
+                        winner === "b" && "font-semibold",
+                        row.b === null && "text-ink-muted",
+                      ]}
+                    >
+                      {row.b ?? "—"}
+                      {winner === "b" && (
+                        <span class="sr-only"> (+{diff})</span>
+                      )}
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </section>
+        <p class="min-h-lh text-center font-serif text-xl text-balance italic">
+          {speed.faster && speed.slower && (
+            <>
+              <span class={speed.faster.colour}>{speed.faster.name}</span> is
+              faster than{" "}
+              <span class={speed.slower.colour}>{speed.slower.name}</span>, by{" "}
+              {speed.diff}.
+            </>
+          )}
+          {speed.tie !== null && `Speed tie at ${speed.tie}.`}
+        </p>
+      </div>
+      <div
+        id="ranking"
+        class="mt-4 grid scroll-mt-4 gap-4 sm:col-span-2 sm:grid-cols-2 lg:col-span-3"
+      >
+        <ul
+          role="list"
+          aria-label="Stat"
+          class="mx-auto flex gap-1 rounded-full border-6 border-ink-muted p-1 sm:col-span-2"
+        >
+          {stats.map((key) => (
+            <li>
+              <a
+                href={statLink(key)}
+                aria-current={key === stat ? "true" : undefined}
+                class="block rounded-full px-1.5 py-1 text-sm font-semibold aria-current:bg-ink-muted aria-current:text-paper sm:px-4 sm:text-base"
+              >
+                {statNames[key].short}
+              </a>
+            </li>
+          ))}
+        </ul>
+        {sides.map(({ id, result, border, fill }) => (
+          <section
+            aria-labelledby={`ranking-${id}`}
+            class:list={["rounded-3xl border-6 px-2 py-4 md:px-4", border]}
+          >
+            <h2
+              id={`ranking-${id}`}
+              class="text-center font-serif text-lg text-balance italic"
+            >
+              {result.pokemon
+                ? `${result.pokemon.name}'s ${statNames[stat].full}`
+                : statNames[stat].full}
+            </h2>
+            <p class="mb-3 text-center text-sm text-balance text-ink-muted">
+              {result.pokemon
+                ? `Higher than ${percentBeaten(pokemon, stat, result.pokemon.stats[stat])}% of Pokémon.`
+                : "—"}
+            </p>
+            <div class="mx-auto h-138 max-w-95 max-md:text-sm">
+              {result.pokemon && (
+                <ol role="list" class="flex flex-col gap-2 tabular-nums">
+                  {ranking(pokemon, stat, result.query).map((listed) => (
+                    <li
+                      aria-current={
+                        listed.id === result.query ? "true" : undefined
+                      }
+                      class:list={[
+                        "flex h-12 items-center gap-2 rounded-full pr-4 pl-1",
+                        listed.id === result.query && [
+                          fill,
+                          "font-semibold text-paper",
+                        ],
+                      ]}
+                    >
+                      <span class="w-[4ch] shrink-0 text-right">
+                        {listed.rank}
+                      </span>
+                      <img
+                        src={`/sprites/${listed.id}.webp`}
+                        alt=""
+                        width="48"
+                        height="48"
+                        loading="lazy"
+                        class="shrink-0"
+                      />
+                      <span class="grow leading-tight">{listed.name}</span>
+                      <span>{listed.value}</span>
+                    </li>
+                  ))}
+                </ol>
+              )}
             </div>
-        </div>
-    </section>
+          </section>
+        ))}
+      </div>
+    </div>
+  </section>
 </Layout>

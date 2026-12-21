@@ -1,30 +1,30 @@
 {
-    "name": "tallgrass",
-    "type": "module",
-    "private": true,
-    "packageManager": "pnpm@12.29.0",
-    "engines": {
-        "node": ">=22.23.4"
-    },
-    "scripts": {
-        "dev": "astro dev",
-        "build": "astro check && astro build",
-        "preview": "astro preview",
-        "deploy": "pnpm build && wrangler deploy",
-        "astro": "astro",
-        "data": "node scripts/data.js",
-        "icons": "node scripts/icons.js"
-    },
-    "dependencies": {
-        "@astrojs/cloudflare": "^14.4.10",
-        "@tailwindcss/vite": "^4.3.5",
-        "astro": "^7.5.1",
-        "tailwindcss": "^4.3.5"
-    },
-    "devDependencies": {
-        "@astrojs/check": "^0.9.12",
-        "sharp": "^0.35.6",
-        "typescript": "^6.0.3",
-        "wrangler": "^4.173.1"
-    }
+  "name": "tallgrass",
+  "type": "module",
+  "private": true,
+  "packageManager": "pnpm@12.29.0",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro check && astro build",
+    "preview": "astro preview",
+    "deploy": "pnpm build && wrangler deploy",
+    "astro": "astro",
+    "data": "node scripts/data.js",
+    "icons": "node scripts/icons.js"
+  },
+  "dependencies": {
+    "@astrojs/cloudflare": "^14.4.10",
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.5.1",
+    "tailwindcss": "^4.3.5"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "sharp": "^0.35.6",
+    "typescript": "^6.0.3",
+    "wrangler": "^4.173.1"
+  }
 }

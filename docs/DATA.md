@@ -30,8 +30,8 @@ public/
 
 ```json
 [
-    { "id": "latest", "name": "Latest games", "abilities": true },
-    { "id": "red-blue", "name": "Red and Blue", "abilities": false }
+  { "id": "latest", "name": "Latest games", "abilities": true },
+  { "id": "red-blue", "name": "Red and Blue", "abilities": false }
 ]
 ```
 
@@ -51,21 +51,21 @@ These files are generated. They are not edited or formatted by hand, since the s
 
 ```json
 {
-    "blastoise-mega": {
-        "name": "Mega Blastoise",
-        "dex": 9,
-        "types": ["water"],
-        "abilities": [{ "name": "Mega Launcher", "hidden": false }],
-        "stats": {
-            "hp": 79,
-            "atk": 103,
-            "def": 120,
-            "spa": 135,
-            "spd": 115,
-            "spe": 78
-        },
-        "forms": ["blastoise", "blastoise-mega"]
-    }
+  "blastoise-mega": {
+    "name": "Mega Blastoise",
+    "dex": 9,
+    "types": ["water"],
+    "abilities": [{ "name": "Mega Launcher", "hidden": false }],
+    "stats": {
+      "hp": 79,
+      "atk": 103,
+      "def": 120,
+      "spa": 135,
+      "spd": 115,
+      "spe": 78
+    },
+    "forms": ["blastoise", "blastoise-mega"]
+  }
 }
 ```
 
@@ -84,9 +84,9 @@ The same Pokémon is repeated across game files. This keeps each lookup to a sin
 
 ```json
 {
-    "red-blue": {
-        "ghost": { "ghost": 2, "normal": 0, "psychic": 0 }
-    }
+  "red-blue": {
+    "ghost": { "ghost": 2, "normal": 0, "psychic": 0 }
+  }
 }
 ```
 
@@ -100,11 +100,11 @@ The same Pokémon is repeated across game files. This keeps each lookup to a sin
 - **Which Pokémon are in a game.** A Pokémon or form is in a game if it has moves for that version group. PokéAPI's Pokédexes are not used, since they only list regional Pokédexes.
 - **Opponent-only forms.** Some forms have moves only because players battle them, such as Totem Raticate and Eternamax Eternatus. The script leaves out a hand-written list of these.
 - **Which values it has.** Current values come from each Pokémon's `stats`, `types` and `abilities`. Older values come from `past_stats`, `past_types` and `past_abilities`.
-    - A past entry holds the values a Pokémon had up to and including its generation. Electrode's Generation VI entry gives Speed 140 for every game up to Generation VI.
-    - For each stat, type list, and ability slot, the script uses the earliest past entry at or after the game's generation. Without one, it uses the current value.
-    - A past ability can be empty, meaning the slot did not exist yet. Clefairy's hidden ability slot is empty up to Generation IV.
+  - A past entry holds the values a Pokémon had up to and including its generation. Electrode's Generation VI entry gives Speed 140 for every game up to Generation VI.
+  - For each stat, type list, and ability slot, the script uses the earliest past entry at or after the game's generation. Without one, it uses the current value.
+  - A past ability can be empty, meaning the slot did not exist yet. Clefairy's hidden ability slot is empty up to Generation IV.
 - **Which type chart a game has.** Current matchups come from each type's `damage_relations`. Older matchups come from `past_damage_relations`, chosen the same way as past stats.
-    - Only the attacking side is read: `double_damage_to`, `half_damage_to`, and `no_damage_to`. PokéAPI records every matchup on both types, so the defending side would repeat it.
+  - Only the attacking side is read: `double_damage_to`, `half_damage_to`, and `no_damage_to`. PokéAPI records every matchup on both types, so the defending side would repeat it.
 
 ## Images
 

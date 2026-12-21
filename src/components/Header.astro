@@ -3,74 +3,72 @@ import landscape from "../assets/images/pokemon-emerald-landscape.png";
 import gaps from "../data/sprites.json";
 
 const pages = [
-    { href: "/", name: "Compare" },
-    { href: "/types", name: "Type chart" },
-    { href: "/team", name: "Team" },
-    { href: "/quiz", name: "Quiz" },
+  { href: "/", name: "Compare" },
+  { href: "/types", name: "Type chart" },
+  { href: "/team", name: "Team" },
+  { href: "/quiz", name: "Quiz" },
 ];
 
 const saved = Astro.cookies.get("team")?.value.split("?")[1];
 const team = (new URLSearchParams(saved).get("team") ?? "")
-    .split("_")
-    .filter((id) => Object.hasOwn(gaps, id))
-    .slice(0, 6);
+  .split("_")
+  .filter((id) => Object.hasOwn(gaps, id))
+  .slice(0, 6);
 
 const spaceBelow: Record<string, number> = gaps;
 ---
 
 <header class="mx-auto w-full max-w-7xl px-4 pt-12 pb-4">
-    {/* Each radius is the one inside it plus 12px, so the corners share a centre. */}
-    <div class="relative rounded-[36px] border-6 border-secondary p-1.5">
-        <a
-            href="/"
-            class="absolute -top-7 left-1/2 z-10 -translate-x-1/2 rounded-full border-6 border-secondary bg-paper px-6 pt-0.5 pb-1.5 font-serif text-4xl font-bold"
-        >
-            Tallgrass
-        </a>
-        {/* 3/4 size turns the art's 4px blocks into exact 3px blocks.
+  {/* Each radius is the one inside it plus 12px, so the corners share a centre. */}
+  <div class="relative rounded-[36px] border-6 border-secondary p-1.5">
+    <a
+      href="/"
+      class="absolute -top-7 left-1/2 z-10 -translate-x-1/2 rounded-full border-6 border-secondary bg-paper px-6 pt-0.5 pb-1.5 font-serif text-4xl font-bold"
+    >
+      Tallgrass
+    </a>
+    {/* 3/4 size turns the art's 4px blocks into exact 3px blocks.
         The -180px offset crops just below the grass line. */}
-        <div
-            class="h-32 overflow-hidden rounded-3xl border-6 border-primary bg-size-[1440px_auto] bg-position-[center_bottom_-180px] bg-no-repeat [image-rendering:pixelated] sm:h-57"
-            style={`background-image: url(${landscape.src})`}
+    <div
+      class="h-32 overflow-hidden rounded-3xl border-6 border-primary bg-size-[1440px_auto] bg-position-[center_bottom_-180px] bg-no-repeat [image-rendering:pixelated] sm:h-57"
+      style={`background-image: url(${landscape.src})`}
+    >
+      {team.length > 0 && (
+        <a
+          href="/team"
+          aria-label="Your team"
+          class="flex h-full items-end justify-center rounded-2xl px-6 -outline-offset-4 sm:px-12"
         >
-            {team.length > 0 && (
-                <a
-                    href="/team"
-                    aria-label="Your team"
-                    class="flex h-full items-end justify-center rounded-2xl px-6 -outline-offset-4 sm:px-12"
-                >
-                    {/* The margin cancels the empty rows below the Pokémon, so it stands on the grass. */}
-                    {team.map((id) => (
-                        <span class="w-1/6 max-w-24 sm:max-w-48">
-                            <img
-                                src={`/sprites/${id}.webp`}
-                                alt=""
-                                width="96"
-                                height="96"
-                                style={`--space: ${spaceBelow[id]}px`}
-                                class="relative left-1/2 mb-[calc(6px-var(--space))] max-w-none -translate-x-1/2 sm:mb-[calc(12px-2*var(--space))] sm:size-48"
-                            />
-                        </span>
-                    ))}
-                </a>
-            )}
-        </div>
+          {/* The margin cancels the empty rows below the Pokémon, so it stands on the grass. */}
+          {team.map((id) => (
+            <span class="w-1/6 max-w-24 sm:max-w-48">
+              <img
+                src={`/sprites/${id}.webp`}
+                alt=""
+                width="96"
+                height="96"
+                style={`--space: ${spaceBelow[id]}px`}
+                class="relative left-1/2 mb-[calc(6px-var(--space))] max-w-none -translate-x-1/2 sm:mb-[calc(12px-2*var(--space))] sm:size-48"
+              />
+            </span>
+          ))}
+        </a>
+      )}
     </div>
-    <nav class="mt-3">
-        <ul role="list" class="flex justify-center gap-4 sm:gap-6">
-            {pages.map(({ href, name }) => (
-                <li>
-                    <a
-                        href={href}
-                        aria-current={
-                            href === Astro.url.pathname ? "page" : undefined
-                        }
-                        class="block pt-1 pb-1.75 font-semibold aria-[current=page]:border-b-3 aria-[current=page]:border-secondary aria-[current=page]:pb-1"
-                    >
-                        {name}
-                    </a>
-                </li>
-            ))}
-        </ul>
-    </nav>
+  </div>
+  <nav class="mt-3">
+    <ul role="list" class="flex justify-center gap-4 sm:gap-6">
+      {pages.map(({ href, name }) => (
+        <li>
+          <a
+            href={href}
+            aria-current={href === Astro.url.pathname ? "page" : undefined}
+            class="block pt-1 pb-1.75 font-semibold aria-[current=page]:border-b-3 aria-[current=page]:border-secondary aria-[current=page]:pb-1"
+          >
+            {name}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
 </header>

@@ -89,17 +89,17 @@ The team page is at `/team`. It holds a team of up to six Pokémon, for one game
 - **Random.** The random button fills the six slots with different Pokémon in the same game. It replaces the saved team.
 - **Clear team.** A link below the slots empties every slot and keeps the game. It is hidden when the team is empty.
 - **Defensive coverage.** Below the slots, a grid shows how hard each attacking type hits the team. It has one row per type and one column per slot. Weaknesses are rust, and resistances are green. Normal damage is left blank, the same as on the type chart.
-    - The last column counts the Pokémon that are weak to each type.
-    - A line above the grid lists the types that more of the team is weak to than resists, as type badges. An immunity counts as resisting.
-    - Abilities are not counted, and a note says so.
+  - The last column counts the Pokémon that are weak to each type.
+  - A line above the grid lists the types that more of the team is weak to than resists, as type badges. An immunity counts as resisting.
+  - Abilities are not counted, and a note says so.
 - **STAB coverage.** A second grid, the same shape, shows how hard the team's own types hit each type. STAB is the same-type attack bonus. Moves are not considered. For a Pokémon with two types, the better one counts. Here, green is a strong hit and rust is a weak one.
-    - The last column counts the Pokémon that hit each type hard.
-    - A line above the grid lists the types that nobody on the team hits hard, as type badges.
+  - The last column counts the Pokémon that hit each type hard.
+  - A line above the grid lists the types that nobody on the team hits hard, as type badges.
 - **Layout of the grids.** They sit side by side on a wide screen, with their rows level, and stack on smaller screens.
 - **Shareable.** The game and the team are kept in the URL.
 - **Saved team.** The Team link opens the last team, with its game. It is forgotten when the browser closes, the same as the last matchup. A bookmark keeps a team for longer.
-    - A team is saved when it changes: adding, removing, clearing, switching its game, or picking a random one.
-    - Opening a shared link does not replace the saved team. Adding to a shared team, or removing from it, makes it the saved one.
+  - A team is saved when it changes: adding, removing, clearing, switching its game, or picking a random one.
+  - Opening a shared link does not replace the saved team. Adding to a shared team, or removing from it, makes it the saved one.
 - **Sizes.** The slots are in one row on a wide screen, three to a row on a tablet, and two to a row on a phone.
 
 ## The quiz page
@@ -119,9 +119,9 @@ Both quizzes share these:
 ### Types
 
 - **Levels.** There are three.
-    - **Easy:** a Pokémon with one type. The answers are 0×, ½×, 1×, and 2×. In some games, no Pokémon has only a certain type, such as Flying in Emerald, so that type never defends.
-    - **Medium:** a Pokémon with two types. The answers add ¼× and 4×.
-    - **Hard:** any Pokémon. Its types are hidden until the question is answered. The answers are the same as on Medium.
+  - **Easy:** a Pokémon with one type. The answers are 0×, ½×, 1×, and 2×. In some games, no Pokémon has only a certain type, such as Flying in Emerald, so that type never defends.
+  - **Medium:** a Pokémon with two types. The answers add ¼× and 4×.
+  - **Hard:** any Pokémon. Its types are hidden until the question is answered. The answers are the same as on Medium.
 - **Scene.** The question names the attacking type on a badge in its colour. The Pokémon stands in front of rings in the attacking type's colour. Its name and types are in the top corner. A large "?" in the bottom corner turns into the multiplier.
 - **Questions.** The multiplier is picked first, then a matchup that fits it, so each answer is equally likely. Otherwise, over half of the answers would be 1×.
 - **Result.** A message describes the hit in the games' own words, such as "It's super effective!" The games have no message for 1×, so it reads "It does normal damage."
@@ -132,12 +132,12 @@ Both quizzes share these:
 
 - **Levels.** There are four. The lead is how far the winner can be above each of the others.
 
-    | Level  | Pokémon | Compares        | Lead      |
-    | ------ | ------- | --------------- | --------- |
-    | Easy   | 2       | Base stat total | 40 to 120 |
-    | Medium | 2       | One stat        | 5 to 25   |
-    | Hard   | 4       | Base stat total | 30 to 120 |
-    | Expert | 4       | One stat        | 5 to 20   |
+  | Level  | Pokémon | Compares        | Lead      |
+  | ------ | ------- | --------------- | --------- |
+  | Easy   | 2       | Base stat total | 40 to 120 |
+  | Medium | 2       | One stat        | 5 to 25   |
+  | Hard   | 4       | Base stat total | 30 to 120 |
+  | Expert | 4       | One stat        | 5 to 20   |
 
 - **Cards.** Each Pokémon is a card, with its artwork in front of rings in the colours of its types. The card itself is the answer. A "?" under each name turns into the number. Four cards sit in one row on a wide screen, and in two rows on a phone.
 - **Questions.** The winner is picked first, then the others from those slightly below it. Two random Pokémon are often too far apart to be a question. The winner is never tied, and two forms of one Pokémon never appear together. The cards are in alphabetical order.
@@ -148,10 +148,10 @@ Both quizzes share these:
 
 - **Top row.** Every tool has the same row at the top: the game selector, Go, and a random button.
 - **Border colours.** Each colour has one meaning, so a new page follows the same rule.
-    - Pokémon take turns: green first, then rust. A box about one Pokémon uses that Pokémon's colour, and so does its search box.
-    - The game selector is green, and buttons are rust.
-    - Grey is for a box that is not about one Pokémon, such as the stat comparison, the team's grids, and the type chart.
-    - The empty team slots after the next one are pale.
+  - Pokémon take turns: green first, then rust. A box about one Pokémon uses that Pokémon's colour, and so does its search box.
+  - The game selector is green, and buttons are rust.
+  - Grey is for a box that is not about one Pokémon, such as the stat comparison, the team's grids, and the type chart.
+  - The empty team slots after the next one are pale.
 - **Team banner.** The sprites of the saved team stand on the grass in the header, on every page. They fill up as the team does, and a click opens the team page. They are at double size, or at their own size on a phone, where they overlap.
 - **Navigation.** Links to each page sit below the header, with the current page underlined. A "Skip to content" link appears when reached with the keyboard.
 - **Shareable link.** The game, both Pokémon, and the ranked stat are kept in the URL, so a comparison can be shared, bookmarked, or refreshed.

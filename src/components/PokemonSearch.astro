@@ -1,78 +1,78 @@
 ---
 interface Props {
-    name: string;
-    label: string;
-    value: string;
-    keep?: Record<string, string | null>;
-    describedby?: string;
-    colour?: "primary" | "secondary";
-    small?: boolean;
-    class?: string;
+  name: string;
+  label: string;
+  value: string;
+  keep?: Record<string, string | null>;
+  describedby?: string;
+  colour?: "primary" | "secondary";
+  small?: boolean;
+  class?: string;
 }
 
 const {
-    name,
-    label,
-    value,
-    keep = {},
-    describedby,
-    colour = "primary",
-    small = false,
-    class: className,
+  name,
+  label,
+  value,
+  keep = {},
+  describedby,
+  colour = "primary",
+  small = false,
+  class: className,
 } = Astro.props;
 const borders = {
-    primary: "border-primary",
-    secondary: "border-secondary",
+  primary: "border-primary",
+  secondary: "border-secondary",
 };
 const id = `search-${name}`;
 ---
 
 <form
-    id={`side-${name}`}
-    method="get"
-    action={`#side-${name}`}
-    class:list={["relative w-full scroll-mt-4", className]}
+  id={`side-${name}`}
+  method="get"
+  action={`#side-${name}`}
+  class:list={["relative w-full scroll-mt-4", className]}
 >
-    <label for={id} class="sr-only">
-        {label}
-    </label>
-    <input
-        id={id}
-        type="search"
-        name={name}
-        value={value}
-        list="pokemon-names"
-        placeholder={small ? "Search" : "Search Pokémon"}
-        autocomplete="off"
-        spellcheck="false"
-        aria-describedby={describedby}
-        class:list={[
-            "w-full rounded-full border-6 bg-paper py-1.5 font-semibold placeholder:text-ink-muted",
-            small ? "pr-9 pl-3" : "pr-12 pl-4.5",
-            borders[colour],
-        ]}
-    />
-    {Object.entries(keep)
-        .filter(([, value]) => value)
-        .map(([name, value]) => (
-            <input type="hidden" name={name} value={value} />
-        ))}
-    <button class="absolute top-1.5 right-1.5 grid size-9 place-items-center rounded-full">
-        <svg aria-hidden="true" viewBox="0 0 16 16" class="size-4.5">
-            <circle
-                cx="6.5"
-                cy="6.5"
-                r="5"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-            ></circle>
-            <path
-                d="M10.5 10.5l4.5 4.5"
-                stroke="currentColor"
-                stroke-width="2"
-            ></path>
-        </svg>
-        <span class="sr-only">Search</span>
-    </button>
+  <label for={id} class="sr-only">
+    {label}
+  </label>
+  <input
+    id={id}
+    type="search"
+    name={name}
+    value={value}
+    list="pokemon-names"
+    placeholder={small ? "Search" : "Search Pokémon"}
+    autocomplete="off"
+    spellcheck="false"
+    aria-describedby={describedby}
+    class:list={[
+      "w-full rounded-full border-6 bg-paper py-1.5 font-semibold placeholder:text-ink-muted",
+      small ? "pr-9 pl-3" : "pr-12 pl-4.5",
+      borders[colour],
+    ]}
+  />
+  {Object.entries(keep)
+    .filter(([, value]) => value)
+    .map(([name, value]) => (
+      <input type="hidden" name={name} value={value} />
+    ))}
+  <button class="absolute top-1.5 right-1.5 grid size-9 place-items-center rounded-full">
+    <svg aria-hidden="true" viewBox="0 0 16 16" class="size-4.5">
+      <circle
+        cx="6.5"
+        cy="6.5"
+        r="5"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+      ></circle>
+      <path
+        d="M10.5 10.5l4.5 4.5"
+        stroke="currentColor"
+        stroke-width="2"
+      ></path>
+    </svg>
+    <span class="sr-only">Search</span>
+  </button>
 </form>
