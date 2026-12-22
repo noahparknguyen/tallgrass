@@ -14,8 +14,8 @@
   --color-secondary: oklch(50.2% 0.139 40.9);
 
   /* Adapted from a fan palette: same hues, 60% of the chroma, and two lightness tiers.
-    The five dark types take paper text and the rest take ink, all above 5.6:1 contrast.
-    A few hues are nudged so that similar types stay distinct. */
+     The five dark types take paper text and the rest take ink, all above 5.6:1 contrast.
+     A few hues are nudged so that similar types stay distinct. */
   --color-type-normal: oklch(78.4% 0.03 108);
   --color-type-fighting: oklch(46.6% 0.111 27.8);
   --color-type-flying: oklch(78.2% 0.086 294.4);
