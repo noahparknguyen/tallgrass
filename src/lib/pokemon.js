@@ -59,23 +59,37 @@ function simplify(text) {
 function search(pokemon, query) {
   const wanted = simplify(query);
   if (wanted === "") {
-    return [];
+    return { exact: [], partial: [] };
   }
   const keys = (id) => [simplify(id), simplify(pokemon[id].name)];
-  const matches = Object.keys(pokemon).filter((id) =>
+  const partial = Object.keys(pokemon).filter((id) =>
     keys(id).some((key) => key.includes(wanted)),
   );
-  const exact = matches.filter((id) => keys(id).includes(wanted));
-  return exact.length > 0 ? exact : matches;
+  const exact = partial.filter((id) => keys(id).includes(wanted));
+  return { exact, partial };
 }
 
-/** @returns {{ query: string, pokemon: Pokemon | null, ids: string[] }} */
-export function findPokemon(pokemon, text) {
+/** @returns {Promise<{ query: string, pokemon: Pokemon | null, ids: string[], missing: string | null }>} */
+export async function findPokemon(pokemon, text) {
   const query = text?.trim() ?? "";
   if (Object.hasOwn(pokemon, query)) {
-    return { query, pokemon: pokemon[query], ids: [] };
+    return { query, pokemon: pokemon[query], ids: [], missing: null };
   }
-  return { query, pokemon: null, ids: search(pokemon, query) };
+  const { exact, partial } = search(pokemon, query);
+  if (query === "" || exact.length > 0) {
+    return { query, pokemon: null, ids: exact, missing: null };
+  }
+
+  // The latest data has every Pokémon, so it knows the ones this game lacks.
+  // They only lead to their own forms. Otherwise, Abra would open Crabrawler.
+  const all = await loadGame("latest");
+  const [lacked] = search(all, query).exact;
+  if (!lacked) {
+    return { query, pokemon: null, ids: partial, missing: null };
+  }
+  const ids = partial.filter((id) => all[lacked].forms.includes(id));
+  const missing = ids.length === 0 ? all[lacked].name : null;
+  return { query, pokemon: null, ids, missing };
 }
 
 const matchLimit = 10;
@@ -92,6 +106,9 @@ export function listMatches(pokemon, ids, link) {
 export function searchNote(result, inGame) {
   if (result.pokemon || result.query === "") {
     return null;
+  }
+  if (result.missing) {
+    return `Not${inGame}: ${result.missing}.`;
   }
   if (result.ids.length === 0) {
     return `No match for “${result.query}”${inGame}.`;

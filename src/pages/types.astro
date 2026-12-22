@@ -27,7 +27,7 @@ if (params.has("random")) {
   return Astro.redirect(`/types?game=${game.id}&pokemon=${id}`);
 }
 
-const result = findPokemon(pokemon, params.get("pokemon"));
+const result = await findPokemon(pokemon, params.get("pokemon"));
 
 function link(id: string) {
   const url = new URL(Astro.url);
@@ -102,7 +102,7 @@ if (result.pokemon) {
         <PokemonSearch
           name="pokemon"
           label="Pokémon"
-          value={result.pokemon?.name ?? result.query}
+          value={result.pokemon?.name ?? result.missing ?? result.query}
           keep={{ game: params.get("game") }}
           describedby={note ? "pokemon-note" : undefined}
         />

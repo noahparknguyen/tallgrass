@@ -58,8 +58,8 @@ if (params.has("random")) {
   return Astro.redirect(comparison(randomA, randomB));
 }
 
-const a = findPokemon(pokemon, params.get("a"));
-const b = findPokemon(pokemon, params.get("b"));
+const a = await findPokemon(pokemon, params.get("a"));
+const b = await findPokemon(pokemon, params.get("b"));
 
 if (a.ids.length === 1 || b.ids.length === 1) {
   const url = new URL(Astro.url);
@@ -240,7 +240,7 @@ const canonical = comparison(
             <PokemonSearch
               name={id}
               label={label}
-              value={result.pokemon?.name ?? result.query}
+              value={result.pokemon?.name ?? result.missing ?? result.query}
               keep={{
                 game: params.get("game"),
                 [other]: params.get(other),

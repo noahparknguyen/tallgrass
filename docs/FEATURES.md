@@ -23,7 +23,7 @@ Chooses the game to compare in. The game decides which Pokémon are available an
 - DLC is always included with its base game.
 - A game shows every Pokémon usable in it, including through trades, transfers, and DLC. A Pokémon never appears in a game released before it.
 - Regional forms and Mega Evolutions follow the same rule. For example, Mega Blastoise is absent from Red and Blue.
-- Switching to a game that lacks a chosen Pokémon empties that side.
+- Switching to a game that lacks a chosen Pokémon empties that side, and a note names it. If the game has only another form of it, such as Hisuian Growlithe, that form opens instead.
 
 ### Forms
 

@@ -58,7 +58,7 @@ function change(ids: string[]) {
   return Astro.redirect(`${address(ids)}#next`);
 }
 
-const result = findPokemon(pokemon, params.get("add"));
+const result = await findPokemon(pokemon, params.get("add"));
 const found = result.pokemon ? [result.query] : result.ids;
 
 if (found.length === 1 && team.length < slots) {
@@ -234,7 +234,7 @@ const heading = `Team${inGame}`;
           <PokemonSearch
             name="add"
             label="Add a Pokémon"
-            value={result.query}
+            value={result.missing ?? result.query}
             keep={{
               game: params.get("game"),
               team: params.get("team"),
