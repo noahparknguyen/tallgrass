@@ -47,7 +47,10 @@ export function pickRandom(pokemon, count) {
 }
 
 function simplify(text) {
+  // The symbols would be removed, but the IDs are nidoran-f and nidoran-m.
   return text
+    .replace("♀", "f")
+    .replace("♂", "m")
     .normalize("NFD")
     .replace(/[^a-z0-9]/gi, "")
     .toLowerCase();
