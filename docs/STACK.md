@@ -36,7 +36,7 @@ Fonts are set up with [Astro's Fonts API](https://docs.astro.build/en/guides/fon
 
 The site is deployed to [Cloudflare Workers](https://developers.cloudflare.com/workers/) at `tallgrass.noahpn.dev`, through the [Astro Cloudflare adapter](https://docs.astro.build/en/guides/integrations-guide/cloudflare/). Static files are served as Workers static assets. The pages run in the Worker. `wrangler.jsonc` sets the Worker's name, custom domain, and compatibility date.
 
-Every response carries three security headers. They are set in two places, with the same values, since Cloudflare applies `public/_headers` [only to static files](https://developers.cloudflare.com/workers/static-assets/headers/). `src/middleware.js` adds them to the pages rendered in the Worker.
+Every page and file carries three security headers. They are set in two places, with the same values, since Cloudflare applies `public/_headers` [only to static files](https://developers.cloudflare.com/workers/static-assets/headers/). `src/middleware.js` adds them to the pages rendered in the Worker.
 
 - `Content-Security-Policy` only allows files from the site itself. It allows inline styles, which set values worked out on the server: the width of each stat bar, the type colours behind each Pokémon, the header's landscape, and how far each sprite in the header is lowered to stand on the grass. No script may run inline, including the bot detection script that Cloudflare adds to pages.
 - `Strict-Transport-Security` makes browsers use HTTPS for a year after each visit.

@@ -6,7 +6,7 @@ The script does the hard work, so the site's code only looks things up.
 
 ## Names
 
-Every Pokémon and form is identified by its PokéAPI name, such as `blastoise`, `blastoise-mega` or `raichu-alola`. The same name is used in the URL, as the key in the data, and as the image file name.
+Every Pokémon and form is identified by its PokéAPI name, such as `blastoise`, `blastoise-mega`, or `raichu-alola`. The same name is used in the URL, as the key in the data, and as the image file name.
 
 Pokédex numbers are not used as identifiers, since forms share their Pokémon's number. A few default Pokémon have a form in their name, such as `deoxys-normal`.
 
@@ -99,7 +99,7 @@ The same Pokémon is repeated across game files. This keeps each lookup to a sin
 
 - **Which Pokémon are in a game.** A Pokémon or form is in a game if it has moves for that version group. PokéAPI's Pokédexes are not used, since they only list regional Pokédexes.
 - **Opponent-only forms.** Some forms have moves only because players battle them, such as Totem Raticate and Eternamax Eternatus. The script leaves out a hand-written list of these.
-- **Which values it has.** Current values come from each Pokémon's `stats`, `types` and `abilities`. Older values come from `past_stats`, `past_types` and `past_abilities`.
+- **Which values it has.** Current values come from each Pokémon's `stats`, `types`, and `abilities`. Older values come from `past_stats`, `past_types`, and `past_abilities`.
   - A past entry holds the values a Pokémon had up to and including its generation. Electrode's Generation VI entry gives Speed 140 for every game up to Generation VI.
   - For each stat, type list, and ability slot, the script uses the earliest past entry at or after the game's generation. Without one, it uses the current value.
   - A past ability can be empty, meaning the slot did not exist yet. Clefairy's hidden ability slot is empty up to Generation IV.
