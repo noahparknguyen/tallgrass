@@ -513,7 +513,7 @@ const menus = [
           {typeRound && (
             <a
               href={`/types?game=${game.id}&pokemon=${typeRound.defend}#side-pokemon`}
-              class="text-sm underline underline-offset-3"
+              class="link text-sm"
             >
               Matchups <span class="sr-only">of {typeRound.defender.name}</span>
             </a>
@@ -521,7 +521,7 @@ const menus = [
           {statRound && answered && (
             <a
               href={`/?game=${game.id}&a=${correct}&b=${statRound.rival}#side-a`}
-              class="text-sm underline underline-offset-3"
+              class="link text-sm"
             >
               Compare{" "}
               <span class="sr-only">
@@ -531,7 +531,7 @@ const menus = [
           )}
           <a
             href={`${link({ streak: String(streak), last: lastAnswers, random: "" })}#question`}
-            class="rounded-full border-6 border-secondary bg-paper px-4.5 py-1.5"
+            class="button"
           >
             Next
           </a>

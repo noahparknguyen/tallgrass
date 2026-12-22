@@ -41,6 +41,14 @@
   --font-serif: var(--font-fraunces);
 }
 
+@utility link {
+  @apply font-semibold underline underline-offset-3;
+}
+
+@utility button {
+  @apply rounded-full border-6 border-secondary bg-paper px-4.5 py-1.5 font-semibold;
+}
+
 @layer base {
   button:not(:disabled),
   [role="button"]:not(:disabled) {

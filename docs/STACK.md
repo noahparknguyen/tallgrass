@@ -28,7 +28,7 @@ Links and forms that change one part of a page end in an anchor, such as `#side-
 
 ## Tailwind CSS
 
-Styles use [Tailwind CSS](https://tailwindcss.com/), set up with its [Vite plugin](https://tailwindcss.com/docs/installation/framework-guides/astro). Utility classes cover most styles. Colours, fonts, and other theme values are defined once in `src/styles/global.css`.
+Styles use [Tailwind CSS](https://tailwindcss.com/), set up with its [Vite plugin](https://tailwindcss.com/docs/installation/framework-guides/astro). Utility classes cover most styles. Colours, fonts, and other theme values are defined once in `src/styles/global.css`. So are the `link` and `button` styles, as [custom utilities](https://tailwindcss.com/docs/adding-custom-styles), since they repeat across pages.
 
 Fonts are set up with [Astro's Fonts API](https://docs.astro.build/en/guides/fonts/) in `astro.config.mjs`. Astro downloads them at build time and serves them from the site, so pages make no requests to Google. `display: "optional"` keeps the layout still: if a font is not ready when the page first appears, that page keeps the fallback font ([layout shift](https://web.dev/articles/optimize-cls)).
 

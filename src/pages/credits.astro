@@ -21,7 +21,7 @@ const sections = html.split(/(?=<h2)/).slice(1);
   {sections.map((section, i) => (
     <>
       <section
-        class="mx-auto max-w-3xl px-6 py-8 [&_a]:font-semibold [&_a]:underline [&_a]:underline-offset-3 [&_h2]:mb-3 [&_h2]:font-serif [&_h2]:text-3xl [&_h2]:italic [&_li]:mb-2"
+        class="mx-auto max-w-3xl px-6 py-8 [&_a]:link [&_h2]:mb-3 [&_h2]:font-serif [&_h2]:text-3xl [&_h2]:italic [&_li]:mb-2"
         set:html={section}
       />
       {i < sections.length - 1 &&

@@ -50,14 +50,9 @@ const { game, keep, random, anchor = "" } = Astro.props;
       .map(([name, value]) => (
         <input type="hidden" name={name} value={value} />
       ))}
-    <button class="rounded-full border-6 border-secondary bg-paper px-4.5 py-1.5 font-semibold">
-      Go
-    </button>
+    <button class="button">Go</button>
   </form>
-  <a
-    href={`${random}${anchor}`}
-    class="rounded-full border-6 border-secondary bg-paper px-4.5 py-1.5 font-semibold"
-  >
+  <a href={`${random}${anchor}`} class="button">
     Random
   </a>
 </div>
