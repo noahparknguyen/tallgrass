@@ -123,7 +123,7 @@ Both quizzes share these:
   - **Medium:** a Pokémon with two types. The answers add ¼× and 4×.
   - **Hard:** any Pokémon. Its types are hidden until the question is answered. The answers are the same as on Medium.
 - **Scene.** The question names the attacking type on a badge in its colour. The Pokémon stands in front of rings in the attacking type's colour. Its name and types are in the top corner. A large "?" in the bottom corner turns into the multiplier.
-- **Questions.** The multiplier is picked first, then a matchup that fits it, so each answer is equally likely. Otherwise, over half of the answers would be 1×.
+- **Questions.** The multiplier is picked first, then a matchup that fits it, so each answer is equally likely. Otherwise, 1× would be the answer about half the time or more.
 - **Result.** A message describes the hit in the games' own words, such as "It's super effective!" The games have no message for 1×, so it reads "It does normal damage."
 - **Matchups.** After an answer, a link opens the Pokémon's matchups on the type chart page, in the same game.
 - **Abilities.** They are not counted, and a note says so.

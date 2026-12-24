@@ -97,7 +97,7 @@ The same Pokémon is repeated across game files. This keeps each lookup to a sin
 
 ## How the script decides
 
-- **Which Pokémon are in a game.** A Pokémon or form is in a game if it has moves for that version group. PokéAPI's Pokédexes are not used, since they only list regional Pokédexes.
+- **Which Pokémon are in a game.** A Pokémon or form is in a game if it has moves for that version group. PokéAPI's Pokédexes are not used, since they only list a game's regional Pokémon.
 - **Opponent-only forms.** Some forms have moves only because players battle them, such as Totem Raticate and Eternamax Eternatus. The script leaves out a hand-written list of these.
 - **Which values it has.** Current values come from each Pokémon's `stats`, `types`, and `abilities`. Older values come from `past_stats`, `past_types`, and `past_abilities`.
   - A past entry holds the values a Pokémon had up to and including its generation. Electrode's Generation VI entry gives Speed 140 for every game up to Generation VI.
